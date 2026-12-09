@@ -25,8 +25,9 @@ copilot plugin uninstall shmuelie-typescript
 
 Reliable TypeScript CLI patterns: process pool management, atomic cache writes
 (`.tmp` + rename), cache versioning with migration, adaptive rate limiting,
-SIGINT graceful shutdown, multi-tier file matching, Windows `MAX_PATH` handling,
-`??` vs `||` pitfalls, and HTTP API client patterns (forced gzip decompression,
+SIGINT graceful shutdown, multi-tier file matching, Windows `MAX_PATH` and
+MSIX App Execution Alias (`AppExecLink`) `PATH` probing gotchas, `??` vs `||`
+pitfalls, and HTTP API client patterns (forced gzip decompression,
 Swagger/OpenAPI response drift, cookie-based auth, multi-key filename indexing).
 
 ## Example requests

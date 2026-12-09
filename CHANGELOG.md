@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **shmuelie-typescript:** documented Windows MSIX App Execution Alias
+  (`IO_REPARSE_TAG_APPEXECLINK`) `fs.existsSync`/`fs.statSync` `EACCES` handling
+  with a dead-symlink-safe `readlinkSync` + `lstatSync` + `accessSync` probe
+  and `win32`-scoped `PATH` trimming in `typescript-cli` (#63).
 - **shmuelie-devenv:** documented `Get-InstalledPSResource` ignoring
   `$env:PSModulePath` and requiring `-Path` for custom module directories in
   `powershell-profile` (#62).

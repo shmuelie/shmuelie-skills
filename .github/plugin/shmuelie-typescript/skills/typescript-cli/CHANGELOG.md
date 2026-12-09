@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-09
+
 ### Added
 - Documented Windows MSIX App Execution Alias (`IO_REPARSE_TAG_APPEXECLINK`)
   `fs.existsSync`/`fs.statSync` `EACCES` failures in Node.js, including the

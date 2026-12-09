@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-09
+
 ### Added
 - Documented that `Microsoft.PowerShell.PSResourceGet`'s
   `Get-InstalledPSResource` (`Get-PSResource`) ignores `$env:PSModulePath`

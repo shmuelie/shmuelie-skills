@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-09
+
 ### Added
 - Parameter-prefix compatibility guidance when adding optional parameters,
   covering cross-parameter-set prefix collisions, non-conflicting names vs.

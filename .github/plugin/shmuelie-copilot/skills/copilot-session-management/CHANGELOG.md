@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-09
+
 ### Added
 - Documented `SKILL_CHAR_BUDGET` prompt-budget triage: auditing global
   `~/.agents/skills` and `.skill-lock.json`, disabling overlapping marketplace

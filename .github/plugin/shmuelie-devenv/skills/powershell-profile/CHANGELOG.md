@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented that `Microsoft.PowerShell.PSResourceGet`'s
+  `Get-InstalledPSResource` (`Get-PSResource`) ignores `$env:PSModulePath`
+  (including `powershell.config.json` entries), contrasting `Get-Module
+  -ListAvailable` with explicit `Get-InstalledPSResource -Path <dir>` (#62).
+
 ## 2026-09-11
 
 ### Added

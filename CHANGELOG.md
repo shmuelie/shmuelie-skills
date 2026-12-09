@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **shmuelie-devenv:** documented `Get-InstalledPSResource` ignoring
+  `$env:PSModulePath` and requiring `-Path` for custom module directories in
+  `powershell-profile` (#62).
 - **shmuelie-devenv:** added PowerShell parameter-prefix compatibility guidance
   to `powershell-scripting`, covering cross-set collisions, explicit
   compatibility aliases, and a before/after binder probe verified on PowerShell

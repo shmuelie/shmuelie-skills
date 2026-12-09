@@ -62,7 +62,8 @@ from ordinary owners before any shared cache or status access.
 Idiomatic PowerShell for destructive and bulk scripts: `SupportsShouldProcess` +
 `ConfirmImpact`, native `-WhatIf`/`-Confirm` instead of custom `-Execute` or
 typed-`yes` gates, per-operation `$PSCmdlet.ShouldProcess`, anti-patterns to
-replace, and preview-then-apply verification.
+replace, parameter-prefix compatibility checks when evolving parameter
+surfaces, and preview-then-apply verification.
 
 ### powershell-gallery-publishing
 

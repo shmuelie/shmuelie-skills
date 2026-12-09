@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Parameter-prefix compatibility guidance when adding optional parameters,
+  covering cross-parameter-set prefix collisions, non-conflicting names vs.
+  explicit compatibility `[Alias(...)]`, scoping intentional short forms vs.
+  incidental truncations, and a before/after binder probe verified on
+  PowerShell 7.7.1 and Windows PowerShell 5.1.26735.1000 (#61).
+
 ## 2026-08-02
 
 ### Added

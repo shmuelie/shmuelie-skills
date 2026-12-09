@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **shmuelie-devenv:** added PowerShell parameter-prefix compatibility guidance
+  to `powershell-scripting`, covering cross-set collisions, explicit
+  compatibility aliases, and a before/after binder probe verified on PowerShell
+  7.7.1 and Windows PowerShell 5.1 (#61).
+
 ## [2.9.0] - 2026-10-09
 
 The aggregate release includes `shmuelie-copilot` 1.3.0 and `shmuelie-dotnet`

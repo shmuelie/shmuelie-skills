@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **shmuelie-copilot:** documented `SKILL_CHAR_BUDGET` prompt-budget triage and
+  `copilot config dynamicRetrieval.skills on` remediation in
+  `copilot-session-management` (#64).
 - **shmuelie-typescript:** documented Windows MSIX App Execution Alias
   (`IO_REPARSE_TAG_APPEXECLINK`) `fs.existsSync`/`fs.statSync` `EACCES` handling
   with a dead-symlink-safe `readlinkSync` + `lstatSync` + `accessSync` probe

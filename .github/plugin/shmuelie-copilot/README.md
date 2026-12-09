@@ -41,7 +41,8 @@ Diagnose and safely repair Copilot CLI sessions and manage local state:
 - Request/result pairing, session-relative ordering, and rewind/reference
   integrity, with explicitly fictional fixtures and unknown-schema stop rules.
 - Plugin, marketplace, and MCP management with native `copilot plugin ...` and
-  `copilot plugin marketplace ...` commands.
+  `copilot plugin marketplace ...` commands, plus `SKILL_CHAR_BUDGET` triage
+  and `dynamicRetrieval.skills` remediation.
 - A [scan-learnings prompt](skills/copilot-session-management/scan-learnings.prompt.md)
   for capturing reusable guidance, updating changelogs under `[Unreleased]`, and
   validating the marketplace while reserving version bumps for releases.

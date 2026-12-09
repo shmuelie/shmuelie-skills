@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented `SKILL_CHAR_BUDGET` prompt-budget triage: auditing global
+  `~/.agents/skills` and `.skill-lock.json`, disabling overlapping marketplace
+  plugins (`copilot plugin disable <plugin>@<marketplace>`), enabling
+  `copilot config dynamicRetrieval.skills on`, and trimming unused heavy
+  plugins (#64).
+
 ## 2026-10-09
 
 ### Added

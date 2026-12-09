@@ -56,6 +56,9 @@ Shared-cache guidance separates freshness, owner lifetime, atomic snapshot
 publication, and acknowledged delivery, with a disposable coordination lab.
 Terminal reporting rejects unsafe payloads and distinguishes popup descendants
 from ordinary owners before any shared cache or status access.
+Custom-module-directory guidance explains why `Get-InstalledPSResource` ignores
+`$env:PSModulePath` and requires `-Path` when inspecting `Save-PSResource`
+targets.
 
 ### powershell-scripting
 

@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-16
+
 ### Added
 - Initial skill: MSAL + WAM broker HWND anchoring in `WinExe` apps (avoiding
   `GetConsoleWindow()`), silent-token `IsSignedIn` / `MsalUiRequiredException`

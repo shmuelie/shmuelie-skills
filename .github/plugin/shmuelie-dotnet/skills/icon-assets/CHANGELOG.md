@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-16
+
 ### Added
 - Required `CopyToOutputDirectory="PreserveNewest"` for `Assets\*.png` and
   `Assets\*.ico` so loose MSIX registrations, `AppWindow.SetIcon`, tray icons,

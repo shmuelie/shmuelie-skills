@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-16
+
 ### Changed
 - Modernized data binding guidance to C# 13/14 `partial` `[ObservableProperty]`
   (`CommunityToolkit.Mvvm` 8.4+) with compiled `{x:Bind}` everywhere and active

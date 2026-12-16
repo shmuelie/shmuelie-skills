@@ -7,34 +7,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.11.0] - 2026-12-16
+
+The aggregate release includes `shmuelie-dotnet` 1.5.0 and `shmuelie-devenv`
+1.6.0. Other focused plugin versions and catalog metadata (2.1.0) are unchanged
+because the set of plugins did not change. The catalog contains 46 skills
+across eight focused plugins.
+
 ### Added
 - **shmuelie-dotnet:** new `winui3-native-aot` skill covering Native AOT
   analyzer guardrails, self-contained WinAppSDK requirements, CsWinRT `partial`
   discipline, zero-reflection replacements, `DisplayArea.FindAll()` workaround,
   Windows Community Toolkit AOT compatibility, x64/arm64 linking, `.appxsym`
-  PDB parity, and runtime verification (#71).
+  PDB parity, and runtime verification (#71, #76).
 - **shmuelie-dotnet:** new `winui3-tray-shell` skill covering
   `H.NotifyIcon.WinUI` `PopupMenu` `Command`-only handling, tray restore,
   `--minimized` startup, single-instance activation, `windows.startupTask`, and
-  toast notifications with background error surfacing (#72).
+  toast notifications with background error surfacing (#72, #76).
 - **shmuelie-dotnet:** new `windows-desktop-auth` skill covering MSAL + WAM
   HWND anchoring in `WinExe` apps, silent-token `IsSignedIn` guardrails, DPAPI
   token cache vs MSIX virtualization, device-code and WebView2 fallbacks, and
-  windowed Windows Hello (`UserConsentVerifier`) (#73).
+  windowed Windows Hello (`UserConsentVerifier`) (#73, #76).
 - **shmuelie-dotnet:** documented `[GeneratedComInterface]` 3-slot
   `IInspectable` vtable padding in `csharp-interop`, unsigned-publisher /
   `uint16` date-versioning / RID-gated self-contained / AOT `.appxsym` rules in
   `msix-store-submission`, and loose-layout `CopyToOutputDirectory` + Windows
-  11 unplated targetsize + toast logo rules in `icon-assets` (#74).
+  11 unplated targetsize + toast logo rules in `icon-assets` (#74, #76).
 - **shmuelie-devenv:** documented MSIX staging-directory cleanup and
-  `LocalCache` backup/restore guidance in `deploy-scripts` (#75).
+  `LocalCache` backup/restore guidance in `deploy-scripts` (#75, #76).
 
 ### Changed
 - **shmuelie-dotnet:** modernized `winui3-msix` to C# 13/14 `partial`
   `[ObservableProperty]` with compiled `{x:Bind}` and active `MVVMTK0045`
   enforcement, WinUI-free `*.ViewModels` test architecture, reactive TTL-cached
   MVVM lifecycles, XAML/windowing gotchas, and `CommunityToolkit.WinUI` `8.2.x`
-  patterns (#70).
+  patterns (#70, #76).
 
 ## [2.10.0] - 2026-12-09
 
@@ -445,7 +452,8 @@ and the six focused plugins debut at 1.0.0.
 - `plugin.json` manifest for `copilot plugin install`
 - `.github/plugin/marketplace.json` for marketplace discovery
 
-[Unreleased]: https://github.com/shmuelie/shmuelie-skills/compare/v2.10.0...HEAD
+[Unreleased]: https://github.com/shmuelie/shmuelie-skills/compare/v2.11.0...HEAD
+[2.11.0]: https://github.com/shmuelie/shmuelie-skills/compare/v2.10.0...v2.11.0
 [2.10.0]: https://github.com/shmuelie/shmuelie-skills/compare/v2.9.0...v2.10.0
 [2.9.0]: https://github.com/shmuelie/shmuelie-skills/compare/v2.8.0...v2.9.0
 [2.8.0]: https://github.com/shmuelie/shmuelie-skills/compare/v2.7.0...v2.8.0

@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-16
+
 ### Added
 - Initial skill: `H.NotifyIcon.WinUI` `ContextMenuMode.PopupMenu` `Command`-only
   gotcha, window restore from tray (`OverlappedPresenter` + `CsWin32`

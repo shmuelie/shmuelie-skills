@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-16
+
 ### Added
 - Unsigned MSIX publisher rule (never append the unsigned OID), `uint16`
   date-versioning (`Year.MMdd.HHmm.0`) with anchored case-sensitive manifest

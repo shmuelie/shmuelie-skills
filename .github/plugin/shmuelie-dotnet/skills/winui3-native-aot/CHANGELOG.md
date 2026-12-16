@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-16
+
 ### Added
 - Initial skill: WinUI 3 Native AOT analyzer guardrails, self-contained
   WinAppSDK requirement, CsWinRT `partial` discipline, zero-reflection

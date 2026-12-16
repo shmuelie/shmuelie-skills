@@ -31,8 +31,9 @@ transformation examples.
 ### deploy-scripts
 
 `Deploy.ps1` patterns: MSBuild auto-detection via `vswhere`, architecture
-detection, AppX loose-file layout assembly, `Add-AppxPackage -Register`,
-`WinAppDeployCmd` remote deployment, and ADB for Android.
+detection, clean AppX staging and loose-file layout assembly,
+`Add-AppxPackage -Register`, `LocalCache` state preservation when swapping
+installs, `WinAppDeployCmd` remote deployment, and ADB for Android.
 
 ### local-mcp-server-development
 

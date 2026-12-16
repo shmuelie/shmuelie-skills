@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Required `CopyToOutputDirectory="PreserveNewest"` for `Assets\*.png` and
+  `Assets\*.ico` so loose MSIX registrations, `AppWindow.SetIcon`, tray icons,
+  and toast `SetAppLogoOverride` resolve files on disk beyond `resources.pri`,
+  full Windows 11 targetsize matrix (`_altform-unplated` and
+  `_altform-lightunplated`), and 96×96 `AppLogo.png` for toast notifications (#74).
+
 ## 2026-05-10
 
 ### Added

@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- MSIX staging-directory cleanup before `makeappx` to prevent stale payload
+  contamination and `LocalCache` backup/restore guidance when swapping between
+  loose-registered dev installs and packaged installs (#75).
+
 ## 2026-03-21
 
 ### Added

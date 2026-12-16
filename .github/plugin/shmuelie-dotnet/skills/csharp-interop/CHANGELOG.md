@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- `[GeneratedComInterface]` 3-slot `IInspectable` vtable padding requirement
+  for `IInspectable`-derived WinRT interop interfaces (preventing `0xc0000005`
+  access violations), WinRT projection name-collision caveat, and preferring
+  `AppWindow.SetIcon(path)` / `CsWin32` over leaking `ExtractIconExW`
+  P/Invokes (#74).
+
 ## 2026-08-02
 
 ### Added

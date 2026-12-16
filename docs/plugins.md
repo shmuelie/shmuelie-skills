@@ -76,7 +76,7 @@ Produce specifications and proposals, measure readability, and create project ar
 ## shmuelie-dotnet
 
 Develop, package, and diagnose modern .NET and Windows applications, and analyze
-data with LINQPad/DuckDB. **11 skills.**
+data with LINQPad/DuckDB. **14 skills.**
 
 | Skill | Use it for |
 |---|---|
@@ -90,7 +90,10 @@ data with LINQPad/DuckDB. **11 skills.**
 | [msix-store-submission](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/msix-store-submission/SKILL.md) | MSIX packaging and Microsoft Store submission |
 | [msix-servicing](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/msix-servicing/SKILL.md) | Deployment hooks, full-trust servicing, migrations, and update probes |
 | [roslyn-sourcegen](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/roslyn-sourcegen/SKILL.md) | Incremental generators, analyzers, and synthetic `.mc` catalog generation |
-| [winui3-msix](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/winui3-msix/SKILL.md) | WinUI 3 binding, packaging, testing, and DI |
+| [winui3-msix](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/winui3-msix/SKILL.md) | WinUI 3 architecture, `{x:Bind}`/MVVM lifecycles, Community Toolkit, testing, and MSIX packaging |
+| [winui3-native-aot](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/winui3-native-aot/SKILL.md) | WinUI 3 Native AOT guardrails, reflection-free replacements, Toolkit AOT matrix, and verification |
+| [winui3-tray-shell](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/winui3-tray-shell/SKILL.md) | System tray (`H.NotifyIcon.WinUI`), background lifecycle, single-instance, startup tasks, and toasts |
+| [windows-desktop-auth](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/windows-desktop-auth/SKILL.md) | MSAL + WAM HWND anchoring, DPAPI/MSIX cache virtualization, OAuth fallbacks, and Windows Hello |
 
 ## shmuelie-systems
 

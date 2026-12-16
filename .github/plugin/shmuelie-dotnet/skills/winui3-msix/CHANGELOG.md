@@ -8,6 +8,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Changed
+- Modernized data binding guidance to C# 13/14 `partial` `[ObservableProperty]`
+  (`CommunityToolkit.Mvvm` 8.4+) with compiled `{x:Bind}` everywhere and active
+  `MVVMTK0045` enforcement; demoted legacy reflection `{Binding}` + `[Bindable]`
+  notes to a fallback caveat (#70).
+- Updated test architecture to prefer a dedicated WinUI-free `*.ViewModels`
+  library with thin platform seams over `<Compile Include>` file globs (#70).
+
+### Added
+- Reactive MVVM page lifecycle (`AsyncPageViewModelBase`: TTL caching,
+  `SemaphoreSlim` deduplication, `OnNavigatedTo`/`OnNavigatedFrom`, cancellable
+  commands, and `IMessenger` invalidation) (#70).
+- XAML and windowing gotchas (`InitializeComponent()` inline
+  `IsSelected="True"`/`IsOn="True"` crash, built-in `NavigationView` Settings,
+  `AppWindow.SetIcon` loose-asset copying, visible-monitor window bounds,
+  custom title bar + theme sync, `Resources.resw`, `AutomationProperties`) and
+  `CommunityToolkit.WinUI` `8.2.x` control patterns (#70).
+
 ## 2026-09-11
 
 ### Added

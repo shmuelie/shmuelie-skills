@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Unsigned MSIX publisher rule (never append the unsigned OID), `uint16`
+  date-versioning (`Year.MMdd.HHmm.0`) with anchored case-sensitive manifest
+  substitution, RID-gated `SelfContained` + .NET 9/10 restore nuance, Native
+  AOT `.appxsym` publish-PDB parity, `ContinuousIntegrationBuild=true`,
+  `THIRD-PARTY-NOTICES.txt` bundling, and hardened CI workflow permissions and
+  concurrency (#74).
+
 ## 2026-07-20
 
 ### Added

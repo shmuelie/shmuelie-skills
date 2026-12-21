@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-21
+
 ### Added
 - Initial skill: source-controlled `store/listing.json` + JSON Schema CI
   validation, 7 Partner Center artwork sizes, 10-screenshot and H.264/AAC-LC

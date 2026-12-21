@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-21
+
 ### Added
 - Documented the 7 Partner Center Store listing artwork sizes generated from
   master SVGs (`300×300`, `1080×1080`, `1440×2160`, text-free `1920×1080`,

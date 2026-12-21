@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-21
+
 ### Added
 - Documented the `ComboBox.ItemsSource = string[]` runtime Native AOT crash
   (`0xc000027b` / `E_INVALIDARG`) and `<ComboBoxItem>` fix (#78).

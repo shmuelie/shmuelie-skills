@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-21
+
 ### Added
 - Documented hybrid Linux/Windows CI offloading (running DocFX and
   `-p:EnableWindowsTargeting=true` metadata/doc tests on Linux runners while

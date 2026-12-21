@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-21
+
 ### Added
 - Initial skill: Native AOT command-based DSC v3 resource architecture
   (fast-path `dsc` subcommand, user-context execution, composable resource

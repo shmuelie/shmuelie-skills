@@ -4,6 +4,8 @@ Following [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-21
+
 ### Added
 - Documented NuGet.org Trusted Publishing `Prefix.*` glob patterns, push-only
   scope selection, the 7-day temporary activation window for private

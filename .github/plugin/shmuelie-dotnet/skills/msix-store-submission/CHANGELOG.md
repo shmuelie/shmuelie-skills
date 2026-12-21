@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-21
+
 ### Added
 - Documented `GenerateAppInstallerFile=false` / `GenerateTestArtifacts=false`,
   3-way tag/csproj/manifest version validation, `<= 1,500`-char Store release

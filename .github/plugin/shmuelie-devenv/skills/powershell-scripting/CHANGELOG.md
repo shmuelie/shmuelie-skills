@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-21
+
 ### Added
 - Documented the Windows PowerShell 5.1 UTF-8 no-BOM / Windows-1252 ASCII
   parsing trap, catastrophic multiline `\s+` regex backtracking and linear

@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Changed
+- Clarified that `.github/skills/` symlinks are optional in multi-plugin
+  marketplace repositories, documenting the Windows `core.symlinks` / Developer
+  Mode tradeoff and the portable `copilot plugin marketplace add .` workflow
+  (#107).
+
 ## 2026-12-21
 
 ### Added

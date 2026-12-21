@@ -8,6 +8,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented `GenerateAppInstallerFile=false` / `GenerateTestArtifacts=false`,
+  3-way tag/csproj/manifest version validation, `<= 1,500`-char Store release
+  notes (`store/release-notes/vX.Y.Z.txt`), `.msixupload` + `SHA256SUMS.txt` +
+  `actions/attest-build-provenance`, full Native AOT `/PDBALTPATH:%_PDB%`
+  source-path leak verification, WACK (`AppCertKit`) + clean-VM validation,
+  GitHub Actions `retention-days` storage trap, pre-public compliance checklist
+  (Privacy Policy URL, `SECURITY.md`, capability justifications, non-prod
+  gating, OAuth/history audit), Store vs. `winget-pkgs` signing matrix, and
+  cross-reference to `store-listing-automation` (#82, #83).
+
 ## 2026-12-16
 
 ### Added

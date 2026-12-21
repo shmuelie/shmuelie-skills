@@ -1,21 +1,24 @@
 {
   "name": "shmuelie-skills",
-  "description": "Custom Copilot CLI skills for software development, Copilot workflows, PowerShell profiles, plugin authoring, technical writing, Windows applications, embedded systems, and infrastructure",
+  "description": "Public GitHub Copilot CLI skills across 14 focused plugins covering .NET, WinUI 3, MSIX, Microsoft Store, NuGet, PowerShell/DSC, CI/CD, GitHub, Copilot workflows, data analysis, TypeScript CLIs, embedded/homelab systems, and technical authoring",
   "version": "3.1.0",
   "author": {
     "name": "Shmueli Englard",
     "url": "https://github.com/shmuelie"
   },
   "license": "MIT",
-  "homepage": "https://github.com/shmuelie/shmuelie-skills",
+  "homepage": "https://shmuelie.github.io/shmuelie-skills/",
   "repository": "https://github.com/shmuelie/shmuelie-skills",
   "keywords": [
-    "winui3", "msix", "csharp", "interop", "pinvoke", "dotnet",
-    "cmake", "embedded", "typescript", "cli", "shell", "wsl", "powershell",
-    "proxmox", "homeassistant", "jellyfin", "comfyui",
-    "roslyn", "source-generator", "analyzer",
+    "winui3", "msix", "microsoft-store", "csharp", "interop", "pinvoke", "dotnet", "nuget",
+    "roslyn", "source-generator", "analyzer", "openapi",
+    "powershell", "dsc", "shell", "wsl", "mcp", "threat-model",
+    "azure-pipelines", "github", "github-actions",
+    "linqpad", "duckdb", "parquet",
+    "typescript", "cli",
+    "cmake", "embedded", "proxmox", "homeassistant", "jellyfin", "comfyui",
     "qualcomm", "aic100", "stable-diffusion",
-    "copilot", "session", "plugin", "marketplace", "rfc", "readability"
+    "copilot", "session", "plugin", "marketplace", "rfc", "readability", "docfx"
   ],
   "skills": [
     ".github/plugin/shmuelie-nuget/skills/",

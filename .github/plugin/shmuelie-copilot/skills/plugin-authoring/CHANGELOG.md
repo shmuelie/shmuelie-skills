@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented Copilot CLI `1.0.128+` extensions
+  (`~/.copilot/extensions/<name>/extension.mjs`, `joinSession()`,
+  `session.rpc.ui.snapshot()`, `assistant.idle`, structured tool/subagent/
+  compaction event fields, default `no-result` passive permission handler, and
+  privacy scrubbing) (#88).
+
 ## 2026-08-09
 
 ### Added

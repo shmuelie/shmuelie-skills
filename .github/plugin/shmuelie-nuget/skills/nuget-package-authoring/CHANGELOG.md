@@ -4,6 +4,13 @@ Following [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented `DotnetTool` (`PackAsTool=true`) `IncludeSymbols=false`
+  requirement, real `PublishAot=true` CI consumer smoke testing, Apache-2.0
+  `Corvus.Text.Json.Validator` vs. `JsonSchema.Net` 9.x (`OSMFEULA`) for
+  offline schema conformance suites, and xUnit v3 + `Microsoft.Testing.Platform`
+  `global.json` / `dotnet test` flags (#85).
+
 ## 2026-09-20
 
 ### Added

@@ -5,9 +5,9 @@ description: "WinUI 3 application architecture, compiled {x:Bind} with partial [
 
 When working on WinUI 3 applications, MVVM view-model architecture, XAML gotchas,
 or MSIX packaging, apply this domain knowledge. For Native AOT (`PublishAot=true`)
-guardrails and Community Toolkit AOT compatibility, also use `winui3-native-aot`.
-For system-tray lifecycles and Windows desktop auth, see `winui3-tray-shell` and
-`windows-desktop-auth`.
+guardrails, see `winui3-native-aot`; for `CommunityToolkit.WinUI` controls and
+AOT-safe migrations, see `winui3-community-toolkit`. For system-tray lifecycles
+and Windows desktop auth, see `winui3-tray-shell` and `windows-desktop-auth`.
 
 # WinUI 3 / MSIX / WinAppSDK — Domain Knowledge
 
@@ -112,10 +112,19 @@ or later-declared XAML controls are initialized.
   properties, or set `SelectedIndex` *after* `InitializeComponent()`, resolve DI
   fields *before* `InitializeComponent()`, and null-guard code-behind handlers.
 
-### `NavigationView` Settings Item
-`NavigationView` renders a built-in Settings gear when `IsSettingsVisible="True"`.
-Handle `args.IsSettingsSelected` instead of adding a second custom Settings
-`NavigationViewItem` in `FooterMenuItems` (which creates duplicate Settings tabs).
+### `NavigationView` Settings & Conditional Navigation Items
+- `NavigationView` renders a built-in Settings gear when `IsSettingsVisible="True"`.
+  Handle `args.IsSettingsSelected` instead of adding a second custom Settings
+  `NavigationViewItem` in `FooterMenuItems` (which creates duplicate Settings tabs).
+- **Conditional navigation items with live fallback**: when an optional sidebar
+  tab depends on an external tool or user setting, bind its visibility to a
+  ViewModel property refreshed on `SettingsChangedMessage`. If the currently
+  active tab becomes unavailable, automatically fall back to the default home
+  page rather than stranding the user on a hidden view.
+- **Dynamic About version (`IAppInfoProvider`)**: expose the live app version
+  behind a thin WinUI-free `IAppInfoProvider` reading MSIX
+  `Package.Current.Id.Version` with an assembly-version fallback for unpackaged
+  runs and unit tests — never hardcode version numbers in Settings XAML.
 
 ### Window Icon & Loose MSIX Layout Assets
 - `<ApplicationIcon>Assets\app.ico</ApplicationIcon>` embeds the icon in the
@@ -138,11 +147,33 @@ Handle `args.IsSettingsSelected` instead of adding a second custom Settings
 - **Localization**: keep user-facing strings in `Strings/en-US/Resources.resw`
   bound via `x:Uid` with `<Resource Language="x-generate" />` in
   `Package.appxmanifest`.
-- **Accessibility**: set `AutomationProperties.HeadingLevel`,
-  `AutomationProperties.Name` (especially on icon-only buttons), and
-  `AutomationProperties.LiveSetting` on dynamic status banners.
+- **Accessibility & Title-Bar UIA**:
+  - Set `AutomationProperties.HeadingLevel`, `AutomationProperties.Name`
+    (especially on icon-only buttons), and `AutomationProperties.LiveSetting`
+    on dynamic status banners.
+  - **Do not put static `AutomationProperties.Name` on live status indicators** —
+    it overrides the dynamic text (`Online`, active state, signed-in user) in
+    screen readers and UI Automation; include the live value in the bound
+    accessible name.
+  - Hide decorative separators (such as `|` in custom title bars) from UIA with
+    `AutomationProperties.AccessibilityView="Raw"`.
+  - Assign explicit `AutomationProperties.AutomationId` values on
+    `NavigationViewItem`s for reliable keyboard/UIA navigation and UI tests.
+- **Sensitive Inputs & Shell UX Polish**:
+  - Use `PasswordBox` (`PasswordRevealMode="Peek"`) with non-empty validation
+    instead of cleartext `TextBox` for access tokens or PATs.
+  - Clear `NavigationView.AutoSuggestBox` text after submitting a global search
+    query, and keep icon-only command-bar buttons (e.g., Refresh) aligned at a
+    consistent `32px` height.
 
 ### Layout Gotchas
+- **`ScrollViewer` + `StackPanel` (`MaxWidth` + `HorizontalAlignment="Stretch"`) horizontal overflow**:
+  a stretched `StackPanel` with `MaxWidth` inside a default `ScrollViewer` can
+  shift right and clip right-edge labels and `SettingsExpander` chevrons at
+  medium desktop widths (e.g., `1240×800`). Set
+  `HorizontalScrollMode="Disabled"` and
+  `HorizontalScrollBarVisibility="Disabled"` on the `ScrollViewer` and
+  left-align padded page content.
 - `GridView`/`ItemsWrapGrid`: `ItemsPanelRoot` is `null` while the control is
   `Collapsed`; `SizeChanged` timing can lag visibility changes.
 - `UniformGridLayout` in `ItemsRepeater` does not stretch items to fill parent
@@ -151,21 +182,14 @@ Handle `args.IsSettingsSelected` instead of adding a second custom Settings
 
 ## Windows Community Toolkit (`CommunityToolkit.WinUI.*` `8.2.x`)
 
-High-value Windows 11 controls available on `nuget.org` (verified compatible with
-compiled `{x:Bind}` and Release Native AOT):
-- `Controls.SettingsControls` — `SettingsCard`, `SettingsExpander` (native Win11 Settings layout).
-- `Controls.Sizers` — `GridSplitter` (horizontal master/detail and vertical log/pane resizing).
-- `Controls.Primitives` — `WrapPanel` (prevents narrow-window action-button clipping), `SwitchPresenter` (bind `Value` via `{x:Bind}` to a typed ViewModel property, not reflection `{Binding SelectedItem.Tag, ElementName=...}`).
-- `Controls.Segmented` — `Segmented` / `SegmentedItem` pills (replaces legacy `Pivot`).
-- `Controls.MetadataControl` — bullet-separated metadata rows without `<Run Text=" • " />` chains.
-- `Helpers` — `NetworkHelper.Instance.NetworkChanged` for Online/Offline badges and reconnect auto-sync (always unsubscribe in `Window.Closed`).
-- `Extensions` — `DispatcherQueueTimer.Debounce(...)` for debounced live search (stop the timer in `OnNavigatedFrom`) and `TextBoxExtensions`.
-- `Animations` — `Implicit.ShowAnimations` for subtle card entrances.
-
-Avoid reflection-dependent Toolkit types (`AdvancedCollectionView`,
-`ObservableValidator`) and non-NuGet.org Labs packages (`Labs.WinUI.Shimmer`)
-when targeting Native AOT — see `winui3-native-aot` for the full compatibility
-matrix.
+Prefer stable `nuget.org` `CommunityToolkit.WinUI.*` `8.2.x` packages
+(`SettingsCard`/`SettingsExpander`, `GridSplitter`, `WrapPanel`,
+`SwitchPresenter`, `Segmented`, `MetadataControl`, `NetworkHelper`,
+`DispatcherQueueTimer.Debounce`, `TextBoxExtensions`, `Implicit` animations)
+and avoid reflection-dependent types (`AdvancedCollectionView`,
+`ObservableValidator`) or non-NuGet.org Labs packages (`Labs.WinUI.Shimmer`).
+See **`winui3-community-toolkit`** for concrete XAML/C# recipes, cleanup rules,
+and Native AOT reflection-removal migrations.
 
 ## DI Pattern
 - Compose services explicitly at startup (`Host.CreateEmptyApplicationBuilder`
@@ -190,6 +214,16 @@ matrix.
   packages (or `neutral` when Store/packaging resolves architecture).
 - Framework dependency on `WindowsAppRuntime` must match the installed version
   unless `<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>` is used.
+- **Background update continuity**: declare `uap17:UpdateWhileInUse="defer"` on
+  long-running background or tray apps so Microsoft Store updates defer until
+  exit instead of terminating an active user session.
+- **Packaged IPC & COM peer trust**: when a packaged app authenticates a named
+  pipe or external COM plugin, verify peers by **Package Family Name**
+  (`GetNamedPipeServerProcessId`, `GetPackageFamilyName`,
+  `GetCurrentPackageFamilyName`) and package integrity
+  (`Package.Status.VerifyIsOK()`, `Package.VerifyContentIntegrityAsync()`, and
+  `<com:ExeServer>` CLSID ownership in `<InstalledPath>\AppxManifest.xml`)
+  rather than relying on raw executable paths (which change across Store updates).
 
 ### Building & Packaging Troubleshooting
 - Single-project MSIX packaging tasks require **Visual Studio MSBuild** (not

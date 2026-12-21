@@ -8,6 +8,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented `ScrollViewer` + `StackPanel` (`MaxWidth`/`Stretch`) horizontal
+  overflow/chevron clipping fix, custom title-bar UIA pitfalls (live
+  `AutomationProperties.Name`, `AccessibilityView="Raw"` on decorative
+  separators, `NavigationViewItem` `AutomationId`), `PasswordBox` (`Peek`) for
+  sensitive tokens, `AutoSuggestBox` post-submit clearing, `32px` icon-button
+  alignment, dynamic `IAppInfoProvider` version display, conditional
+  `NavigationViewItem` live fallback, `uap17:UpdateWhileInUse="defer"`, and
+  PFN/integrity-based packaged peer verification (#79).
+
+### Changed
+- Trimmed the Windows Community Toolkit summary to cross-reference the new
+  dedicated `winui3-community-toolkit` skill (#81).
+
 ## 2026-12-16
 
 ### Changed

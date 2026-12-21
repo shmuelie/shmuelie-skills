@@ -145,3 +145,42 @@ if ($legacy.ServerName -ne 'example' -or
 ```
 
 *Exercised on PowerShell 7.7.1 (`pwsh`) and Windows PowerShell 5.1.26735.1000 (`powershell.exe`).*
+
+## Windows PowerShell 5.1 UTF-8 (No BOM) / Windows-1252 Trap
+
+Windows PowerShell 5.1 reads `.ps1` files that lack a UTF-8 BOM using the
+system ANSI code page (`Windows-1252`). Multi-byte UTF-8 punctuation inside
+strings or comments (such as em-dashes, smart quotes, or Unicode arrows) decodes
+into mojibake that can corrupt adjacent closing quotes and fail parsing on
+Windows CI runners even when PowerShell 7 parses the file cleanly.
+
+- **Fix**: keep cross-shell `.ps1` scripts **pure ASCII** (`--`, `->`, or
+  `[char]0x2014` when Unicode output is needed) or save explicitly as UTF-8 with
+  BOM, and parse/test cross-shell scripts under Windows PowerShell 5.1 in CI.
+
+## Avoid Catastrophic Regex Backtracking with Multiline `\s+`
+
+Multiline patterns like `(?m)^key:\s*\r?\n(?:\s+.*\r?\n)*?\s+subkey:` hang
+PowerShell indefinitely when `subkey:` is absent: `\s+` matches newlines and
+overlaps with `.*\r?\n`, causing exponential backtracking.
+
+- **Fix**: replace nested multiline regexes for YAML or config inspection with
+  a simple linear line-scanning helper (`foreach ($line in ...)`), and add
+  negative-match regression tests against real configuration files.
+
+## Pester CI Sharding & Parallel Module Validation
+
+Large Pester suites running serially on `windows-latest` can exceed 20 minutes.
+- Build and validate independent modules in parallel (`ForEach-Object -Parallel -ThrottleLimit 4`).
+- Add deterministic `-ShardIndex` / `-ShardCount` partitioning across discovered
+  `Describe` blocks in your test runner and fan out across a GitHub Actions
+  matrix (observed >5× wall-clock speedup on cold caches).
+
+## NuGet.Config `<disabledPackageSources>` Inheritance Gotcha
+
+When PowerShell scripts invoke `dotnet restore` / `dotnet build` with a
+repo-local `nuget.config`, `<packageSources><clear /></packageSources>` does
+**not** clear `<disabledPackageSources>` inherited from the user's global
+`NuGet.Config`. If a user disabled a source (such as `nuget.org`) globally,
+clean-cache restores fail with `NU1100` unless `<disabledPackageSources>` is
+explicitly cleared or overridden in the repo config.

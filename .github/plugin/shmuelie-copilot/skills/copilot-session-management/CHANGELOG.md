@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Changed
+- Scoped the passive `--ui-server` observation section to note that Copilot CLI
+  `1.0.128+` `joinSession()` extensions (documented in `plugin-authoring`)
+  supersede `--ui-server` observation for local interactive sessions while
+  preserving resume-hazard rules for older builds or out-of-process observers
+  (#88).
+
 ## 2026-12-09
 
 ### Added

@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented hybrid Linux/Windows CI offloading (running DocFX and
+  `-p:EnableWindowsTargeting=true` metadata/doc tests on Linux runners while
+  keeping Native AOT/MSIX/Windows-runtime jobs on Windows) and GitHub-hosted
+  `windows-2025` (`VC.Tools.ARM64`) / `windows-11-arm` split patterns (#87).
+
 ## 2026-09-11
 
 ### Added

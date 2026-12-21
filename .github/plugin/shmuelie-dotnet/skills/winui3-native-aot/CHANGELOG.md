@@ -8,6 +8,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented the `ComboBox.ItemsSource = string[]` runtime Native AOT crash
+  (`0xc000027b` / `E_INVALIDARG`) and `<ComboBoxItem>` fix (#78).
+- Documented full Native AOT binary/PDB source-path stripping (`Deterministic`,
+  `PathMap`, `ContinuousIntegrationBuild`, `/PDBALTPATH:%_PDB%`) with leak
+  verification, adjacent native sidecar DLL bundling (`msalruntime.dll`),
+  `Vecc.YamlDotNet.Analyzers.StaticGenerator`, `windows-11-arm` native ARM64
+  linking, and cross-reference to `winui3-community-toolkit` (#78, #81).
+
 ## 2026-12-16
 
 ### Added

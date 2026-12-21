@@ -116,6 +116,25 @@ Match the icon style to the target platform:
 </uap:VisualElements>
 ```
 
+## Partner Center Store Listing Artwork
+
+In addition to packaged MSIX `Assets/` icons, Partner Center requires 7 Store
+listing images. Generate them alongside MSIX icons from master SVGs
+(`assets/icon.svg` and `assets/icon-wide.svg`) into `store/assets/`:
+
+| Asset | Size | Notes |
+|---|---:|---|
+| `Icon` | `300 × 300` | Square Store app icon |
+| `StoreLogoSquare` | `1080 × 1080` | 1:1 Store box art |
+| `StoreLogo9x16` | `1440 × 2160` | 2:3 / 9:16 Store poster art |
+| `PromotionalArt16x9` | `1920 × 1080` | **Text-free** 16:9 promotional hero art |
+| Medium square tile | `358 × 358` | Promotional square |
+| Feature showcase | `1000 × 800` | Feature banner |
+| Compact wide banner | `414 × 180` | Compact Store banner |
+
+See `store-listing-automation` for schema validation, screenshots, trailers,
+and delta-only submission bundles.
+
 ## NuGet Package Icons
 
 ### Requirements
@@ -159,3 +178,11 @@ When a repo has multiple NuGet packages, use a single icon in `assets/` and refe
 ### Build Integration
 - Place favicon files in the static assets directory (e.g., `www/`).
 - Copy to output during build (gulp `copyStatic` task, or similar).
+
+### DocFX Navbar Logo Sizing
+- Prefer the vector SVG (`images/icon.svg`) for `_appLogoPath` in `docfx.json`
+  instead of a large raster PNG.
+- Add a custom template CSS override (`template/public/main.css`, listed in
+  `docfx.json`'s `template` array) constraining `#logo` (for example,
+  `height: 32px; width: 32px; margin-right: 0.5rem;`) so the navbar logo stays
+  proportionate across themes and DPIs.

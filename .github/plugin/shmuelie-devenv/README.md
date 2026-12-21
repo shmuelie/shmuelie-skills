@@ -35,6 +35,17 @@ detection, clean AppX staging and loose-file layout assembly,
 `Add-AppxPackage -Register`, `LocalCache` state preservation when swapping
 installs, `WinAppDeployCmd` remote deployment, and ADB for Android.
 
+### dsc-v3-resources
+
+Microsoft DSC v3 command-based and PowerShell-adapted resources: Native AOT
+fast-path `dsc` subcommands, user-context `%APPDATA%`/MSIX redirection,
+composable resource granularity, `JsonSchemaExporter` Draft 2020-12
+`schema.command`, atomic `Mutex`-guarded writes, MSIX root
+`*.dsc.resource.json` auto-discovery (`Microsoft.Windows.Appx/Discover`),
+offline `Corvus.Text.Json.Validator` schema conformance, PowerShell adapter
+pretest gotchas (`implementsPretest: false`, `Set()` pretest guard, camelCase
+properties), YAML leading-`[` expression trap, and build-time `.psm1` assembly.
+
 ### local-mcp-server-development
 
 Build local MCP servers in .NET that drive desktop applications via COM/WinRT:
@@ -67,7 +78,9 @@ Idiomatic PowerShell for destructive and bulk scripts: `SupportsShouldProcess` +
 `ConfirmImpact`, native `-WhatIf`/`-Confirm` instead of custom `-Execute` or
 typed-`yes` gates, per-operation `$PSCmdlet.ShouldProcess`, anti-patterns to
 replace, parameter-prefix compatibility checks when evolving parameter
-surfaces, and preview-then-apply verification.
+surfaces, Windows PowerShell 5.1 Windows-1252 ASCII parsing, multiline `\s+`
+regex backtracking avoidance, deterministic Pester CI sharding, `NuGet.Config`
+`<disabledPackageSources>` inheritance, and preview-then-apply verification.
 
 ### powershell-gallery-publishing
 
@@ -95,7 +108,8 @@ Includes a reduced synthetic fixture and a profile-gated parsing example.
 
 Clean-image Windows runner bootstrap, workload-compatible toolchains, actual
 service identity, job-scoped SDK permissions, readiness evidence, short-lived
-credentials, and created-resource-only recovery.
+credentials, created-resource-only recovery, hybrid Linux/Windows CI offloading,
+and GitHub-hosted `windows-2025` / `windows-11-arm` split patterns.
 
 ## Example requests
 

@@ -58,6 +58,7 @@ not only during Release MSIX publishing:
 | **`MVVMTK0045`** (field-backed `[ObservableProperty]`) | Do **not** suppress `MVVMTK0045`. Convert to C# 13/14 `public partial T Prop { get; set; }` (`CommunityToolkit.Mvvm` 8.4+). |
 | Reflection `{Binding ...}` (e.g., `{Binding SelectedItem.Tag, ElementName=Tabs}` on `SwitchPresenter`) | Replace with compiled `{x:Bind}` bound to a typed ViewModel property updated from `SelectionChanged`. |
 | `DisplayMemberPath="Name"` on `ComboBox` / `ListView` | Reflection-based property lookup breaks under trimming/AOT. Use a typed `<DataTemplate x:DataType="...">` with `{x:Bind Name}`. |
+| **`ComboBox.ItemsSource = string[]` crashes at runtime (`0xc000027b` / `E_INVALIDARG`)** | Builds with **zero** AOT/trim warnings, then crashes `Microsoft.UI.Xaml.dll` / `CoreMessagingXP.dll` on pages or `ContentDialog`s (or throws `"Value does not fall within the expected range."`). Replace `string[]` `ItemsSource` bindings with explicit `<ComboBoxItem>` children (or an AOT-projected collection/template) and guard dialog presentation with `try/catch`. |
 | **`DisplayArea.FindAll()` throws `E_NOINTERFACE` under Native AOT** | Do not rely on `DisplayArea.FindAll()` for multi-monitor window-bounds validation under AOT. Enumerate visible work areas via `CsWin32` (`EnumDisplayMonitors` + `GetMonitorInfo`). |
 
 ## Common AOT Blockers & Zero-Reflection Replacements
@@ -95,16 +96,27 @@ not only during Release MSIX publishing:
   assembly scanning or open `GetService(Type)` on statically unknown types.
 - Use source-generated `[LoggerMessage]` for structured logging.
 
-### 5. Third-Party SDKs & WebView2
+### 5. Third-Party SDKs, Native Sidecar DLLs, YAML & WebView2
 - When an unavoidable third-party SDK uses internal reflection on its own model
   types, scope preservation narrowly with `<TrimmerRootAssembly Include="Sdk.AssemblyName" />`
   plus a contract/smoke test — never disable trimming globally.
+- **Adjacent native sidecar DLLs**: when AOT apps depend on native broker or
+  interop binaries (for example, `msalruntime.dll` for MSAL WAM), verify the
+  packaging script copies those sidecar DLLs alongside the native `.exe` in
+  both MSIX and portable ZIP layouts.
+- **Reflection-free YAML under AOT**: standard `YamlDotNet` reflection
+  deserialization fails trimming/AOT; use
+  `Vecc.YamlDotNet.Analyzers.StaticGenerator` with a static `StaticContext`
+  when parsing YAML in `PublishAot=true` apps.
 - **WebView2 caveat**: `Microsoft.Web.WebView2` / WinUI `WebView2` has historically
   lagged full Native AOT compatibility. Prefer external browser / WAM broker auth
   in AOT apps; if `WebView2` is required, verify your exact SDK + `PublishAot`
   combination end-to-end before committing to it.
 
 ## Windows Community Toolkit (`CommunityToolkit.WinUI.*`) AOT Matrix
+
+See `winui3-community-toolkit` for full XAML/C# control recipes and
+reflection-removal migrations. Summary for `8.2.x` on `nuget.org`:
 
 | Package / Type | Native AOT Status (`8.2.x` on `nuget.org`) | Notes |
 |---|---|---|
@@ -130,12 +142,21 @@ set PATH=C:\Program Files (x86)\Microsoft Visual Studio\Installer;%PATH%
 ```
 
 Use `amd64_arm64` (cross-compile from x64 host) or `arm64` for ARM64 builds, and
-scope the environment change to the build shell.
+scope the environment change to the build shell. On GitHub Actions, `windows-2025`
+includes `VC.Tools.ARM64` for cross-compilation and `windows-11-arm` supports
+native `win-arm64` AOT linking.
 
-### Packaging Publish PDBs (`.appxsym`)
-Ensure your MSIX packaging script archives the **real Native AOT publish PDB**
-from the publish output (matching the packaged native `.exe` bytes) into
-`.appxsym`, rather than an intermediate JIT build PDB.
+### Packaging Publish PDBs (`.appxsym`) & Source-Path Stripping
+- Ensure your MSIX packaging script archives the **real Native AOT publish PDB**
+  from the publish output (matching the packaged native `.exe` bytes) into
+  `.appxsym`, rather than an intermediate JIT build PDB.
+- **`ContinuousIntegrationBuild=true` alone is not enough for AOT PDBs**: native
+  linking can still embed local workstation and user-profile paths into the
+  binary or PDB. Combine `<Deterministic>true</Deterministic>`, `<PathMap>`,
+  `<ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>`, and native
+  linker `/PDBALTPATH:%_PDB%` (via `<LinkerArg Include="/PDBALTPATH:%_PDB%" />`),
+  then scan both the packaged `.exe` and `.pdb` in CI to assert zero leaked
+  workspace or user-profile paths.
 
 ### Proving the Packaged App Is Truly Native AOT
 A green build is not proof that the packaged MSIX contains the AOT binary:

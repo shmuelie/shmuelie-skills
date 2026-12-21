@@ -51,7 +51,40 @@ from `resources.pri`. Ensure `Assets\*.ico` has
 packaged MSIX builds both resolve the icon at
 `Path.Combine(AppContext.BaseDirectory, "Assets", "app.ico")`.
 
+### Windowless Tray-Only Apps & Pure Win32 AOT Tray Hosts
+- **Tray-only settings (`ContextMenuStrip`)**: for lightweight background
+  utilities that do not need a persistent Settings window, expose full settings
+  parity directly on the tray context menu. Keep checkbox toggle items' parent
+  menu open for multi-select ergonomics, and load DPI-appropriate frames
+  (`16/20/24/32/48/256px`) from an embedded `App.ico` instead of `SystemIcons`
+  (surfacing status/errors in the tooltip and menu header).
+- **Pure Win32 Native AOT tray host**: in non-WinUI tray services where
+  WinForms `NotifyIcon` blocks `PublishAot=true`, replace it with a minimal
+  `CsWin32` `Shell_NotifyIconW` + hidden message-window host.
+
 ## Background & Window Lifecycle
+
+### CLI + Tray Dual-Subsystem Pattern (vs. `AttachConsole`)
+Windows shells (`pwsh.exe`, `powershell.exe`, `cmd.exe`) decide whether to
+block and wire `stdout`/`stderr` from the PE header subsystem (`WinExe` vs.
+`Exe`) **before `Main` executes**. A `WinExe` binary silently drops `--version`,
+`--help`, and `--console` output unless explicitly piped.
+- **Recommended pattern**: ship the main executable as `<OutputType>Exe</OutputType>`
+  so CLI invocations block and emit output natively, and detach bare `--tray`
+  launches via `CreateProcess` (`CREATE_NO_WINDOW`, `bInheritHandles: false`)
+  so no console window flashes or inherits caller pipes.
+- Pair it with a tiny `<OutputType>WinExe</OutputType>` GUI launcher that
+  spawns the server with `--tray` (`CREATE_NO_WINDOW`) for Explorer, Start
+  Menu, and startup shortcuts.
+
+### Avoid UI-Thread Shutdown Deadlocks
+Calling `host.StopAsync().GetAwaiter().GetResult()` or `DisposeAsync()`
+synchronously inside a WinForms tray click handler can deadlock shutdown and
+leave an orphan process holding the single-instance mutex.
+- **Fix**: inside the menu handler, dispose the tray icon and owner window and
+  call `ExitThread()`; after `Application.Run` returns, clear
+  `SynchronizationContext.SetSynchronizationContext(null)` and run
+  `StopAsync`/`DisposeAsync` on a thread-pool task.
 
 ### Minimize-to-Tray vs. True Quit
 - Intercept `AppWindow.Closing`: when `MinimizeToTrayOnClose` is enabled and the
@@ -125,6 +158,32 @@ AppNotificationManager.Default.Show(builder.BuildNotification());
   in both loose-file and packaged installs.
 - Always check `AppNotificationManager.IsSupported()` and guard against missing
   package identity in unpackaged test runs.
+
+### Live Indeterminate Progress Toasts (`AppNotificationProgressBar` Gotcha)
+`AppNotificationProgressData.Value` is a `double` and defaults to `0`, so
+progress cards constructed purely through typed progress-data properties render
+a static empty grey bar instead of animated indeterminate dots.
+- **Fix**: emit `value="indeterminate"` directly on the `<progress>` element
+  in the toast XML while data-binding `title`, `status`, and
+  `valueStringOverride`:
+  ```xml
+  <progress title="{progressTitle}"
+            value="indeterminate"
+            valueStringOverride="{progressValueString}"
+            status="{progressStatus}" />
+  ```
+- **Lifecycle discipline for live progress cards**:
+  - Post with **`SuppressDisplay = true`** so cards appear silently in
+    Notification Center without banner popups.
+  - Put live progress cards in a **separate notification `Group`** (e.g.,
+    `live-progress`) with the same per-session `Tag` so updates and removals
+    never disturb or unpin interactive inline-reply toasts.
+  - Debounce initial creation (e.g., 2–3s) and coalesce in-place
+    `AppNotificationManager.Default.UpdateAsync(...)` calls (e.g., 1.5s).
+  - Treat `AppNotificationProgressResult.AppNotificationNotFound` as a per-turn
+    dismissal latch so a card dismissed by the user does not pop back mid-turn.
+  - Remove the progress card explicitly on completion, error, pause, or
+    disconnect.
 
 ### Never Swallow Background Tray Errors
 Actions triggered from the tray menu (for example, quick-start, reconnect, stop

@@ -32,7 +32,7 @@ troubleshooting.
 
 | Plugins | Skills | Aggregate installs |
 |---:|---:|---:|
-| 8 | 46 | 1 |
+| 8 | 49 | 1 |
 
 ## Focused plugins
 
@@ -40,10 +40,10 @@ troubleshooting.
 |---|---:|---|
 | [`shmuelie-nuget`](plugins.md#shmuelie-nuget) | 4 | Library projects, NuGet authoring, CI, and releases |
 | [`shmuelie-github`](plugins.md#shmuelie-github) | 5 | Issue/PR workflows, design readiness, repository administration, and releases |
-| [`shmuelie-copilot`](plugins.md#shmuelie-copilot) | 6 | Copilot sessions, reports, playbooks, scripted batch execution, and plugin authoring |
-| [`shmuelie-devenv`](plugins.md#shmuelie-devenv) | 9 | PowerShell, shell, deployment, CI, local MCP servers, and threat-model files |
+| [`shmuelie-copilot`](plugins.md#shmuelie-copilot) | 6 | Copilot sessions, reports, playbooks, scripted batch execution, and plugin/extension authoring |
+| [`shmuelie-devenv`](plugins.md#shmuelie-devenv) | 10 | PowerShell, DSC v3 resources, shell, deployment, CI, local MCP servers, and threat-model files |
 | [`shmuelie-authoring`](plugins.md#shmuelie-authoring) | 4 | RFC-style specifications, readability, project proposals, and artwork |
-| [`shmuelie-dotnet`](plugins.md#shmuelie-dotnet) | 14 | Shared .NET APIs, API clients, interop, diagnostics, DuckDB, WinUI 3, Native AOT, tray/auth, MSIX, and assets |
+| [`shmuelie-dotnet`](plugins.md#shmuelie-dotnet) | 16 | Shared .NET APIs, API clients, interop, diagnostics, DuckDB, WinUI 3, Community Toolkit, Native AOT, tray/auth, MSIX, Store listing automation, and assets |
 | [`shmuelie-systems`](plugins.md#shmuelie-systems) | 3 | Embedded C++, homelab infrastructure, and AI accelerators |
 | [`shmuelie-typescript`](plugins.md#shmuelie-typescript) | 1 | Reliable TypeScript and Node.js command-line applications |
 

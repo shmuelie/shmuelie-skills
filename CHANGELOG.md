@@ -7,6 +7,53 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **shmuelie-dotnet:** new `winui3-community-toolkit` skill covering verified
+  `nuget.org` `CommunityToolkit.WinUI.*` `8.2.x` packages vs. Labs warnings,
+  Native AOT reflection-removal migrations, concrete control/helper recipes and
+  cleanup rules, and `CommunityToolkit.Mvvm` `8.4+` `partial`
+  `[ObservableProperty]` patterns (#81).
+- **shmuelie-dotnet:** new `store-listing-automation` skill covering
+  source-controlled `store/listing.json` + JSON Schema CI validation, 7 Partner
+  Center artwork sizes, 10-screenshot and H.264/AAC-LC Fast Start trailer
+  pipelines with WebVTT captions, deterministic `*_store-listing.zip`
+  submission bundles, cross-PowerShell SHA-256 delta-only diffing, and Windows
+  PowerShell 5.1 ASCII/encoding guardrails (#83).
+- **shmuelie-devenv:** new `dsc-v3-resources` skill covering Native AOT
+  command-based DSC v3 resources, `JsonSchemaExporter` Draft 2020-12
+  `schema.command`, MSIX root manifest auto-discovery, `Corvus.Text.Json.Validator`
+  schema conformance, PowerShell adapter pretest gotchas, YAML leading-`[`
+  expression traps, and build-time `.psm1` assembly (#84).
+- **shmuelie-dotnet:** updated `winui3-native-aot` (`ComboBox.ItemsSource = string[]`
+  runtime AOT crash, `/PDBALTPATH:%_PDB%` symbol/binary path stripping, sidecar
+  native DLLs, AOT YAML, `windows-11-arm`), `winui3-msix` (`ScrollViewer`
+  overflow, TitleBar UIA accessibility, `PasswordBox` token inputs, dynamic
+  `IAppInfoProvider` version, conditional `NavigationView` fallback,
+  `uap17:UpdateWhileInUse="defer"`, PFN/integrity peer verification),
+  `winui3-tray-shell` (indeterminate `AppNotificationProgressBar` XML,
+  windowless tray menus, dual-subsystem `Exe` + `WinExe` launchers, async
+  shutdown deadlock avoidance, Win32 AOT tray host), `msix-store-submission`
+  (`GenerateAppInstallerFile`/`GenerateTestArtifacts`, 3-way version parity,
+  1,500-char release notes, `.msixupload` + provenance, WACK/clean-VM checks,
+  Actions `retention-days`, pre-public compliance checklist, Store vs.
+  `winget-pkgs` signing matrix), and `icon-assets` (7 Partner Center art sizes
+  and DocFX SVG logo sizing) (#78, #79, #80, #82).
+- **shmuelie-devenv:** updated `powershell-scripting` (Windows PowerShell 5.1
+  Windows-1252 ASCII parsing, multiline `\s+` regex backtracking, Pester CI
+  sharding, `NuGet.Config` `<disabledPackageSources>` inheritance) and
+  `windows-self-hosted-runner` (hybrid Linux/Windows CI offloading and
+  GitHub-hosted `windows-2025` / `windows-11-arm` splits) (#86, #87).
+- **shmuelie-nuget:** updated `nuget-release` (Trusted Publishing `Prefix.*`
+  glob patterns, push-only scopes, 7-day private-repo activation window,
+  `ENABLE_NUGET_PUBLISH` rollout gating) and `nuget-package-authoring`
+  (`DotnetTool` `IncludeSymbols=false`, real `PublishAot=true` consumer smoke
+  tests, `Corvus.Text.Json.Validator` vs. `JsonSchema.Net` 9.x licensing, xUnit
+  v3 + `Microsoft.Testing.Platform`) (#85).
+- **shmuelie-copilot:** updated `plugin-authoring` and
+  `copilot-session-management` with Copilot CLI `1.0.128+` `joinSession()`
+  extensions, `session.rpc.ui.snapshot()`, structured progress events, default
+  `no-result` passive observation, and updated `--ui-server` scoping (#88).
+
 ## [2.11.0] - 2026-12-16
 
 The aggregate release includes `shmuelie-dotnet` 1.5.0 and `shmuelie-devenv`

@@ -8,6 +8,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented the `AppNotificationProgressBar` indeterminate progress bug
+  (`value="indeterminate"` XML workaround, `SuppressDisplay = true`, separate
+  `Group`, debounce/coalescing, and `AppNotificationNotFound` dismissal latch)
+  (#80).
+- Documented windowless tray-only `ContextMenuStrip` apps (stay-open toggles,
+  multi-DPI embedded `App.ico`), dual-subsystem `Exe` + `WinExe` CLI/tray
+  launchers, WinForms UI-thread async shutdown deadlock avoidance, and pure
+  Win32 `Shell_NotifyIconW` AOT tray hosts (#80).
+
 ## 2026-12-16
 
 ### Added

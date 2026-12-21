@@ -47,12 +47,14 @@ Operate and understand Copilot CLI itself. **6 skills.**
 
 ## shmuelie-devenv
 
-Build reliable developer shells, profiles, deployment scripts, and local
-integrations and inspect threat-model files read-only. **9 skills.**
+Build reliable developer shells, profiles, DSC v3 resources, deployment
+scripts, and local integrations and inspect threat-model files read-only.
+**10 skills.**
 
 | Skill | Use it for |
 |---|---|
 | [deploy-scripts](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-devenv/skills/deploy-scripts/SKILL.md) | Build discovery and multi-platform deployment |
+| [dsc-v3-resources](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-devenv/skills/dsc-v3-resources/SKILL.md) | Native AOT command-based DSC v3 resources, MSIX discovery, and adapter pretest gotchas |
 | [azure-pipelines-powershell](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-devenv/skills/azure-pipelines-powershell/SKILL.md) | Pipeline expression timing, PowerShell value binding, versioning, and publication gates |
 | [local-mcp-server-development](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-devenv/skills/local-mcp-server-development/SKILL.md) | Local .NET MCP servers for desktop automation |
 | [powershell-gallery-publishing](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-devenv/skills/powershell-gallery-publishing/SKILL.md) | Tag-triggered PowerShell Gallery publishing and module releases |
@@ -75,8 +77,8 @@ Produce specifications and proposals, measure readability, and create project ar
 
 ## shmuelie-dotnet
 
-Develop, package, and diagnose modern .NET and Windows applications, and analyze
-data with LINQPad/DuckDB. **14 skills.**
+Develop, package, submit, and diagnose modern .NET and Windows applications,
+and analyze data with LINQPad/DuckDB. **16 skills.**
 
 | Skill | Use it for |
 |---|---|
@@ -86,13 +88,15 @@ data with LINQPad/DuckDB. **14 skills.**
 | [event-contracts](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/event-contracts/SKILL.md) | Typed diagnostic fields, retry/activity correlation, and decoded-event inspection |
 | [openapi-client-generation](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/openapi-client-generation/SKILL.md) | Reproducible HTTP clients, endpoint ownership, and fake-transport validation |
 | [dotnet-project-init](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/dotnet-project-init/SKILL.md) | General repository, solution, application, test, and CI setup |
-| [icon-assets](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/icon-assets/SKILL.md) | Application, MSIX, NuGet, and web icon assets |
-| [msix-store-submission](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/msix-store-submission/SKILL.md) | MSIX packaging and Microsoft Store submission |
+| [icon-assets](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/icon-assets/SKILL.md) | Application, MSIX, Partner Center, NuGet, and web icon assets |
+| [msix-store-submission](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/msix-store-submission/SKILL.md) | MSIX packaging, release verification, and Microsoft Store submission |
+| [store-listing-automation](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/store-listing-automation/SKILL.md) | Schema-validated Partner Center metadata, screenshots/trailers, and delta-only submission bundles |
 | [msix-servicing](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/msix-servicing/SKILL.md) | Deployment hooks, full-trust servicing, migrations, and update probes |
 | [roslyn-sourcegen](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/roslyn-sourcegen/SKILL.md) | Incremental generators, analyzers, and synthetic `.mc` catalog generation |
-| [winui3-msix](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/winui3-msix/SKILL.md) | WinUI 3 architecture, `{x:Bind}`/MVVM lifecycles, Community Toolkit, testing, and MSIX packaging |
-| [winui3-native-aot](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/winui3-native-aot/SKILL.md) | WinUI 3 Native AOT guardrails, reflection-free replacements, Toolkit AOT matrix, and verification |
-| [winui3-tray-shell](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/winui3-tray-shell/SKILL.md) | System tray (`H.NotifyIcon.WinUI`), background lifecycle, single-instance, startup tasks, and toasts |
+| [winui3-community-toolkit](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/winui3-community-toolkit/SKILL.md) | AOT-safe `CommunityToolkit.WinUI` `8.2.x` controls, reflection migrations, and MVVM `8.4+` patterns |
+| [winui3-msix](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/winui3-msix/SKILL.md) | WinUI 3 architecture, `{x:Bind}`/MVVM lifecycles, UIA/layout gotchas, testing, and MSIX packaging |
+| [winui3-native-aot](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/winui3-native-aot/SKILL.md) | WinUI 3 Native AOT guardrails, reflection-free replacements, `/PDBALTPATH` stripping, and verification |
+| [winui3-tray-shell](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/winui3-tray-shell/SKILL.md) | System tray, dual-subsystem launchers, background lifecycle, startup tasks, and live progress toasts |
 | [windows-desktop-auth](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-dotnet/skills/windows-desktop-auth/SKILL.md) | MSAL + WAM HWND anchoring, DPAPI/MSIX cache virtualization, OAuth fallbacks, and Windows Hello |
 
 ## shmuelie-systems

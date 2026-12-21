@@ -3,7 +3,11 @@ name: msix-store-submission
 description: Microsoft Store submission for MSIX apps — Partner Center identity, signing, self-contained packaging, manifest alignment, and CI/CD for Store uploads
 ---
 
-When preparing an MSIX-packaged application (WinUI 3, WPF, Win32, or any other framework) for Microsoft Store submission, apply this domain knowledge.
+When preparing an MSIX-packaged application (WinUI 3, WPF, Win32, or any other
+framework) for Microsoft Store submission, apply this domain knowledge. For
+automated Partner Center listing metadata, screenshots/trailers, and delta-only
+submission bundles, see `store-listing-automation`; for SVG-to-PNG MSIX and
+Partner Center artwork generation, see `icon-assets`.
 
 # Microsoft Store Submission — Domain Knowledge
 
@@ -47,15 +51,20 @@ in `Package.appxmanifest`:
 ## Signing Configuration
 
 ### For Store Submission
-The Microsoft Store re-signs packages with its own certificate. Disable local signing:
+The Microsoft Store re-signs packages with its own certificate. Disable local
+signing and suppress sideloading/test wrapper artifacts:
 ```xml
 <!-- In .csproj PropertyGroup -->
 <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
 <GenerateTemporaryStoreCertificate>True</GenerateTemporaryStoreCertificate>
+<GenerateAppInstallerFile>false</GenerateAppInstallerFile>
+<GenerateTestArtifacts>false</GenerateTestArtifacts>
 ```
 - `AppxPackageSigningEnabled=false` — don't sign during build (Store handles it).
 - `GenerateTemporaryStoreCertificate=True` — creates a temporary cert for local dev/testing
   so the package can still be registered locally during development.
+- `GenerateAppInstallerFile=false` & `GenerateTestArtifacts=false` — keep Store
+  builds clean of sideloading `.appinstaller` files and test install scripts.
 
 ### For Sideloading (Non-Store)
 If distributing outside the Store, you need to sign with your own certificate:
@@ -148,12 +157,19 @@ package at install time unless you strip it.
 - **Native AOT `.appxsym` parity**: for `PublishAot=true` builds, pack the
   **actual Native AOT publish PDB** matching the packaged native `.exe` into
   `.appxsym` for both `x64` and `arm64` inside the Store `.msixupload`.
-- **Strip private source paths**: enable `<ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>`
-  (or pass `-p:ContinuousIntegrationBuild=true` in CI) so local workstation
-  paths are not embedded in release binaries or `.appxsym` PDBs.
+- **Strip private source paths (including Native AOT PDBs)**: enable
+  `<Deterministic>true</Deterministic>`, `<PathMap>`,
+  `<ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>`, and native
+  linker `/PDBALTPATH:%_PDB%` so local workstation and user-profile paths are
+  not embedded in release binaries or `.appxsym` PDBs. Verify with an automated
+  package check script (`Verify-Msix.ps1`) asserting zero leaked workspace or
+  profile paths in both `.exe` and `.pdb`.
 - **Bundle `THIRD-PARTY-NOTICES.txt`**: include attribution notices for bundled
   NuGet and native dependencies in the package payload before public/Store
   release.
+- **Store release-notes contract**: keep plain-text release notes in
+  `store/release-notes/vX.Y.Z.txt` and enforce **<= 1,500 characters** in CI
+  before tagging a release.
 
 ## Solution Configuration
 
@@ -206,14 +222,59 @@ jobs:
         with:
           name: msix-${{ matrix.platform }}
           path: '**/*.msix'
+          retention-days: 14
 ```
 
-### Key CI Notes
+### Key CI & Release Notes
 - **MSBuild required** — `dotnet build` doesn't support MSIX packaging tasks.
 - Use `microsoft/setup-msbuild@v2` to find MSBuild.
-- Build per-platform (x64, ARM64) — not AnyCPU.
-- Upload `.msix` or `.msixbundle` as artifacts for Store submission.
+- Build per-platform (`x64`, `ARM64`) — not `AnyCPU`.
+- **3-way version parity check**: in tag-driven `release.yml`, assert that the
+  pushed tag (`vX.Y.Z` minus `v`), `.csproj` / `Directory.Build.props`
+  `<Version>`, and `Package.appxmanifest` `<Identity Version>` (`X.Y.Z.0`) all
+  match before building.
+- **Release artifacts & provenance**: pack the combined `x64` + `ARM64`
+  `.msixbundle` and real publish-PDB `.appxsym` files into `.msixupload`, emit
+  `SHA256SUMS.txt`, and attach SLSA provenance via
+  `actions/attest-build-provenance` (`id-token: write`, `attestations: write`).
+- **GitHub Actions artifact storage trap**: dual-arch `.msix` and `.msixupload`
+  artifacts quickly exhaust private-repository Actions storage under the 90-day
+  default retention. Always set an explicit short `retention-days` (e.g., `7`–`14`)
+  on CI upload steps.
 - Tests can use `dotnet test` (MSBuild not required for test projects).
+
+## Distribution Channels: Microsoft Store vs. `microsoft/winget-pkgs`
+
+| Channel | Signing Requirement | Notes |
+|---|---|---|
+| **Microsoft Store (`winget --source msstore`)** | Store signs `.msixbundle` for free on ingestion | Preferred path for MSIX distribution without purchasing a code-signing certificate. |
+| **WinGet Community Repo (`microsoft/winget-pkgs`)** | Rejects unsigned and self-signed MSIX during clean-VM sandbox validation | Requires either Store (`msstore`), a publicly trusted CA certificate signing the `.msixbundle` in CI, or shipping a portable `.zip` (`NestedInstallerType: portable`) alongside Store MSIX. |
+
+## Pre-Public & Store Compliance Checklist
+
+Before flipping a Store app repository public or submitting to Partner Center:
+- **Public Privacy Policy URL**: required by both Partner Center and
+  `microsoft/winget-pkgs` policy 1.5.1 whenever an app handles credentials or
+  caches metadata/logs. Host it at a stable public URL (e.g., GitHub Pages) and
+  link it from the app's Settings About page.
+- **Security & attribution files**: include `SECURITY.md` (covering auth/token
+  and network threat boundaries) and bundle `THIRD-PARTY-NOTICES.txt`.
+- **Capability justifications**: prepare written Partner Center justifications
+  for restricted/broad capabilities (such as `runFullTrust` and
+  `privateNetworkClientServer`).
+- **Non-production environment gating & repo audit**: strip or gate staging/dev
+  endpoints out of default public Release builds, verify third-party public
+  distribution terms for any reused OAuth client IDs, and run a git-history and
+  working-tree leak scan before making the repository public.
+
+## WACK & Clean-VM Validation
+- Run **Windows App Certification Kit (`AppCertKit` / WACK)** against the
+  built `.msix` / `.msixbundle` before submitting to Partner Center.
+- Test install, launch, upgrade, and uninstall on isolated **clean `x64` and
+  `ARM64` VMs** that have neither .NET nor Windows App Runtime preinstalled.
+- See `store-listing-automation` for source-controlled `store/listing.json`
+  validation, Partner Center artwork/screenshots/trailers, and delta-only
+  submission bundles.
 
 ## Installer Parity (Migrating from Inno Setup / MSI to MSIX)
 

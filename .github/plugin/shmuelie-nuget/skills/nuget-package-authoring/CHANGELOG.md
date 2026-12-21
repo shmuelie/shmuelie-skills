@@ -4,6 +4,8 @@ Following [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-21
+
 ### Added
 - Documented `DotnetTool` (`PackAsTool=true`) `IncludeSymbols=false`
   requirement, real `PublishAot=true` CI consumer smoke testing, Apache-2.0

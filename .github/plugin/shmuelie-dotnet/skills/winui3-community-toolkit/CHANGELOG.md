@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-21
+
 ### Added
 - Initial skill: verified `nuget.org` `CommunityToolkit.WinUI.*` `8.2.x`
   catalog vs. Labs warnings, Native AOT reflection-removal migrations

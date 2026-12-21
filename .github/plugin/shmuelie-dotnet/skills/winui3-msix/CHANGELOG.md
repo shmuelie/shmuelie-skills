@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-21
+
 ### Added
 - Documented `ScrollViewer` + `StackPanel` (`MaxWidth`/`Stretch`) horizontal
   overflow/chevron clipping fix, custom title-bar UIA pitfalls (live

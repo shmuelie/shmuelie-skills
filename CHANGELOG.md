@@ -7,23 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.12.0] - 2026-12-21
+
+The aggregate release includes `shmuelie-dotnet` 1.6.0, `shmuelie-devenv`
+1.7.0, `shmuelie-nuget` 1.1.0, and `shmuelie-copilot` 1.5.0. Other focused
+plugin versions and catalog metadata (2.1.0) are unchanged because the set of
+plugins did not change. The catalog contains 49 skills across eight focused
+plugins.
+
 ### Added
 - **shmuelie-dotnet:** new `winui3-community-toolkit` skill covering verified
   `nuget.org` `CommunityToolkit.WinUI.*` `8.2.x` packages vs. Labs warnings,
   Native AOT reflection-removal migrations, concrete control/helper recipes and
   cleanup rules, and `CommunityToolkit.Mvvm` `8.4+` `partial`
-  `[ObservableProperty]` patterns (#81).
+  `[ObservableProperty]` patterns (#81, #89).
 - **shmuelie-dotnet:** new `store-listing-automation` skill covering
   source-controlled `store/listing.json` + JSON Schema CI validation, 7 Partner
   Center artwork sizes, 10-screenshot and H.264/AAC-LC Fast Start trailer
   pipelines with WebVTT captions, deterministic `*_store-listing.zip`
   submission bundles, cross-PowerShell SHA-256 delta-only diffing, and Windows
-  PowerShell 5.1 ASCII/encoding guardrails (#83).
+  PowerShell 5.1 ASCII/encoding guardrails (#83, #89).
 - **shmuelie-devenv:** new `dsc-v3-resources` skill covering Native AOT
   command-based DSC v3 resources, `JsonSchemaExporter` Draft 2020-12
   `schema.command`, MSIX root manifest auto-discovery, `Corvus.Text.Json.Validator`
   schema conformance, PowerShell adapter pretest gotchas, YAML leading-`[`
-  expression traps, and build-time `.psm1` assembly (#84).
+  expression traps, and build-time `.psm1` assembly (#84, #89).
 - **shmuelie-dotnet:** updated `winui3-native-aot` (`ComboBox.ItemsSource = string[]`
   runtime AOT crash, `/PDBALTPATH:%_PDB%` symbol/binary path stripping, sidecar
   native DLLs, AOT YAML, `windows-11-arm`), `winui3-msix` (`ScrollViewer`
@@ -37,22 +45,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   1,500-char release notes, `.msixupload` + provenance, WACK/clean-VM checks,
   Actions `retention-days`, pre-public compliance checklist, Store vs.
   `winget-pkgs` signing matrix), and `icon-assets` (7 Partner Center art sizes
-  and DocFX SVG logo sizing) (#78, #79, #80, #82).
+  and DocFX SVG logo sizing) (#78, #79, #80, #82, #89).
 - **shmuelie-devenv:** updated `powershell-scripting` (Windows PowerShell 5.1
   Windows-1252 ASCII parsing, multiline `\s+` regex backtracking, Pester CI
   sharding, `NuGet.Config` `<disabledPackageSources>` inheritance) and
   `windows-self-hosted-runner` (hybrid Linux/Windows CI offloading and
-  GitHub-hosted `windows-2025` / `windows-11-arm` splits) (#86, #87).
+  GitHub-hosted `windows-2025` / `windows-11-arm` splits) (#86, #87, #89).
 - **shmuelie-nuget:** updated `nuget-release` (Trusted Publishing `Prefix.*`
   glob patterns, push-only scopes, 7-day private-repo activation window,
   `ENABLE_NUGET_PUBLISH` rollout gating) and `nuget-package-authoring`
   (`DotnetTool` `IncludeSymbols=false`, real `PublishAot=true` consumer smoke
   tests, `Corvus.Text.Json.Validator` vs. `JsonSchema.Net` 9.x licensing, xUnit
-  v3 + `Microsoft.Testing.Platform`) (#85).
+  v3 + `Microsoft.Testing.Platform`) (#85, #89).
 - **shmuelie-copilot:** updated `plugin-authoring` and
   `copilot-session-management` with Copilot CLI `1.0.128+` `joinSession()`
   extensions, `session.rpc.ui.snapshot()`, structured progress events, default
-  `no-result` passive observation, and updated `--ui-server` scoping (#88).
+  `no-result` passive observation, and updated `--ui-server` scoping (#88, #89).
 
 ## [2.11.0] - 2026-12-16
 
@@ -499,7 +507,8 @@ and the six focused plugins debut at 1.0.0.
 - `plugin.json` manifest for `copilot plugin install`
 - `.github/plugin/marketplace.json` for marketplace discovery
 
-[Unreleased]: https://github.com/shmuelie/shmuelie-skills/compare/v2.11.0...HEAD
+[Unreleased]: https://github.com/shmuelie/shmuelie-skills/compare/v2.12.0...HEAD
+[2.12.0]: https://github.com/shmuelie/shmuelie-skills/compare/v2.11.0...v2.12.0
 [2.11.0]: https://github.com/shmuelie/shmuelie-skills/compare/v2.10.0...v2.11.0
 [2.10.0]: https://github.com/shmuelie/shmuelie-skills/compare/v2.9.0...v2.10.0
 [2.9.0]: https://github.com/shmuelie/shmuelie-skills/compare/v2.8.0...v2.9.0

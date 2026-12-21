@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-21
+
 ### Added
 - Documented the `AppNotificationProgressBar` indeterminate progress bug
   (`value="indeterminate"` XML workaround, `SuppressDisplay = true`, separate

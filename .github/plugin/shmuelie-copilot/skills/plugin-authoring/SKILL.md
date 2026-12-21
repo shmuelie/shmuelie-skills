@@ -123,11 +123,22 @@ Rules:
   public skills.
 - Prompt templates use `.prompt.md` and include a frontmatter description.
 
-## In-repository discovery
+## In-repository discovery (optional)
 
-Copilot CLI discovers skills under `.github/skills/`. In a multi-plugin
-repository, make `.github/skills/` a directory containing one symlink per skill
-that points to its owning plugin.
+Copilot CLI automatically discovers workspace-local skills under `.github/skills/`.
+In a multi-plugin marketplace repository, this directory is **optional**:
+
+- **With symlinks:** create `.github/skills/<skill>` symlinks pointing to each
+  skill's owning plugin when contributors want automatic in-repo skill loading
+  without installing the marketplace, and validate symlink targets in CI.
+- **Windows tradeoff:** on Windows clones without Developer Mode enabled or
+  `git config core.symlinks true`, Git symlinks check out as plain-text pointer
+  files rather than working directory links.
+- **Symlink-free alternative:** omit `.github/skills/` and test or consume local
+  changes with `copilot plugin marketplace add .` and
+  `copilot plugin marketplace browse <marketplace>` (or
+  `copilot plugin install .:.github/plugin/<plugin>`), which works identically
+  across Windows, macOS, and Linux without symlink prerequisites.
 
 ## Versioning
 

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- **shmuelie-copilot:** clarified in `plugin-authoring` that `.github/skills/`
+  symlinks are optional for multi-plugin marketplaces, documenting the Windows
+  `core.symlinks` / Developer Mode tradeoff and the symlink-free
+  `copilot plugin marketplace add .` local workflow (#107).
+
 ## [3.1.0] - 2026-12-21
 
 The aggregate release includes `shmuelie-authoring` 1.2.0, `shmuelie-powershell`

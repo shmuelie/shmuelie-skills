@@ -63,10 +63,13 @@ behavioral patterns, rendered as tables and charts.
 
 ### plugin-authoring
 
-Author single plugins and independently versioned multi-plugin marketplaces for
-the public GitHub Copilot CLI: `plugin.json` and `marketplace.json` structure,
-self-contained plugin sources, `SKILL.md` and prompt-template conventions,
-in-repository discovery, versioning, and a validation checklist.
+Author single plugins, independently versioned multi-plugin marketplaces, and
+Copilot CLI `1.0.128+` `joinSession()` extensions (`extension.mjs`,
+`session.rpc.ui.snapshot()`, structured progress events, `no-result` passive
+observation) for the public GitHub Copilot CLI: `plugin.json` and
+`marketplace.json` structure, self-contained plugin sources, `SKILL.md` and
+prompt-template conventions, in-repository discovery, versioning, and a
+validation checklist.
 
 ### scripted-batch-execution
 

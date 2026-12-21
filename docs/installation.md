@@ -22,9 +22,11 @@ Add the marketplace once, browse it, then install the plugins you want.
 copilot plugin marketplace add shmuelie/shmuelie-skills
 copilot plugin marketplace browse shmuelie-skills
 copilot plugin install shmuelie-dotnet@shmuelie-skills
-copilot plugin install shmuelie-devenv@shmuelie-skills
-copilot plugin install shmuelie-nuget@shmuelie-skills
-copilot plugin install shmuelie-github@shmuelie-skills
+copilot plugin install shmuelie-winui@shmuelie-skills
+copilot plugin install shmuelie-msix@shmuelie-skills
+copilot plugin install shmuelie-microsoft-store@shmuelie-skills
+copilot plugin install shmuelie-powershell@shmuelie-skills
+copilot plugin install shmuelie-ci@shmuelie-skills
 ```
 
 ## Direct subdirectory installation

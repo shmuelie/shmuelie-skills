@@ -32,22 +32,28 @@ troubleshooting.
 
 | Plugins | Skills | Aggregate installs |
 |---:|---:|---:|
-| 8 | 49 | 1 |
+| 14 | 49 | 1 |
 
 ## Focused plugins
 
 | Plugin | Skills | Best for |
 |---|---:|---|
-| [`shmuelie-nuget`](plugins/shmuelie-nuget.md) | 4 | Library projects, NuGet authoring, CI, and releases |
-| [`shmuelie-github`](plugins/shmuelie-github.md) | 5 | Issue/PR workflows, design readiness, repository administration, and releases |
-| [`shmuelie-copilot`](plugins/shmuelie-copilot.md) | 6 | Copilot sessions, reports, playbooks, scripted batch execution, and plugin/extension authoring |
-| [`shmuelie-devenv`](plugins/shmuelie-devenv.md) | 10 | PowerShell, DSC v3 resources, shell, deployment, CI, local MCP servers, and threat-model files |
 | [`shmuelie-authoring`](plugins/shmuelie-authoring.md) | 4 | RFC-style specifications, readability, project proposals, and artwork |
-| [`shmuelie-dotnet`](plugins/shmuelie-dotnet.md) | 16 | Shared .NET APIs, API clients, interop, diagnostics, DuckDB, WinUI 3, Community Toolkit, Native AOT, tray/auth, MSIX, Store listing automation, and assets |
+| [`shmuelie-ci`](plugins/shmuelie-ci.md) | 2 | Azure Pipelines PowerShell YAML and Windows self-hosted GitHub Actions runners |
+| [`shmuelie-copilot`](plugins/shmuelie-copilot.md) | 6 | Copilot sessions, reports, playbooks, scripted batch execution, and plugin/extension authoring |
+| [`shmuelie-data`](plugins/shmuelie-data.md) | 1 | Local and cloud Parquet/Delta data analysis with LINQPad and DuckDB.NET |
+| [`shmuelie-devenv`](plugins/shmuelie-devenv.md) | 3 | Shell/WSL reliability, local .NET MCP servers, and read-only threat-model file analysis |
+| [`shmuelie-dotnet`](plugins/shmuelie-dotnet.md) | 6 | Core .NET and C# engineering: setup, shared APIs, interop, Roslyn, OpenAPI clients, and event contracts |
+| [`shmuelie-github`](plugins/shmuelie-github.md) | 5 | Issue/PR workflows, design readiness, repository administration, and releases |
+| [`shmuelie-microsoft-store`](plugins/shmuelie-microsoft-store.md) | 2 | Microsoft Store MSIX submission, Partner Center compliance, and delta listing automation |
+| [`shmuelie-msix`](plugins/shmuelie-msix.md) | 3 | MSIX servicing tasks, visual icon assets, and loose-file or remote deployment scripts |
+| [`shmuelie-nuget`](plugins/shmuelie-nuget.md) | 4 | Library projects, NuGet authoring, CI, and releases |
+| [`shmuelie-powershell`](plugins/shmuelie-powershell.md) | 4 | PowerShell scripting, profiles, PowerShell Gallery publishing, and Microsoft DSC v3 resources |
 | [`shmuelie-systems`](plugins/shmuelie-systems.md) | 3 | Embedded C++, homelab infrastructure, and AI accelerators |
 | [`shmuelie-typescript`](plugins/shmuelie-typescript.md) | 1 | Reliable TypeScript and Node.js command-line applications |
+| [`shmuelie-winui`](plugins/shmuelie-winui.md) | 5 | WinUI 3 apps, Windows Community Toolkit, Native AOT, system-tray shells, and Windows desktop auth |
 
-The aggregate `shmuelie-skills` plugin references all eight focused skill
+The aggregate `shmuelie-skills` plugin references all fourteen focused skill
 directories. Each skill has exactly one focused owning plugin.
 
 ## How skills activate

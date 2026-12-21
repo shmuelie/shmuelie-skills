@@ -8,6 +8,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- **Breaking (focused-plugin consumers):** Split `shmuelie-dotnet` (16 → 6
+  skills) and `shmuelie-devenv` (10 → 3 skills) into six new single-domain
+  focused plugins — **14 focused plugins** total across all **49 skills** (the
+  aggregate `shmuelie-skills` plugin retains every skill) (#91):
+  - **`shmuelie-winui`** (5 skills): `winui3-msix`, `winui3-community-toolkit`,
+    `winui3-native-aot`, `winui3-tray-shell`, `windows-desktop-auth`
+  - **`shmuelie-msix`** (3 skills): `msix-servicing`, `icon-assets`,
+    `deploy-scripts`
+  - **`shmuelie-microsoft-store`** (2 skills): `msix-store-submission`,
+    `store-listing-automation`
+  - **`shmuelie-data`** (1 skill): `linqpad-duckdb`
+  - **`shmuelie-powershell`** (4 skills): `powershell-scripting`,
+    `powershell-profile`, `powershell-gallery-publishing`, `dsc-v3-resources`
+  - **`shmuelie-ci`** (2 skills): `azure-pipelines-powershell`,
+    `windows-self-hosted-runner`
+  - *Migration:* Focused-plugin users who previously installed
+    `shmuelie-dotnet@shmuelie-skills` or `shmuelie-devenv@shmuelie-skills`
+    should install the matching new plugins (e.g.,
+    `copilot plugin install shmuelie-winui@shmuelie-skills`,
+    `copilot plugin install shmuelie-msix@shmuelie-skills`,
+    `copilot plugin install shmuelie-microsoft-store@shmuelie-skills`,
+    `copilot plugin install shmuelie-data@shmuelie-skills`,
+    `copilot plugin install shmuelie-powershell@shmuelie-skills`,
+    `copilot plugin install shmuelie-ci@shmuelie-skills`).
 - Migrated the GitHub Pages documentation site under `docs/` from Jekyll to
   DocFX (`modern` template, pinned at `2.82.0` in `.config/dotnet-tools.json`),
   with a Fluent SVG navbar logo/favicon (`assets/icon.svg`), per-plugin

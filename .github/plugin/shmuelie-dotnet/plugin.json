@@ -2,7 +2,7 @@
   "name": "shmuelie-dotnet",
   "description": "Core .NET and C# engineering: repository setup, shared APIs, managed/native interop, Roslyn source generation, OpenAPI clients, and diagnostic event contracts.",
   "readme": "./README.md",
-  "version": "1.6.0",
+  "version": "2.0.0",
   "author": {
     "name": "Shmueli Englard",
     "url": "https://github.com/shmuelie/shmuelie-skills"

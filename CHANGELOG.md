@@ -7,11 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-21
+
+Major catalog reorganization splitting `shmuelie-dotnet` (2.0.0) and
+`shmuelie-devenv` (2.0.0) into six new single-domain focused plugins
+(`shmuelie-winui` 1.0.0, `shmuelie-msix` 1.0.0, `shmuelie-microsoft-store`
+1.0.0, `shmuelie-data` 1.0.0, `shmuelie-powershell` 1.0.0, and `shmuelie-ci`
+1.0.0), plus the DocFX documentation-site migration. Catalog metadata advances
+to 3.0.0 and aggregate `shmuelie-skills` advances to 3.0.0. Other focused
+plugin versions are unchanged. The catalog contains 49 skills across fourteen
+focused plugins.
+
 ### Changed
 - **Breaking (focused-plugin consumers):** Split `shmuelie-dotnet` (16 → 6
   skills) and `shmuelie-devenv` (10 → 3 skills) into six new single-domain
   focused plugins — **14 focused plugins** total across all **49 skills** (the
-  aggregate `shmuelie-skills` plugin retains every skill) (#91):
+  aggregate `shmuelie-skills` plugin retains every skill) (#91, #96):
   - **`shmuelie-winui`** (5 skills): `winui3-msix`, `winui3-community-toolkit`,
     `winui3-native-aot`, `winui3-tray-shell`, `windows-desktop-auth`
   - **`shmuelie-msix`** (3 skills): `msix-servicing`, `icon-assets`,
@@ -38,7 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   documentation pages under `docs/plugins/` (`toc.yml` sidebar), root
   `CHANGELOG.md` included in the site navigation, PR `--warningsAsErrors`
   validation in `.github/workflows/pages.yml`, and updated
-  `scripts/Test-Marketplace.ps1` checks (#92).
+  `scripts/Test-Marketplace.ps1` checks (#92, #93).
 
 ## [2.12.0] - 2026-12-21
 
@@ -540,7 +551,8 @@ and the six focused plugins debut at 1.0.0.
 - `plugin.json` manifest for `copilot plugin install`
 - `.github/plugin/marketplace.json` for marketplace discovery
 
-[Unreleased]: https://github.com/shmuelie/shmuelie-skills/compare/v2.12.0...HEAD
+[Unreleased]: https://github.com/shmuelie/shmuelie-skills/compare/v3.0.0...HEAD
+[3.0.0]: https://github.com/shmuelie/shmuelie-skills/compare/v2.12.0...v3.0.0
 [2.12.0]: https://github.com/shmuelie/shmuelie-skills/compare/v2.11.0...v2.12.0
 [2.11.0]: https://github.com/shmuelie/shmuelie-skills/compare/v2.10.0...v2.11.0
 [2.10.0]: https://github.com/shmuelie/shmuelie-skills/compare/v2.9.0...v2.10.0

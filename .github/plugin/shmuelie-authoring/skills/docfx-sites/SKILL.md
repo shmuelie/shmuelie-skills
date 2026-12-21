@@ -1,6 +1,6 @@
 ---
 name: docfx-sites
-description: "DocFX documentation sites for GitHub Pages: pinned .config/dotnet-tools.json manifests, Jekyll-to-DocFX migration, modern template SVG navbar logo + 32x32 CSS sizing, surfacing root CHANGELOG.md/PRIVACY.md, section sidebar TOCs, .NET API reference metadata, --warningsAsErrors validation, and 2-job GitHub Pages CI/CD. Use when creating, migrating, styling, or troubleshooting a DocFX documentation site."
+description: "DocFX documentation sites for GitHub Pages: pinned .config/dotnet-tools.json manifests, Jekyll-to-DocFX migration, modern template SVG navbar logo + 32x32 CSS sizing, Open Graph/Twitter Card social previews, canonical URLs, title deduplication, dual favicons, progressive Web Share controls, surfacing root CHANGELOG.md/PRIVACY.md, section sidebar TOCs, .NET API reference metadata, --warningsAsErrors validation, and least-privilege GitHub Pages CI/CD. Use when creating, migrating, styling, or troubleshooting a DocFX documentation site."
 ---
 
 When creating, migrating from Jekyll, styling, or deploying a
@@ -147,7 +147,147 @@ to render oversized or stretched, breaking header alignment.
    - Confirm `docs/_site/index.html` references `public/main.css` and renders
      `<img id="logo" ... src="images/icon.svg">`.
 
-## 4. Migrating from Jekyll (`docs/_config.yml`)
+## 4. Social Media Link Previews, Canonical URLs, Dual Favicons & Web Share
+
+### `modern` Template `_master.tmpl` Gotchas
+DocFX's built-in `templates/modern/layout/_master.tmpl` has two surprises when
+adding SEO and social link-preview metadata:
+1. **Duplicate `<meta name="description">`**: `_master.tmpl` renders both
+   `{{#_description}}` and `{{#description}}`, emitting two description meta
+   tags whenever a site-wide `_description` and per-page `description`
+   frontmatter coexist.
+2. **Duplicate home-page `<title>`**: `_master.tmpl` unconditionally joins
+   `{{title}} | {{_appTitle}}`, producing `My Project | My Project` on
+   `docs/index.md` when frontmatter `title` matches `_appTitle`.
+3. **SVG `og:image` is ignored by social unfurlers**: LinkedIn, X, Bluesky,
+   Discord, Slack, and Teams require a raster image (such as a `1200×630` PNG)
+   for `og:image` / `twitter:image` previews.
+
+### Fix: `conceptual.extension.js` + `layout/_master.tmpl` Overlay
+
+1. **Stage raster assets and configure site-wide metadata in `docs/docfx.json`**:
+   ```json
+   "resource": [
+     {
+       "src": "../assets",
+       "files": ["icon.svg", "favicon.ico", "social-preview.png"],
+       "dest": "images"
+     }
+   ],
+   "globalMetadata": {
+     "_appName": "Example Project",
+     "_appTitle": "Example Project",
+     "_siteBaseUrl": "https://owner.github.io/repo/",
+     "_defaultDescription": "Concise fallback description for pages without frontmatter description.",
+     "_socialImagePath": "images/social-preview.png",
+     "_socialImageAlt": "Example Project — concise card description"
+   }
+   ```
+   Generate a multi-size `assets/favicon.ico` (`16`, `32`, `48`) and a
+   `1200×630` `assets/social-preview.png` from `assets/icon.svg` (see
+   `icon-assets`). Add concise `description:` YAML frontmatter to each docs page.
+
+2. **Compute normalized metadata in `docs/template/conceptual.extension.js`**:
+   ```javascript
+   exports.preTransform = function (model) {
+     return model;
+   };
+
+   exports.postTransform = function (model) {
+     var appTitle = (model._appTitle || model._appName || '').trim();
+     var rawTitle = (model.title || '').trim();
+
+     model._pageTitle = (rawTitle && appTitle && rawTitle !== appTitle)
+       ? rawTitle + ' | ' + appTitle
+       : (rawTitle || appTitle);
+     model._ogTitle = rawTitle || appTitle;
+     model._effectiveDescription = (model.description || model._defaultDescription || '').trim();
+
+     var baseUrl = (model._siteBaseUrl || '').replace(/\/+$/, '');
+     var pagePath = (model._path || '').replace(/\\/g, '/').replace(/^\/+/, '');
+     if (pagePath === 'index.html') {
+       pagePath = '';
+     } else if (pagePath.endsWith('/index.html')) {
+       pagePath = pagePath.slice(0, -'index.html'.length);
+     }
+     if (baseUrl) {
+       model._canonicalUrl = baseUrl + '/' + pagePath;
+     }
+
+     var socialImagePath = (model._socialImagePath || '').replace(/^\/+/, '');
+     if (baseUrl && socialImagePath) {
+       model._socialImageUrl = baseUrl + '/' + socialImagePath;
+     }
+     return model;
+   };
+   ```
+
+3. **Emit deduplicated `<title>`, single description, canonical, Open Graph,
+   Twitter Card, and dual favicons in `docs/template/layout/_master.tmpl`**:
+   ```html
+   <title>{{#_pageTitle}}{{_pageTitle}}{{/_pageTitle}}{{^_pageTitle}}{{#title}}{{title}}{{/title}}{{^title}}{{>partials/title}}{{/title}}{{#_appTitle}} | {{_appTitle}}{{/_appTitle}}{{/_pageTitle}}</title>
+   <meta name="title" content="{{#_pageTitle}}{{_pageTitle}}{{/_pageTitle}}{{^_pageTitle}}{{#title}}{{title}}{{/title}}{{^title}}{{>partials/title}}{{/title}}{{#_appTitle}} | {{_appTitle}}{{/_appTitle}}{{/_pageTitle}}">
+   {{#_effectiveDescription}}<meta name="description" content="{{_effectiveDescription}}">{{/_effectiveDescription}}
+   {{#_canonicalUrl}}<link rel="canonical" href="{{_canonicalUrl}}">{{/_canonicalUrl}}
+   <meta property="og:type" content="website">
+   {{#_appName}}<meta property="og:site_name" content="{{_appName}}">{{/_appName}}
+   <meta property="og:title" content="{{#_ogTitle}}{{_ogTitle}}{{/_ogTitle}}{{^_ogTitle}}{{_appTitle}}{{/_ogTitle}}">
+   {{#_effectiveDescription}}<meta property="og:description" content="{{_effectiveDescription}}">{{/_effectiveDescription}}
+   {{#_canonicalUrl}}<meta property="og:url" content="{{_canonicalUrl}}">{{/_canonicalUrl}}
+   {{#_socialImageUrl}}
+   <meta property="og:image" content="{{_socialImageUrl}}">
+   <meta property="og:image:width" content="1200">
+   <meta property="og:image:height" content="630">
+   {{#_socialImageAlt}}<meta property="og:image:alt" content="{{_socialImageAlt}}">{{/_socialImageAlt}}
+   <meta name="twitter:card" content="summary_large_image">
+   <meta name="twitter:image" content="{{_socialImageUrl}}">
+   {{#_socialImageAlt}}<meta name="twitter:image:alt" content="{{_socialImageAlt}}">{{/_socialImageAlt}}
+   {{/_socialImageUrl}}
+   <meta name="twitter:title" content="{{#_ogTitle}}{{_ogTitle}}{{/_ogTitle}}{{^_ogTitle}}{{_appTitle}}{{/_ogTitle}}">
+   {{#_effectiveDescription}}<meta name="twitter:description" content="{{_effectiveDescription}}">{{/_effectiveDescription}}
+   <link rel="icon" href="{{_rel}}images/favicon.ico" sizes="any">
+   <link rel="icon" href="{{_rel}}{{{_appFaviconPath}}}{{^_appFaviconPath}}images/icon.svg{{/_appFaviconPath}}" type="image/svg+xml">
+   ```
+
+4. **Add a privacy-friendly progressive-enhancement Web Share control**
+   (zero third-party scripts or cookies):
+   - Place a `hidden` button in `layout/_master.tmpl` beside `.contribution`
+     carrying `data-share-title`, `data-share-text`, and `data-share-url`, and
+     load `<script type="module" src="./{{_rel}}public/share.js"></script>`
+     (automatically copied to `_site/public/` by `{{!include(/^public/.*/)}}`).
+   - In `docs/template/public/share.js`, unhide the button only when
+     `typeof navigator.share === 'function'`, call `navigator.share({ title, text, url })`,
+     and ignore `AbortError` when the user cancels the OS share sheet:
+     ```javascript
+     const shareButton = document.getElementById('share-page-btn');
+     if (shareButton && typeof navigator.share === 'function') {
+       shareButton.hidden = false;
+       shareButton.addEventListener('click', async () => {
+         try {
+           await navigator.share({
+             title: shareButton.dataset.shareTitle || document.title,
+             text: shareButton.dataset.shareText || '',
+             url: shareButton.dataset.shareUrl || window.location.href
+           });
+         } catch (error) {
+           if (error && error.name === 'AbortError') return;
+           throw error;
+         }
+       });
+     }
+     ```
+   - Use Bootstrap utility classes (`btn btn-sm btn-outline-secondary`) plus a
+     `.share-page-btn[hidden] { display: none; }` rule in `public/main.css` so
+     the button follows DocFX's light/dark `data-bs-theme` automatically.
+
+5. **Verify emitted HTML**:
+   - Run `dotnet docfx docs/docfx.json --warningsAsErrors` (0 warnings).
+   - Confirm every emitted HTML page has a non-duplicated `<title>`, exactly one
+     `<meta name="description">`, an absolute HTTPS `canonical` URL,
+     `og:image` pointing to the `1200×630` PNG, `twitter:card=summary_large_image`,
+     both `favicon.ico` and `icon.svg` links, and `public/share.js`.
+
+## 5. Migrating from Jekyll (`docs/_config.yml`)
 
 When replacing GitHub Pages Jekyll (`actions/jekyll-build-pages`) with DocFX:
 1. **Add an explicit `# H1` heading to `docs/index.md`**: Jekyll themes such as
@@ -164,7 +304,7 @@ When replacing GitHub Pages Jekyll (`actions/jekyll-build-pages`) with DocFX:
    require `docs/docfx.json`, `docs/toc.yml`, and `.config/dotnet-tools.json`
    instead.
 
-## 5. `.NET` API Reference Generation (`metadata`)
+## 6. `.NET` API Reference Generation (`metadata`)
 
 When generating C# API reference docs alongside conceptual guides, add a
 `metadata` block to `docs/docfx.json`:
@@ -192,9 +332,13 @@ When generating C# API reference docs alongside conceptual guides, add a
 - Keep `"allowCompilationErrors": false` so broken XML docs or build errors
   fail CI rather than silently omitting types.
 
-## 6. Two-Job GitHub Pages CI/CD Workflow (`.github/workflows/pages.yml`)
+## 7. Least-Privilege GitHub Pages CI/CD Workflow (`.github/workflows/pages.yml`)
 
-Split PR validation (`build`) from Pages publication (`deploy`):
+Keep top-level `permissions: contents: read` so PR validation (`build-pr`)
+never receives `pages: write` or `id-token: write`, scope write/OIDC
+permissions strictly to non-PR `build` and `deploy` jobs, watch `assets/**`
+(not only `assets/icon.svg`) so favicon/social-card changes rebuild the site,
+and pin actions to immutable commit SHAs with `persist-credentials: false`:
 
 ```yaml
 name: Deploy documentation
@@ -204,7 +348,7 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
-      - 'assets/icon.svg'
+      - 'assets/**'
       - 'CHANGELOG.md'
       - '.config/dotnet-tools.json'
       - '.github/workflows/pages.yml'
@@ -212,7 +356,7 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'docs/**'
-      - 'assets/icon.svg'
+      - 'assets/**'
       - 'CHANGELOG.md'
       - '.config/dotnet-tools.json'
       - '.github/workflows/pages.yml'
@@ -220,23 +364,23 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build:
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+  build-pr:
+    if: github.event_name == 'pull_request' && github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/checkout@<pinned-sha> # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@<pinned-sha> # v5
         with:
           dotnet-version: 10.0.x
-      - uses: actions/cache@v4
+      - uses: actions/cache@<pinned-sha> # v4
         with:
           path: ~/.nuget/packages
           key: ${{ runner.os }}-docfx-${{ hashFiles('.config/dotnet-tools.json') }}
@@ -244,25 +388,49 @@ jobs:
             ${{ runner.os }}-docfx-
       - run: dotnet tool restore
       - run: dotnet docfx docs/docfx.json --warningsAsErrors
-      - if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@v5
+
+  build:
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@<pinned-sha> # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@<pinned-sha> # v5
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/cache@<pinned-sha> # v4
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-docfx-${{ hashFiles('.config/dotnet-tools.json') }}
+          restore-keys: |
+            ${{ runner.os }}-docfx-
+      - run: dotnet tool restore
+      - run: dotnet docfx docs/docfx.json --warningsAsErrors
+      - uses: actions/configure-pages@<pinned-sha> # v5
         with:
           enablement: true
-      - if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@<pinned-sha> # v3
         with:
           path: docs/_site
 
   deploy:
     if: github.event_name != 'pull_request'
     needs: build
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@<pinned-sha> # v4
 ```
 
 - For Windows-heavy repositories using self-hosted runners, offload DocFX builds

@@ -29,8 +29,10 @@ manifests, strict `--warningsAsErrors` builds, Jekyll-to-DocFX migration
 gotchas (H1 headings, TOC navigation, heading anchor slugs, `_site/`
 exclusions), surfacing root `CHANGELOG.md`/`PRIVACY.md` with `../` TOC paths,
 section sidebars, `modern` template SVG navbar logo + `32×32` `#logo` CSS
-sizing and verification, `.NET` API `metadata` extraction
-(`EnablePublicApiTracking: false`), and 2-job GitHub Pages CI/CD.
+sizing, Open Graph/Twitter Card social previews, canonical URLs, title
+deduplication, dual `.ico` + `.svg` favicons, progressive Web Share controls,
+`.NET` API `metadata` extraction (`EnablePublicApiTracking: false`), and
+least-privilege GitHub Pages CI/CD.
 
 ### ietf-rfc-authoring
 

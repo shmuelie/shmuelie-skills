@@ -4,7 +4,7 @@ param()
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path $PSScriptRoot -Parent
 
-foreach ($json in Get-ChildItem $repoRoot -Recurse -Filter '*.json' -File) {
+foreach ($json in Get-ChildItem $repoRoot -Recurse -Filter '*.json' -File | Where-Object { $_.FullName -notmatch '[/\\]_site[/\\]' }) {
     Get-Content $json.FullName -Raw | ConvertFrom-Json | Out-Null
 }
 
@@ -95,13 +95,49 @@ if ($missingFromAggregate -or $extraInAggregate) {
         "Missing: $($missingFromAggregate -join ', '); Unexpected: $($extraInAggregate -join ', ').")
 }
 
-foreach ($docFile in @('index.md', 'installation.md', 'plugins.md', 'contributing.md', '_config.yml')) {
-    if (-not (Test-Path (Join-Path $repoRoot "docs\$docFile"))) {
+$docsRoot = Join-Path $repoRoot 'docs'
+$docsSitePattern = '^_site(?:[/\\]|$)'
+foreach ($docFile in @('index.md', 'installation.md', 'contributing.md', 'docfx.json', 'toc.yml')) {
+    if (-not (Test-Path (Join-Path $docsRoot $docFile))) {
         throw "Missing documentation site file: docs/$docFile"
     }
 }
 
-if (Get-ChildItem (Join-Path $repoRoot 'docs') -Filter '*.html' -File -ErrorAction SilentlyContinue) {
+foreach ($legacyDocFile in @('_config.yml', 'plugins.md')) {
+    if (Test-Path (Join-Path $docsRoot $legacyDocFile)) {
+        throw "Legacy documentation file should be removed: docs/$legacyDocFile"
+    }
+}
+
+$dotnetToolsPath = Join-Path $repoRoot '.config\dotnet-tools.json'
+if (-not (Test-Path $dotnetToolsPath)) {
+    throw 'Missing .config/dotnet-tools.json tool manifest for DocFX.'
+}
+$dotnetTools = Get-Content $dotnetToolsPath -Raw | ConvertFrom-Json
+if (-not $dotnetTools.tools.docfx) {
+    throw '.config/dotnet-tools.json must pin the docfx tool.'
+}
+
+$pluginsDocsRoot = Join-Path $docsRoot 'plugins'
+foreach ($pluginDocFile in @('index.md', 'toc.yml')) {
+    if (-not (Test-Path (Join-Path $pluginsDocsRoot $pluginDocFile))) {
+        throw "Missing plugin documentation file: docs/plugins/$pluginDocFile"
+    }
+}
+$pluginsTocContent = Get-Content (Join-Path $pluginsDocsRoot 'toc.yml') -Raw
+foreach ($entry in $marketplace.plugins | Where-Object { $_.source -ne '.' }) {
+    $pluginPage = Join-Path $pluginsDocsRoot "$($entry.name).md"
+    if (-not (Test-Path $pluginPage)) {
+        throw "Missing plugin documentation page: docs/plugins/$($entry.name).md"
+    }
+    if ($pluginsTocContent -notmatch "(?m)href:\s*$([regex]::Escape($entry.name))\.md\s*$") {
+        throw "Plugin documentation page docs/plugins/$($entry.name).md is missing from docs/plugins/toc.yml."
+    }
+}
+
+$docHtmlFiles = Get-ChildItem $docsRoot -Recurse -Filter '*.html' -File -ErrorAction SilentlyContinue |
+    Where-Object { [System.IO.Path]::GetRelativePath($docsRoot, $_.FullName) -notmatch $docsSitePattern }
+if ($docHtmlFiles) {
     throw 'Documentation must be authored in Markdown; remove HTML files from docs/.'
 }
 
@@ -109,7 +145,8 @@ $markdownFiles = @()
 $markdownFiles += Get-Item (Join-Path $repoRoot 'README.md')
 $markdownFiles += Get-ChildItem (Join-Path $repoRoot '.github\plugin') -Recurse -Filter 'README.md' -File
 $markdownFiles += Get-ChildItem (Join-Path $repoRoot '.github\plugin') -Recurse -Filter 'CHANGELOG.md' -File
-$markdownFiles += Get-ChildItem (Join-Path $repoRoot 'docs') -Filter '*.md' -File
+$markdownFiles += Get-ChildItem $docsRoot -Recurse -Filter '*.md' -File |
+    Where-Object { [System.IO.Path]::GetRelativePath($docsRoot, $_.FullName) -notmatch $docsSitePattern }
 foreach ($markdown in $markdownFiles) {
     $content = Get-Content $markdown.FullName -Raw
     foreach ($match in [regex]::Matches($content, '\[[^\]]*\]\(([^)]+)\)')) {

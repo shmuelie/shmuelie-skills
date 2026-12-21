@@ -1,0 +1,12 @@
+- name: Home
+  href: index.md
+- name: Plugins
+  href: plugins/
+- name: Installation
+  href: installation.md
+- name: Contributing
+  href: contributing.md
+- name: Changelog
+  href: ../CHANGELOG.md
+- name: GitHub
+  href: https://github.com/shmuelie/shmuelie-skills

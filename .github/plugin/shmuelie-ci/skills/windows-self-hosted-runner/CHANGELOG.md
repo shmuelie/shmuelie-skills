@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Changed
+- Added cross-reference to the new `docfx-sites` skill for DocFX site setup and
+  GitHub Pages workflows (#94).
+
 ## 2026-12-21
 
 ### Added

@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Changed
+- Moved DocFX `modern` template navbar logo sizing guidance to the dedicated
+  `docfx-sites` skill (in `shmuelie-authoring`) and kept a cross-reference here
+  (#94).
+
 ## 2026-12-21
 
 ### Added

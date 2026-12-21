@@ -21,7 +21,7 @@ copilot plugin install shmuelie-authoring@shmuelie-skills
 
 | Skill | Use it for |
 |---|---|
-| [docfx-sites](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-authoring/skills/docfx-sites/SKILL.md) | DocFX `modern` template sites, SVG navbar logo CSS, Jekyll migration, `.NET` API metadata, and GitHub Pages CI |
+| [docfx-sites](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-authoring/skills/docfx-sites/SKILL.md) | DocFX `modern` template sites, SVG navbar logo CSS, social previews/Web Share, Jekyll migration, `.NET` API metadata, and GitHub Pages CI |
 | [ietf-rfc-authoring](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-authoring/skills/ietf-rfc-authoring/SKILL.md) | RFC-style specifications with kramdown-rfc |
 | [writing-level-analysis](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-authoring/skills/writing-level-analysis/SKILL.md) | Readability metrics for user-provided text |
 | [project-header-artwork](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-authoring/skills/project-header-artwork/SKILL.md) | Provider-neutral banners, source preservation, and honest fallback states |

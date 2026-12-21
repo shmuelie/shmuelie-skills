@@ -8,6 +8,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented DocFX `modern` template social media link previews (Open Graph and
+  Twitter/X Cards), canonical URLs, `1200×630` raster preview image staging,
+  `layout/_master.tmpl` duplicate `<title>` and duplicate
+  `<meta name="description">` gotchas with `conceptual.extension.js`
+  normalization, dual `.ico` + `.svg` favicons, zero-tracker progressive
+  enhancement Web Share API (`public/share.js`), and least-privilege PR-isolated
+  Pages CI (`assets/**` path triggers) (#111).
+
 ## 2026-12-21
 
 ### Added

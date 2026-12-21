@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **shmuelie-authoring:** expanded `docfx-sites` with `modern` template social
+  media link-preview metadata (Open Graph and Twitter/X Cards), canonical URLs,
+  `conceptual.extension.js` + `layout/_master.tmpl` title/description
+  deduplication, `1200×630` raster preview image and dual `.ico` + `.svg`
+  favicon staging, zero-tracker Web Share API controls, and least-privilege
+  PR-isolated GitHub Pages CI (`assets/**` triggers) (#111).
+
 ### Changed
 - **shmuelie-copilot:** clarified in `plugin-authoring` that `.github/skills/`
   symlinks are optional for multi-plugin marketplaces, documenting the Windows

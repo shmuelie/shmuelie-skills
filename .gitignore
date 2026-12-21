@@ -3,3 +3,5 @@ node_modules/
 **/bin/
 **/obj/
 **/TestResults/
+docs/_site/
+_site/

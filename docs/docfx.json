@@ -1,0 +1,52 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json",
+  "build": {
+    "content": [
+      {
+        "files": [
+          "**/*.md",
+          "**/toc.yml"
+        ],
+        "exclude": [
+          "_site/**"
+        ]
+      },
+      {
+        "src": "..",
+        "files": [
+          "CHANGELOG.md"
+        ]
+      }
+    ],
+    "resource": [
+      {
+        "src": "../assets",
+        "files": [
+          "icon.svg"
+        ],
+        "dest": "images"
+      }
+    ],
+    "output": "_site",
+    "template": [
+      "default",
+      "modern",
+      "template"
+    ],
+    "globalMetadata": {
+      "_appName": "Shmuelie Copilot Skills",
+      "_appTitle": "Shmuelie Copilot Skills",
+      "_appLogoPath": "images/icon.svg",
+      "_appFaviconPath": "images/icon.svg",
+      "_appFooter": "Shmuelie Copilot Skills — MIT License",
+      "_enableSearch": true,
+      "_enableNewTab": true,
+      "_disableContribution": false,
+      "_gitContribute": {
+        "repo": "https://github.com/shmuelie/shmuelie-skills",
+        "branch": "main"
+      },
+      "_gitUrlPattern": "github"
+    }
+  }
+}

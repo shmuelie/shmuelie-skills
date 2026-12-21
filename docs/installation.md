@@ -2,8 +2,6 @@
 title: Installation
 ---
 
-**[Home](index.md) · [Installation](installation.md) · [Plugins](plugins.md) · [Contributing](contributing.md) · [GitHub](https://github.com/shmuelie/shmuelie-skills)**
-
 # Installation
 
 Install the full catalog or only the focused plugins you need.

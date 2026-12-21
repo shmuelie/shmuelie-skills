@@ -2,8 +2,6 @@
 title: Contributing
 ---
 
-**[Home](index.md) · [Installation](installation.md) · [Plugins](plugins.md) · [Contributing](contributing.md) · [GitHub](https://github.com/shmuelie/shmuelie-skills)**
-
 # Contributing
 
 A useful skill captures a repeatable technique, a non-obvious failure mode, or a
@@ -74,4 +72,14 @@ copilot plugin marketplace browse shmuelie-skills
 ```
 
 The validator rejects malformed manifests, missing skill paths, duplicate skill
-ownership, and root-level skill directories.
+ownership, root-level skill directories, and broken documentation links or
+missing plugin pages.
+
+To build or preview the [DocFX](https://dotnet.github.io/docfx/) documentation
+site (`docs/docfx.json`, `docs/toc.yml`, pinned in `.config/dotnet-tools.json`):
+
+```powershell
+dotnet tool restore
+dotnet docfx docs/docfx.json --warningsAsErrors
+dotnet docfx docs/docfx.json --serve
+```

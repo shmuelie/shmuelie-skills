@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- Migrated the GitHub Pages documentation site under `docs/` from Jekyll to
+  DocFX (`modern` template, pinned at `2.82.0` in `.config/dotnet-tools.json`),
+  with a Fluent SVG navbar logo/favicon (`assets/icon.svg`), per-plugin
+  documentation pages under `docs/plugins/` (`toc.yml` sidebar), root
+  `CHANGELOG.md` included in the site navigation, PR `--warningsAsErrors`
+  validation in `.github/workflows/pages.yml`, and updated
+  `scripts/Test-Marketplace.ps1` checks (#92).
+
 ## [2.12.0] - 2026-12-21
 
 The aggregate release includes `shmuelie-dotnet` 1.6.0, `shmuelie-devenv`

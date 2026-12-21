@@ -22,8 +22,14 @@
     ".github/plugin/shmuelie-github/skills/",
     ".github/plugin/shmuelie-copilot/skills/",
     ".github/plugin/shmuelie-devenv/skills/",
+    ".github/plugin/shmuelie-powershell/skills/",
+    ".github/plugin/shmuelie-ci/skills/",
     ".github/plugin/shmuelie-authoring/skills/",
     ".github/plugin/shmuelie-dotnet/skills/",
+    ".github/plugin/shmuelie-winui/skills/",
+    ".github/plugin/shmuelie-msix/skills/",
+    ".github/plugin/shmuelie-microsoft-store/skills/",
+    ".github/plugin/shmuelie-data/skills/",
     ".github/plugin/shmuelie-systems/skills/",
     ".github/plugin/shmuelie-typescript/skills/"
   ]

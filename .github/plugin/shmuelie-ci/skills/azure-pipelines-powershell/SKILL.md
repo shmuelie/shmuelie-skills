@@ -230,7 +230,7 @@ tests.
 Run the included no-network cases without assuming Pester is installed:
 
 ```powershell
-pwsh -NoProfile -File .github/plugin/shmuelie-devenv/skills/azure-pipelines-powershell/examples/Test-PackageVersion.ps1
+pwsh -NoProfile -File .github/plugin/shmuelie-ci/skills/azure-pipelines-powershell/examples/Test-PackageVersion.ps1
 pwsh -NoProfile -File scripts/Test-Marketplace.ps1
 ```
 

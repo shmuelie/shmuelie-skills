@@ -1,0 +1,13 @@
+{
+  "name": "shmuelie-winui",
+  "description": "WinUI 3 applications, Windows Community Toolkit controls, Native AOT, system-tray shells, and Windows desktop authentication.",
+  "readme": "./README.md",
+  "version": "1.0.0",
+  "author": {
+    "name": "Shmueli Englard",
+    "url": "https://github.com/shmuelie/shmuelie-skills"
+  },
+  "license": "MIT",
+  "keywords": ["winui", "winui3", "winappsdk", "xaml", "mvvm", "community-toolkit", "native-aot", "tray", "msal", "wam"],
+  "skills": ["./skills/"]
+}

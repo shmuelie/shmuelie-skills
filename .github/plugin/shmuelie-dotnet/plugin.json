@@ -1,6 +1,6 @@
 {
   "name": "shmuelie-dotnet",
-  "description": "Shared .NET APIs, C# interop, Roslyn source generation, WinUI 3, MSIX packaging, and application assets.",
+  "description": "Core .NET and C# engineering: repository setup, shared APIs, managed/native interop, Roslyn source generation, OpenAPI clients, and diagnostic event contracts.",
   "readme": "./README.md",
   "version": "1.6.0",
   "author": {
@@ -8,6 +8,6 @@
     "url": "https://github.com/shmuelie/shmuelie-skills"
   },
   "license": "MIT",
-  "keywords": ["dotnet", "csharp", "interop", "roslyn", "winui", "msix"],
+  "keywords": ["dotnet", "csharp", "interop", "roslyn", "openapi", "etw"],
   "skills": ["./skills/"]
 }

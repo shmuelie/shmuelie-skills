@@ -29,9 +29,21 @@
     },
     {
       "name": "shmuelie-devenv",
-      "description": "PowerShell, shell, deployment, profile, and local .NET MCP server engineering",
+      "description": "Shell/WSL reliability, local .NET MCP servers, and read-only threat-model file analysis",
       "version": "1.7.0",
       "source": ".github/plugin/shmuelie-devenv"
+    },
+    {
+      "name": "shmuelie-powershell",
+      "description": "PowerShell scripting, interactive profiles, PowerShell Gallery publishing, and Microsoft DSC v3 resources",
+      "version": "1.0.0",
+      "source": ".github/plugin/shmuelie-powershell"
+    },
+    {
+      "name": "shmuelie-ci",
+      "description": "Azure Pipelines PowerShell YAML and Windows self-hosted GitHub Actions runners",
+      "version": "1.0.0",
+      "source": ".github/plugin/shmuelie-ci"
     },
     {
       "name": "shmuelie-authoring",
@@ -41,9 +53,33 @@
     },
     {
       "name": "shmuelie-dotnet",
-      "description": "Shared .NET APIs, C# interop, Roslyn, WinUI 3, MSIX, and application assets",
+      "description": "Core .NET and C# engineering: project setup, shared APIs, interop, Roslyn, OpenAPI clients, and event contracts",
       "version": "1.6.0",
       "source": ".github/plugin/shmuelie-dotnet"
+    },
+    {
+      "name": "shmuelie-winui",
+      "description": "WinUI 3 applications, Windows Community Toolkit, Native AOT, system-tray shells, and Windows desktop auth",
+      "version": "1.0.0",
+      "source": ".github/plugin/shmuelie-winui"
+    },
+    {
+      "name": "shmuelie-msix",
+      "description": "MSIX servicing tasks, visual icon assets, and loose-file or remote deployment scripts",
+      "version": "1.0.0",
+      "source": ".github/plugin/shmuelie-msix"
+    },
+    {
+      "name": "shmuelie-microsoft-store",
+      "description": "Microsoft Store MSIX submission, Partner Center compliance, and delta Store listing automation",
+      "version": "1.0.0",
+      "source": ".github/plugin/shmuelie-microsoft-store"
+    },
+    {
+      "name": "shmuelie-data",
+      "description": "Reproducible local and cloud Parquet/Delta data analysis with LINQPad and DuckDB.NET",
+      "version": "1.0.0",
+      "source": ".github/plugin/shmuelie-data"
     },
     {
       "name": "shmuelie-nuget",

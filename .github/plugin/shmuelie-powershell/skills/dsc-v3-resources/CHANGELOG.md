@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented the DSC v3 `resourceDiscovery: DuringDeployment` +
+  `Microsoft.DSC/Include` discovery performance cliff (>75% apply time, double
+  `beforeState`/`afterState` child passes), trace-log profiling buckets, and
+  mitigations (narrow `DuringDeployment` scoping, batching homogeneous items
+  into multi-item resources, separating discovery latency from execution
+  failures) (#95).
+
 ## 2026-12-21
 
 ### Added

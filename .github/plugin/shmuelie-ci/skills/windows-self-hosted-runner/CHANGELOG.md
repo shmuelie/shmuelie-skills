@@ -8,10 +8,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
-### Changed
-- Added cross-reference to the new `docfx-sites` skill for DocFX site setup and
-  GitHub Pages workflows (#94).
-
 ## 2026-12-21
 
 ### Added
@@ -19,6 +15,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
   `-p:EnableWindowsTargeting=true` metadata/doc tests on Linux runners while
   keeping Native AOT/MSIX/Windows-runtime jobs on Windows) and GitHub-hosted
   `windows-2025` (`VC.Tools.ARM64`) / `windows-11-arm` split patterns (#87).
+
+### Changed
+- Added cross-reference to the new `docfx-sites` skill for DocFX site setup and
+  GitHub Pages workflows (#94).
 
 ## 2026-09-11
 

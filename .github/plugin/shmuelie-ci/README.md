@@ -3,7 +3,7 @@
 CI/CD engineering for Azure Pipelines PowerShell YAML and Windows self-hosted
 GitHub Actions runners.
 
-**Version:** 1.0.0
+**Version:** 1.0.1
 
 ## Install
 

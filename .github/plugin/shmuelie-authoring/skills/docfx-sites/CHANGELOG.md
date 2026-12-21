@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-21
+
 ### Added
 - Initial skill consolidating DocFX site authoring guidance: pinned
   `.config/dotnet-tools.json` manifests, strict `--warningsAsErrors` builds,

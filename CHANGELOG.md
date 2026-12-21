@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-21
+
+The aggregate release includes `shmuelie-authoring` 1.2.0, `shmuelie-powershell`
+1.1.0, `shmuelie-msix` 1.0.1, and `shmuelie-ci` 1.0.1. Other focused plugin
+versions and catalog metadata (3.0.0) are unchanged because the set of plugins
+did not change. The catalog contains 50 skills across fourteen focused plugins.
+
 ### Added
 - **shmuelie-authoring:** new `docfx-sites` skill consolidating DocFX
   documentation-site guidance — pinned `.config/dotnet-tools.json`, strict
@@ -14,17 +21,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `CHANGELOG.md`/`PRIVACY.md` `../` TOC links, section sidebars, `modern`
   template SVG navbar logo + `32×32` `main.css` `#logo` sizing and output
   verification, `.NET` API `metadata` (`EnablePublicApiTracking: false`), and
-  2-job GitHub Pages CI/CD (#94).
+  2-job GitHub Pages CI/CD (#94, #98).
 - **shmuelie-powershell:** documented the DSC v3
   `resourceDiscovery: DuringDeployment` + `Microsoft.DSC/Include` discovery
   performance bottleneck (>75% apply time, double `beforeState`/`afterState`
   child passes), trace-log profiling buckets, and mitigations in
-  `dsc-v3-resources` (#95).
+  `dsc-v3-resources` (#95, #98).
 
 ### Changed
 - **shmuelie-msix & shmuelie-ci:** relocated the DocFX navbar logo note from
   `icon-assets` to `docfx-sites` with cross-references from `icon-assets` and
-  `windows-self-hosted-runner` (#94).
+  `windows-self-hosted-runner` (#94, #98).
 
 ## [3.0.0] - 2026-12-21
 
@@ -570,7 +577,8 @@ and the six focused plugins debut at 1.0.0.
 - `plugin.json` manifest for `copilot plugin install`
 - `.github/plugin/marketplace.json` for marketplace discovery
 
-[Unreleased]: https://github.com/shmuelie/shmuelie-skills/compare/v3.0.0...HEAD
+[Unreleased]: https://github.com/shmuelie/shmuelie-skills/compare/v3.1.0...HEAD
+[3.1.0]: https://github.com/shmuelie/shmuelie-skills/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/shmuelie/shmuelie-skills/compare/v2.12.0...v3.0.0
 [2.12.0]: https://github.com/shmuelie/shmuelie-skills/compare/v2.11.0...v2.12.0
 [2.11.0]: https://github.com/shmuelie/shmuelie-skills/compare/v2.10.0...v2.11.0

@@ -5,18 +5,70 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
       - name: Validate manifests and skills
         shell: pwsh
         run: ./scripts/Test-Marketplace.ps1
 
+  offline-skill-tests:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Azure Pipelines PowerShell version tests (offline)
+        shell: pwsh
+        run: ./.github/plugin/shmuelie-ci/skills/azure-pipelines-powershell/examples/Test-PackageVersion.ps1
+      - name: Threat model synthetic extractor tests (offline)
+        shell: pwsh
+        run: ./.github/plugin/shmuelie-devenv/skills/threat-model-files/examples/Test-SyntheticModel.ps1 | Out-Null
+      - name: Project proposal workflow tests (offline, Windows junction coverage)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./.github/plugin/shmuelie-authoring/skills/project-proposal/scripts/Test-ProjectProposalWorkflow.ps1 -FixtureRoot $env:RUNNER_TEMP
+      - name: PowerShell profile cache identity lab (offline)
+        shell: pwsh
+        run: ./.github/plugin/shmuelie-powershell/skills/powershell-profile/examples/Invoke-CacheIdentityExample.ps1 -FixtureParent $env:RUNNER_TEMP | Out-Null
+
+  dotnet-skill-fixtures:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.401
+      - name: Shared .NET API cross-host tests
+        shell: pwsh
+        run: ./.github/plugin/shmuelie-dotnet/skills/shared-dotnet-api/examples/Test-Example.ps1
+      - name: Event contracts example build
+        run: dotnet build .github/plugin/shmuelie-dotnet/skills/event-contracts/examples/EventContractExample.csproj --configuration Release --nologo
+      - name: OpenAPI client generation fixture
+        shell: pwsh
+        run: ./.github/plugin/shmuelie-dotnet/skills/openapi-client-generation/examples/Test-Fixture.ps1 -ScratchRoot $env:RUNNER_TEMP
+      - name: LINQPad DuckDB fixture build
+        run: dotnet build .github/plugin/shmuelie-data/skills/linqpad-duckdb/fixture/LinqPadDuckDbFixture.csproj --configuration Release --nologo
+
   nuget-fixture:
-    permissions:
-      contents: read
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]

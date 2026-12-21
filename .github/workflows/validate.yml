@@ -38,7 +38,8 @@ jobs:
       - name: Threat model synthetic extractor tests (offline)
         shell: pwsh
         run: ./.github/plugin/shmuelie-devenv/skills/threat-model-files/examples/Test-SyntheticModel.ps1 | Out-Null
-      - name: Project proposal workflow tests (offline)
+      - name: Project proposal workflow tests (offline, Windows junction coverage)
+        if: runner.os == 'Windows'
         shell: pwsh
         run: ./.github/plugin/shmuelie-authoring/skills/project-proposal/scripts/Test-ProjectProposalWorkflow.ps1 -FixtureRoot $env:RUNNER_TEMP
       - name: PowerShell profile cache identity lab (offline)

@@ -1,5 +1,6 @@
 ---
 title: Plugins
+description: Browse all 14 focused GitHub Copilot CLI plugins and 50 reusable skills in the Shmuelie Copilot Skills marketplace.
 ---
 
 # Plugins

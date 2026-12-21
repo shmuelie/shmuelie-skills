@@ -1,5 +1,6 @@
 ---
 title: shmuelie-dotnet
+description: GitHub Copilot CLI plugin for .NET and C# engineering, shared APIs, managed/native interop, Roslyn source generators, OpenAPI clients, and event contracts.
 ---
 
 # shmuelie-dotnet

@@ -1,5 +1,6 @@
 ---
 title: Installation
+description: Install the full Shmuelie Copilot Skills catalog or individual focused plugins in GitHub Copilot CLI, plus update and troubleshooting commands.
 ---
 
 # Installation

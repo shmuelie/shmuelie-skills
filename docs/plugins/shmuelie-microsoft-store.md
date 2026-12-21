@@ -1,5 +1,6 @@
 ---
 title: shmuelie-microsoft-store
+description: GitHub Copilot CLI plugin for Microsoft Store MSIX packaging, Partner Center compliance, and automated delta Store listing bundles.
 ---
 
 # shmuelie-microsoft-store

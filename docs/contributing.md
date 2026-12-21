@@ -1,5 +1,6 @@
 ---
 title: Contributing
+description: How to author, validate, and document reusable GitHub Copilot CLI skills and focused plugins for the Shmuelie Copilot Skills marketplace.
 ---
 
 # Contributing

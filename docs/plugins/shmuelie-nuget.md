@@ -1,5 +1,6 @@
 ---
 title: shmuelie-nuget
+description: GitHub Copilot CLI plugin for .NET library project design, NuGet package authoring, read-only CI validation, and versioned releases.
 ---
 
 # shmuelie-nuget

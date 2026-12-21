@@ -1,5 +1,6 @@
 ---
 title: shmuelie-systems
+description: GitHub Copilot CLI plugin for embedded C++ and Buildroot, homelab infrastructure, and Qualcomm Cloud AI 100 development.
 ---
 
 # shmuelie-systems

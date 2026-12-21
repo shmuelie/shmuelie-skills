@@ -1,5 +1,6 @@
 ---
 title: shmuelie-authoring
+description: GitHub Copilot CLI plugin for RFC-style specifications, readability analysis, project proposals, header artwork, and DocFX documentation sites.
 ---
 
 # shmuelie-authoring

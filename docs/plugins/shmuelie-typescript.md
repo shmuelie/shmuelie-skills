@@ -1,5 +1,6 @@
 ---
 title: shmuelie-typescript
+description: GitHub Copilot CLI plugin for reliable TypeScript and Node.js command-line application architecture, concurrency, caching, and shutdown.
 ---
 
 # shmuelie-typescript

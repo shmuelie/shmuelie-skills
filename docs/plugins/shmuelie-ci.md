@@ -1,5 +1,6 @@
 ---
 title: shmuelie-ci
+description: GitHub Copilot CLI plugin for Azure Pipelines PowerShell YAML authoring and Windows self-hosted GitHub Actions runners.
 ---
 
 # shmuelie-ci

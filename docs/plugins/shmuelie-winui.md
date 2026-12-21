@@ -1,5 +1,6 @@
 ---
 title: shmuelie-winui
+description: GitHub Copilot CLI plugin for WinUI 3 apps, Windows Community Toolkit controls, Native AOT guardrails, system-tray shells, and desktop authentication.
 ---
 
 # shmuelie-winui

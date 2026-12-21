@@ -1,5 +1,6 @@
 ---
 title: shmuelie-data
+description: GitHub Copilot CLI plugin for reproducible local and cloud Parquet and Delta Lake data analysis with LINQPad and DuckDB.NET.
 ---
 
 # shmuelie-data

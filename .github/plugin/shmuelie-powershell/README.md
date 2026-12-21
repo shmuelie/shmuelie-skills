@@ -58,7 +58,9 @@ composable resource granularity, `JsonSchemaExporter` Draft 2020-12
 `*.dsc.resource.json` auto-discovery (`Microsoft.Windows.Appx/Discover`),
 offline `Corvus.Text.Json.Validator` schema conformance, PowerShell adapter
 pretest gotchas (`implementsPretest: false`, `Set()` pretest guard, camelCase
-properties), YAML leading-`[` expression trap, and build-time `.psm1` assembly.
+properties), YAML leading-`[` expression trap, build-time `.psm1` assembly, and
+`resourceDiscovery: DuringDeployment` + `Microsoft.DSC/Include` discovery
+bottleneck profiling and mitigations.
 
 ## Changelog
 

@@ -124,3 +124,46 @@ hides them from `using module`).
 - When organizing sources into `DscResources/<Resource>.ps1`, `Public/`, and
   `Private/`, **assemble the root `.psm1` at build time** and verify visibility
   with live `dsc resource list -a Microsoft.Adapter/PowerShell`.
+
+## 5. Discovery Performance Bottleneck (`DuringDeployment` + `Microsoft.DSC/Include`)
+
+### The Performance Cliff
+Combining `resourceDiscovery: DuringDeployment` with `Microsoft.DSC/Include` in
+multi-file DSC v3 configurations can trigger a severe discovery bottleneck:
+- **Uncached per-resource discovery**: `DuringDeployment` forces an uncached
+  discovery pass before every resource — walking `PATH` and manifests, running
+  `Microsoft.Windows.Appx/Discover` (which shells through Windows PowerShell
+  5.1), `Microsoft.PowerShell/Discover`, and `Microsoft.Adapter/PowerShell`
+  list calls. In large configs this can consume **>75% of total deployment
+  time** (for example, 45+ minutes of discovery in a ~58-minute apply).
+- **Double passes on `Microsoft.DSC/Include`**: each included document executes
+  **two** child `dsc` invocations (`get` for `beforeState`, then `set` for
+  `afterState`), doubling discovery overhead for every resource inside the
+  include.
+
+### Profiling `dsc` Trace Logs
+When an apply is unexpectedly slow, run with trace logging enabled and separate
+discovery time from actual resource execution time before blaming individual
+resources:
+1. Sum durations across discovery buckets:
+   - `Microsoft.Windows.Appx/Discover`
+   - `PATH` / `*.dsc.resource.json` manifest scans
+   - `Microsoft.PowerShell/Discover` and `Microsoft.Adapter/PowerShell` list calls
+   - `Microsoft.DSC/Include` `beforeState` (`get`) vs. `afterState` (`set`) child
+     invocations
+2. Compare that total against actual resource `get` / `test` / `set` durations.
+   If discovery dominates, optimizing resource bodies will not fix the wall
+   clock.
+
+### Mitigation Patterns
+- **Scope `resourceDiscovery: DuringDeployment` narrowly**: use default
+  pre-deployment discovery across the configuration, and enable
+  `DuringDeployment` **only** on the specific resource or include that
+  genuinely depends on a resource installed earlier in the same deployment.
+- **Batch homogeneous items into multi-item resources**: where supported (such
+  as package lists, module saves, symlinks, NuGet sources, or registry batch
+  entries), group N homogeneous items into a single list/batch DSC resource so
+  discovery runs once instead of N times.
+- **Separate timing diagnostics from execution failures**: isolate slow
+  discovery passes from failing `test`/`set` invocations when triaging
+  multi-file applies so root causes are not conflated.

@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **shmuelie-authoring:** new `docfx-sites` skill consolidating DocFX
+  documentation-site guidance — pinned `.config/dotnet-tools.json`, strict
+  `--warningsAsErrors` builds, Jekyll migration gotchas, root
+  `CHANGELOG.md`/`PRIVACY.md` `../` TOC links, section sidebars, `modern`
+  template SVG navbar logo + `32×32` `main.css` `#logo` sizing and output
+  verification, `.NET` API `metadata` (`EnablePublicApiTracking: false`), and
+  2-job GitHub Pages CI/CD (#94).
+- **shmuelie-powershell:** documented the DSC v3
+  `resourceDiscovery: DuringDeployment` + `Microsoft.DSC/Include` discovery
+  performance bottleneck (>75% apply time, double `beforeState`/`afterState`
+  child passes), trace-log profiling buckets, and mitigations in
+  `dsc-v3-resources` (#95).
+
+### Changed
+- **shmuelie-msix & shmuelie-ci:** relocated the DocFX navbar logo note from
+  `icon-assets` to `docfx-sites` with cross-references from `icon-assets` and
+  `windows-self-hosted-runner` (#94).
+
 ## [3.0.0] - 2026-12-21
 
 Major catalog reorganization splitting `shmuelie-dotnet` (2.0.0) and

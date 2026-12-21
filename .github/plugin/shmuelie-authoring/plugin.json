@@ -1,6 +1,6 @@
 {
   "name": "shmuelie-authoring",
-  "description": "IETF RFC-style technical authoring and readability analysis.",
+  "description": "IETF RFC-style technical authoring, readability analysis, project proposals, artwork, and DocFX documentation sites.",
   "readme": "./README.md",
   "version": "1.1.0",
   "author": {
@@ -8,6 +8,6 @@
     "url": "https://github.com/shmuelie/shmuelie-skills"
   },
   "license": "MIT",
-  "keywords": ["authoring", "rfc", "readability", "flesch-kincaid"],
+  "keywords": ["authoring", "rfc", "readability", "flesch-kincaid", "docfx", "github-pages"],
   "skills": ["./skills/"]
 }

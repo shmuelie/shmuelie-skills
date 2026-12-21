@@ -10,7 +10,7 @@ skill ownership.
 
 | Plugin | Skills | Focus |
 |---|---:|---|
-| [`shmuelie-authoring`](shmuelie-authoring.md) | 4 | RFC-style specifications, readability, project proposals, and artwork |
+| [`shmuelie-authoring`](shmuelie-authoring.md) | 5 | RFC-style specifications, readability, project proposals, artwork, and DocFX sites |
 | [`shmuelie-ci`](shmuelie-ci.md) | 2 | Azure Pipelines PowerShell YAML and Windows self-hosted GitHub Actions runners |
 | [`shmuelie-copilot`](shmuelie-copilot.md) | 6 | Copilot sessions, reports, playbooks, scripted batch execution, and plugin/extension authoring |
 | [`shmuelie-data`](shmuelie-data.md) | 1 | Local and cloud Parquet/Delta data analysis with LINQPad and DuckDB.NET |
@@ -25,11 +25,11 @@ skill ownership.
 | [`shmuelie-typescript`](shmuelie-typescript.md) | 1 | Reliable TypeScript and Node.js command-line applications |
 | [`shmuelie-winui`](shmuelie-winui.md) | 5 | WinUI 3 apps, Windows Community Toolkit, Native AOT, system-tray shells, and Windows desktop auth |
 
-Total: **49 skills** across **14 focused plugins**.
+Total: **50 skills** across **14 focused plugins**.
 
 ## Installing
 
-Install the aggregate plugin for all 49 skills:
+Install the aggregate plugin for all 50 skills:
 
 ```text
 copilot plugin install shmuelie/shmuelie-skills

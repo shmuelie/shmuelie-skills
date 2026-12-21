@@ -199,8 +199,9 @@ dual-architecture `package` jobs, offloading non-Windows-runtime work avoids
 queue bottlenecks without spending Windows hosted minutes (which bill 2× on
 private repositories):
 
-- **Move docs and pure/metadata checks to Linux**: DocFX, Node.js, and
-  PowerShell 7 run cleanly on a self-hosted Linux runner (`[self-hosted, Linux, X64]`).
+- **Move docs and pure/metadata checks to Linux**: DocFX (see `docfx-sites`),
+  Node.js, and PowerShell 7 run cleanly on a self-hosted Linux runner
+  (`[self-hosted, Linux, X64]`).
   - Pass `-p:EnableWindowsTargeting=true -p:RuntimeIdentifier=` when building
     or running pure unit/documentation tests against Windows-targeting `.csproj`
     files on Linux.

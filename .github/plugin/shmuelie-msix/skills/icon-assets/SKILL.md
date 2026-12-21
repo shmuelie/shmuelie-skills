@@ -178,11 +178,5 @@ When a repo has multiple NuGet packages, use a single icon in `assets/` and refe
 ### Build Integration
 - Place favicon files in the static assets directory (e.g., `www/`).
 - Copy to output during build (gulp `copyStatic` task, or similar).
-
-### DocFX Navbar Logo Sizing
-- Prefer the vector SVG (`images/icon.svg`) for `_appLogoPath` in `docfx.json`
-  instead of a large raster PNG.
-- Add a custom template CSS override (`template/public/main.css`, listed in
-  `docfx.json`'s `template` array) constraining `#logo` (for example,
-  `height: 32px; width: 32px; margin-right: 0.5rem;`) so the navbar logo stays
-  proportionate across themes and DPIs.
+- For DocFX `modern` template navbar SVG logo and `#logo` CSS sizing, see
+  `docfx-sites` (in `shmuelie-authoring`).

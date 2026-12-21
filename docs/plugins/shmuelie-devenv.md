@@ -1,5 +1,6 @@
 ---
 title: shmuelie-devenv
+description: GitHub Copilot CLI plugin for shell and WSL reliability, local .NET MCP servers, and read-only threat-model file analysis.
 ---
 
 # shmuelie-devenv

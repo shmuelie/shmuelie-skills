@@ -1,5 +1,6 @@
 ---
 title: shmuelie-powershell
+description: GitHub Copilot CLI plugin for PowerShell scripting, interactive profiles, PowerShell Gallery publishing, and Microsoft DSC v3 resources.
 ---
 
 # shmuelie-powershell

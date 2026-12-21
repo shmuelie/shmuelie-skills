@@ -1,5 +1,6 @@
 ---
 title: Shmuelie Copilot Skills
+description: Reusable GitHub Copilot CLI skills grouped into 14 focused plugins for .NET, WinUI 3, MSIX, PowerShell, CI/CD, GitHub, and technical authoring.
 ---
 
 # Shmuelie Copilot Skills

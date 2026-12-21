@@ -1,5 +1,6 @@
 ---
 title: shmuelie-msix
+description: GitHub Copilot CLI plugin for MSIX servicing tasks, application and Store icon assets, and loose-file or remote deployment scripts.
 ---
 
 # shmuelie-msix

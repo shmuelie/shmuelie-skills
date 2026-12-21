@@ -1,5 +1,6 @@
 ---
 title: shmuelie-github
+description: GitHub Copilot CLI plugin for issue triage, design preparation, pull requests, repository label and milestone administration, and releases.
 ---
 
 # shmuelie-github

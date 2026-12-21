@@ -1,5 +1,6 @@
 ---
 title: shmuelie-copilot
+description: GitHub Copilot CLI plugin for session management, reports, playbooks, scripted batch execution, and plugin or extension authoring.
 ---
 
 # shmuelie-copilot

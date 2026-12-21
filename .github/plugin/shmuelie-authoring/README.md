@@ -1,7 +1,8 @@
 # shmuelie-authoring
 
-Technical authoring: rigorous RFC-style specifications and evidence-based
-readability analysis, offline project proposals, and capability-aware artwork.
+Technical authoring: rigorous RFC-style specifications, evidence-based
+readability analysis, offline project proposals, capability-aware artwork, and
+DocFX documentation sites for GitHub Pages.
 
 **Version:** 1.1.0
 
@@ -20,6 +21,16 @@ copilot plugin uninstall shmuelie-authoring
 ```
 
 ## Skills
+
+### docfx-sites
+
+DocFX documentation sites for GitHub Pages: pinned `.config/dotnet-tools.json`
+manifests, strict `--warningsAsErrors` builds, Jekyll-to-DocFX migration
+gotchas (H1 headings, TOC navigation, heading anchor slugs, `_site/`
+exclusions), surfacing root `CHANGELOG.md`/`PRIVACY.md` with `../` TOC paths,
+section sidebars, `modern` template SVG navbar logo + `32×32` `#logo` CSS
+sizing and verification, `.NET` API `metadata` extraction
+(`EnablePublicApiTracking: false`), and 2-job GitHub Pages CI/CD.
 
 ### ietf-rfc-authoring
 

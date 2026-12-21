@@ -32,9 +32,8 @@ recovery, and qualified loose-registration verification.
 Application and package icon creation: MSIX visual asset sets (sizes,
 targetsize/altform-unplated/altform-lightunplated naming, loose-layout
 `CopyToOutputDirectory` rules, and 96×96 toast logos), the 7 Partner Center
-Store listing artwork sizes, NuGet `PackageIcon` wiring, web favicons, DocFX
-navbar SVG logo sizing, Fluent and Material design guidelines, and
-SVG-to-PNG/ICO generation approaches.
+Store listing artwork sizes, NuGet `PackageIcon` wiring, web favicons, Fluent
+and Material design guidelines, and SVG-to-PNG/ICO generation approaches.
 
 ### deploy-scripts
 

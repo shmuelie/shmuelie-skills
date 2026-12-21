@@ -8,11 +8,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
-### Changed
-- Moved DocFX `modern` template navbar logo sizing guidance to the dedicated
-  `docfx-sites` skill (in `shmuelie-authoring`) and kept a cross-reference here
-  (#94).
-
 ## 2026-12-21
 
 ### Added
@@ -21,6 +16,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
   `358×358`, `1000×800`, `414×180`) with cross-reference to
   `store-listing-automation`, plus DocFX `_appLogoPath` SVG + `#logo` CSS
   sizing guidance (#82, #83).
+
+### Changed
+- Moved DocFX `modern` template navbar logo sizing guidance to the dedicated
+  `docfx-sites` skill (in `shmuelie-authoring`) and kept a cross-reference here
+  (#94).
 
 ## 2026-12-16
 

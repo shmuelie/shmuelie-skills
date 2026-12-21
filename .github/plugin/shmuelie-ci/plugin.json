@@ -2,7 +2,7 @@
   "name": "shmuelie-ci",
   "description": "Azure Pipelines PowerShell YAML authoring and Windows self-hosted GitHub Actions runner setup and hybrid CI.",
   "readme": "./README.md",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Shmueli Englard",
     "url": "https://github.com/shmuelie/shmuelie-skills"

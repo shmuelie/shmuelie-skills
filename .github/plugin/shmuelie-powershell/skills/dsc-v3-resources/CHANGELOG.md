@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-21
+
 ### Added
 - Documented the DSC v3 `resourceDiscovery: DuringDeployment` +
   `Microsoft.DSC/Include` discovery performance cliff (>75% apply time, double
@@ -15,10 +17,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
   mitigations (narrow `DuringDeployment` scoping, batching homogeneous items
   into multi-item resources, separating discovery latency from execution
   failures) (#95).
-
-## 2026-12-21
-
-### Added
 - Initial skill: Native AOT command-based DSC v3 resource architecture
   (fast-path `dsc` subcommand, user-context execution, composable resource
   granularity), source-generated JSON + `JsonSchemaExporter` Draft 2020-12

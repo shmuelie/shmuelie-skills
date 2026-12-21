@@ -3,7 +3,7 @@
 PowerShell engineering: safe cmdlets, interactive PSReadLine profiles,
 PowerShell Gallery releases, and Microsoft DSC v3 resources.
 
-**Version:** 1.0.0
+**Version:** 1.1.0
 
 ## Install
 

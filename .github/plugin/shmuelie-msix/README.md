@@ -3,7 +3,7 @@
 MSIX packaging lifecycle, servicing tasks, visual icon assets, and loose-file
 or remote deployment scripts.
 
-**Version:** 1.0.0
+**Version:** 1.0.1
 
 ## Install
 

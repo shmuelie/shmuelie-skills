@@ -192,6 +192,34 @@ do not silently fall back to an administrator account.
   disable assignment to the runner, and report the exact residual resources and
   manual action required. Do not claim cleanup erased prior exposure.
 
+## 6. Hybrid Linux/Windows CI Offloading & Hosted Runner Fallbacks
+
+When a single Windows self-hosted runner serializes `build`, `docs`, and
+dual-architecture `package` jobs, offloading non-Windows-runtime work avoids
+queue bottlenecks without spending Windows hosted minutes (which bill 2× on
+private repositories):
+
+- **Move docs and pure/metadata checks to Linux**: DocFX, Node.js, and
+  PowerShell 7 run cleanly on a self-hosted Linux runner (`[self-hosted, Linux, X64]`).
+  - Pass `-p:EnableWindowsTargeting=true -p:RuntimeIdentifier=` when building
+    or running pure unit/documentation tests against Windows-targeting `.csproj`
+    files on Linux.
+  - Normalize hardcoded `\` path literals across build/docs scripts.
+  - Provide a checksum-pinned Linux PowerShell bootstrap script with LF endings
+    enforced in `.gitattributes`.
+  - In cross-platform path-escape tests, use `SymbolicLink` on non-Windows
+    instead of Windows-only junctions.
+- **Keep Windows-runtime jobs on Windows**: MSVC Native AOT linking
+  (`vcvarsall.bat`), MSIX packaging (`MakeAppx`/`MakePri`), ConPTY, named-pipe
+  ACL tests, and Windows UI tests must stay on Windows runners.
+- **Splitting across self-hosted and GitHub-hosted runners**:
+  - GitHub Actions `runs-on` cannot natively express *"self-hosted OR hosted"*;
+    use a static job split or `vars.*`-driven runner toggles when overflow to
+    hosted runners is needed.
+  - GitHub-hosted `windows-2025` ships with `VC.Tools.ARM64` pre-installed for
+    cross-compiling ARM64 Native AOT, and `windows-11-arm` supports native
+    ARM64 builds and tests.
+
 ## First-party references
 
 - [GitHub: Adding self-hosted runners](https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/add-runners)

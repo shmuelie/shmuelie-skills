@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented the Windows PowerShell 5.1 UTF-8 no-BOM / Windows-1252 ASCII
+  parsing trap, catastrophic multiline `\s+` regex backtracking and linear
+  line-scanning fix, deterministic Pester `Describe`-block CI sharding with
+  parallel module builds, and `NuGet.Config` `<disabledPackageSources>`
+  inheritance gotcha (#86).
+
 ## 2026-12-09
 
 ### Added

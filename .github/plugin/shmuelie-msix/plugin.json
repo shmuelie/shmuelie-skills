@@ -1,0 +1,13 @@
+{
+  "name": "shmuelie-msix",
+  "description": "MSIX servicing tasks, visual icon assets, and loose-file or remote deployment scripts.",
+  "readme": "./README.md",
+  "version": "1.0.0",
+  "author": {
+    "name": "Shmueli Englard",
+    "url": "https://github.com/shmuelie/shmuelie-skills"
+  },
+  "license": "MIT",
+  "keywords": ["msix", "appx", "servicing", "icons", "assets", "deploy", "sideload"],
+  "skills": ["./skills/"]
+}

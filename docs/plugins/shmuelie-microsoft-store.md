@@ -1,0 +1,24 @@
+---
+title: shmuelie-microsoft-store
+---
+
+# shmuelie-microsoft-store
+
+Microsoft Store packaging, Partner Center submission, compliance verification,
+and automated delta Store listing bundles. **2 skills.**
+
+[Plugin README](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-microsoft-store/README.md)
+
+## Install
+
+```text
+copilot plugin marketplace add shmuelie/shmuelie-skills
+copilot plugin install shmuelie-microsoft-store@shmuelie-skills
+```
+
+## Skills
+
+| Skill | Use it for |
+|---|---|
+| [msix-store-submission](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-microsoft-store/skills/msix-store-submission/SKILL.md) | MSIX packaging, release verification, compliance checklist, and Microsoft Store submission |
+| [store-listing-automation](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-microsoft-store/skills/store-listing-automation/SKILL.md) | Schema-validated Partner Center metadata, screenshots/trailers, and delta-only submission bundles |

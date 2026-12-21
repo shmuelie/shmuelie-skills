@@ -1,0 +1,13 @@
+{
+  "name": "shmuelie-microsoft-store",
+  "description": "Microsoft Store MSIX submission, Partner Center identity/compliance, and automated delta Store listing bundles.",
+  "readme": "./README.md",
+  "version": "1.0.0",
+  "author": {
+    "name": "Shmueli Englard",
+    "url": "https://github.com/shmuelie/shmuelie-skills"
+  },
+  "license": "MIT",
+  "keywords": ["microsoft-store", "partner-center", "msix", "msixupload", "store-listing", "certification"],
+  "skills": ["./skills/"]
+}

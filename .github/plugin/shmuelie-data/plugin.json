@@ -1,0 +1,13 @@
+{
+  "name": "shmuelie-data",
+  "description": "Reproducible local and cloud Parquet/Delta data analysis with LINQPad and DuckDB.NET.",
+  "readme": "./README.md",
+  "version": "1.0.0",
+  "author": {
+    "name": "Shmueli Englard",
+    "url": "https://github.com/shmuelie/shmuelie-skills"
+  },
+  "license": "MIT",
+  "keywords": ["data", "duckdb", "linqpad", "parquet", "delta", "analytics"],
+  "skills": ["./skills/"]
+}

@@ -27,7 +27,8 @@ private tooling, scaffolding CLI, or template package is required.
 | [nuget-release](skills/nuget-release/SKILL.md) | SemVer/changelog, tag validation, trusted publishing, recovery |
 
 General .NET application setup remains in `shmuelie-dotnet`; PowerShell Gallery
-and Azure Pipelines guidance remain in `shmuelie-devenv`.
+guidance lives in `shmuelie-powershell` and Azure Pipelines guidance lives in
+`shmuelie-ci`.
 
 ## Example and validation
 

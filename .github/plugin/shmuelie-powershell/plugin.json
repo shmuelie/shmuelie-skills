@@ -1,0 +1,13 @@
+{
+  "name": "shmuelie-powershell",
+  "description": "PowerShell scripting, interactive profiles, PowerShell Gallery publishing, and Microsoft DSC v3 resources.",
+  "readme": "./README.md",
+  "version": "1.0.0",
+  "author": {
+    "name": "Shmueli Englard",
+    "url": "https://github.com/shmuelie/shmuelie-skills"
+  },
+  "license": "MIT",
+  "keywords": ["powershell", "pwsh", "psreadline", "psgallery", "dsc", "dsc-v3"],
+  "skills": ["./skills/"]
+}

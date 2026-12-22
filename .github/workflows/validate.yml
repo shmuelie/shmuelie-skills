@@ -35,6 +35,8 @@ jobs:
       - name: Azure Pipelines PowerShell version tests (offline)
         shell: pwsh
         run: ./.github/plugin/shmuelie-ci/skills/azure-pipelines-powershell/examples/Test-PackageVersion.ps1
+      - name: Azure Pipelines private GitHub token helper tests (offline)
+        run: node ./.github/plugin/shmuelie-ci/skills/azure-pipelines-private-github/examples/test-mint-github-app-token.mjs
       - name: Threat model synthetic extractor tests (offline)
         shell: pwsh
         run: ./.github/plugin/shmuelie-devenv/skills/threat-model-files/examples/Test-SyntheticModel.ps1 | Out-Null

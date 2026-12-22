@@ -1,7 +1,7 @@
 # shmuelie-ci
 
-CI/CD engineering for Azure Pipelines PowerShell YAML and Windows self-hosted
-GitHub Actions runners.
+CI/CD engineering for Azure Pipelines PowerShell YAML, Managed DevOps Pools for
+private GitHub repositories, and Windows self-hosted GitHub Actions runners.
 
 **Version:** 1.0.1
 
@@ -26,6 +26,14 @@ copilot plugin uninstall shmuelie-ci
 Azure Pipelines expression phases, safe PowerShell value binding, explicit
 publication gates, and project-owned package versions, with pure no-network
 transformation examples.
+
+### azure-pipelines-private-github
+
+Running Azure Pipelines backed by Managed DevOps Pools for private or personal
+GitHub repositories on `$0` out-of-pocket Visual Studio Azure credits, Entra ID
+and personal MSA provisioning workarounds, PAT-less GitHub App authentication,
+dual-runner and elevated Windows agent gotchas, and `app_id: 9426`
+branch-protection cutover.
 
 ### windows-self-hosted-runner
 

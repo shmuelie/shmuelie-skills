@@ -20,7 +20,7 @@ copilot plugin install shmuelie-dotnet@shmuelie-skills
 | Plugin | Focus |
 |---|---|
 | [`shmuelie-authoring`](docs/plugins/shmuelie-authoring.md) | RFC-style specifications, readability, project proposals, artwork, and DocFX sites |
-| [`shmuelie-ci`](docs/plugins/shmuelie-ci.md) | Azure Pipelines PowerShell YAML and Windows self-hosted GitHub Actions runners |
+| [`shmuelie-ci`](docs/plugins/shmuelie-ci.md) | Azure Pipelines PowerShell YAML, Managed DevOps Pools for private GitHub repos, and Windows self-hosted GitHub Actions runners |
 | [`shmuelie-copilot`](docs/plugins/shmuelie-copilot.md) | Copilot sessions, reports, playbooks, scripted batch execution, and plugin/extension authoring |
 | [`shmuelie-data`](docs/plugins/shmuelie-data.md) | Local and cloud Parquet/Delta data analysis with LINQPad and DuckDB.NET |
 | [`shmuelie-devenv`](docs/plugins/shmuelie-devenv.md) | Shell/WSL reliability, local .NET MCP servers, and read-only threat-model file analysis |

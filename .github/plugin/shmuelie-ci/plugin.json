@@ -1,6 +1,6 @@
 {
   "name": "shmuelie-ci",
-  "description": "Azure Pipelines PowerShell YAML authoring and Windows self-hosted GitHub Actions runner setup and hybrid CI.",
+  "description": "Azure Pipelines PowerShell YAML authoring, Managed DevOps Pools for private GitHub repositories, and Windows self-hosted GitHub Actions runners.",
   "readme": "./README.md",
   "version": "1.0.1",
   "author": {
@@ -8,6 +8,6 @@
     "url": "https://github.com/shmuelie/shmuelie-skills"
   },
   "license": "MIT",
-  "keywords": ["ci", "cd", "azure-pipelines", "github-actions", "self-hosted-runner", "windows"],
+  "keywords": ["ci", "cd", "azure-pipelines", "managed-devops-pools", "github-app", "github-actions", "self-hosted-runner", "windows"],
   "skills": ["./skills/"]
 }

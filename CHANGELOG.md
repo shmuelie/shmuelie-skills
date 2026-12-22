@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **Marketplace:** added cross-harness `.claude-plugin/marketplace.json`
+  catalog and `scripts/Sync-Marketplace.ps1` generator covering all 14 focused
+  plugins for Claude (Claude Code CLI and Cowork/desktop), OpenAI Codex, and
+  Agent Skills installers (`npx skills`), plus expanded `scripts/Test-Marketplace.ps1`
+  parity, Agent Plugins 1.0 schema, and `SKILL.md` frontmatter validation (#116).
 - **shmuelie-ci:** new `azure-pipelines-private-github` skill covering Azure
   Pipelines backed by Managed DevOps Pools for private and personal GitHub
   repositories (`$0` Visual Studio Azure credit billing, Entra ID and personal
@@ -22,6 +27,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   PR-isolated GitHub Pages CI (`assets/**` triggers) (#111).
 
 ### Changed
+- **Marketplace & skills:** upgraded all 14 focused `plugin.json` manifests to
+  portable Agent Plugins 1.0 (`$schema`, `homepage`, `repository`, legacy
+  `skills`/`readme` fields removed) while retaining the legacy root aggregate
+  `plugin.json`, documented multi-harness authoring in `plugin-authoring`,
+  generalized interactive prompting in `prepare-issue`, and added portable
+  `AGENTS.md` alongside `.github/copilot-instructions.md` in
+  `dotnet-project-init` (#116).
 - **shmuelie-copilot:** clarified in `plugin-authoring` that `.github/skills/`
   symlinks are optional for multi-plugin marketplaces, documenting the Windows
   `core.symlinks` / Developer Mode tradeoff and the symlink-free

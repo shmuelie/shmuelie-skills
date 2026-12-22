@@ -1,13 +1,23 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "shmuelie-ci",
   "description": "Azure Pipelines PowerShell YAML authoring, Managed DevOps Pools for private GitHub repositories, and Windows self-hosted GitHub Actions runners.",
-  "readme": "./README.md",
   "version": "1.0.1",
   "author": {
     "name": "Shmueli Englard",
     "url": "https://github.com/shmuelie/shmuelie-skills"
   },
+  "homepage": "https://shmuelie.github.io/shmuelie-skills/plugins/shmuelie-ci.html",
+  "repository": "https://github.com/shmuelie/shmuelie-skills",
   "license": "MIT",
-  "keywords": ["ci", "cd", "azure-pipelines", "managed-devops-pools", "github-app", "github-actions", "self-hosted-runner", "windows"],
-  "skills": ["./skills/"]
+  "keywords": [
+    "ci",
+    "cd",
+    "azure-pipelines",
+    "managed-devops-pools",
+    "github-app",
+    "github-actions",
+    "self-hosted-runner",
+    "windows"
+  ]
 }

@@ -1,0 +1,310 @@
+{
+  "name": "shmuelie-skills",
+  "owner": {
+    "name": "Shmueli Englard",
+    "email": "shmuelie@gmail.com"
+  },
+  "metadata": {
+    "description": "Public Copilot CLI skills grouped into focused plugins",
+    "version": "3.0.0"
+  },
+  "plugins": [
+    {
+      "name": "shmuelie-copilot",
+      "description": "Copilot CLI sessions, reporting, playbooks, scripted batch execution, and plugin authoring",
+      "version": "1.5.0",
+      "source": "./.github/plugin/shmuelie-copilot",
+      "author": {
+        "name": "Shmueli Englard",
+        "url": "https://github.com/shmuelie/shmuelie-skills"
+      },
+      "homepage": "https://shmuelie.github.io/shmuelie-skills/plugins/shmuelie-copilot.html",
+      "repository": "https://github.com/shmuelie/shmuelie-skills",
+      "license": "MIT",
+      "keywords": [
+        "copilot",
+        "session",
+        "reporting",
+        "plugins",
+        "marketplace"
+      ]
+    },
+    {
+      "name": "shmuelie-github",
+      "description": "GitHub issue triage, design preparation, pull requests, labels, milestones, and releases",
+      "version": "1.0.0",
+      "source": "./.github/plugin/shmuelie-github",
+      "author": {
+        "name": "Shmueli Englard",
+        "url": "https://github.com/shmuelie"
+      },
+      "homepage": "https://shmuelie.github.io/shmuelie-skills/plugins/shmuelie-github.html",
+      "repository": "https://github.com/shmuelie/shmuelie-skills",
+      "license": "MIT",
+      "keywords": [
+        "github",
+        "issues",
+        "triage",
+        "pull-requests",
+        "releases"
+      ]
+    },
+    {
+      "name": "shmuelie-devenv",
+      "description": "Shell/WSL reliability, local .NET MCP servers, and read-only threat-model file analysis",
+      "version": "2.0.0",
+      "source": "./.github/plugin/shmuelie-devenv",
+      "author": {
+        "name": "Shmueli Englard",
+        "url": "https://github.com/shmuelie/shmuelie-skills"
+      },
+      "homepage": "https://shmuelie.github.io/shmuelie-skills/plugins/shmuelie-devenv.html",
+      "repository": "https://github.com/shmuelie/shmuelie-skills",
+      "license": "MIT",
+      "keywords": [
+        "shell",
+        "wsl",
+        "mcp",
+        "threat-model",
+        "devenv"
+      ]
+    },
+    {
+      "name": "shmuelie-powershell",
+      "description": "PowerShell scripting, interactive profiles, PowerShell Gallery publishing, and Microsoft DSC v3 resources",
+      "version": "1.1.0",
+      "source": "./.github/plugin/shmuelie-powershell",
+      "author": {
+        "name": "Shmueli Englard",
+        "url": "https://github.com/shmuelie/shmuelie-skills"
+      },
+      "homepage": "https://shmuelie.github.io/shmuelie-skills/plugins/shmuelie-powershell.html",
+      "repository": "https://github.com/shmuelie/shmuelie-skills",
+      "license": "MIT",
+      "keywords": [
+        "powershell",
+        "pwsh",
+        "psreadline",
+        "psgallery",
+        "dsc",
+        "dsc-v3"
+      ]
+    },
+    {
+      "name": "shmuelie-ci",
+      "description": "Azure Pipelines PowerShell YAML, Managed DevOps Pools for private GitHub repos, and Windows self-hosted GitHub Actions runners",
+      "version": "1.0.1",
+      "source": "./.github/plugin/shmuelie-ci",
+      "author": {
+        "name": "Shmueli Englard",
+        "url": "https://github.com/shmuelie/shmuelie-skills"
+      },
+      "homepage": "https://shmuelie.github.io/shmuelie-skills/plugins/shmuelie-ci.html",
+      "repository": "https://github.com/shmuelie/shmuelie-skills",
+      "license": "MIT",
+      "keywords": [
+        "ci",
+        "cd",
+        "azure-pipelines",
+        "managed-devops-pools",
+        "github-app",
+        "github-actions",
+        "self-hosted-runner",
+        "windows"
+      ]
+    },
+    {
+      "name": "shmuelie-authoring",
+      "description": "IETF RFC-style technical authoring, readability analysis, project proposals, artwork, and DocFX documentation sites",
+      "version": "1.2.0",
+      "source": "./.github/plugin/shmuelie-authoring",
+      "author": {
+        "name": "Shmueli Englard",
+        "url": "https://github.com/shmuelie/shmuelie-skills"
+      },
+      "homepage": "https://shmuelie.github.io/shmuelie-skills/plugins/shmuelie-authoring.html",
+      "repository": "https://github.com/shmuelie/shmuelie-skills",
+      "license": "MIT",
+      "keywords": [
+        "authoring",
+        "rfc",
+        "readability",
+        "flesch-kincaid",
+        "docfx",
+        "github-pages"
+      ]
+    },
+    {
+      "name": "shmuelie-dotnet",
+      "description": "Core .NET and C# engineering: project setup, shared APIs, interop, Roslyn, OpenAPI clients, and event contracts",
+      "version": "2.0.0",
+      "source": "./.github/plugin/shmuelie-dotnet",
+      "author": {
+        "name": "Shmueli Englard",
+        "url": "https://github.com/shmuelie/shmuelie-skills"
+      },
+      "homepage": "https://shmuelie.github.io/shmuelie-skills/plugins/shmuelie-dotnet.html",
+      "repository": "https://github.com/shmuelie/shmuelie-skills",
+      "license": "MIT",
+      "keywords": [
+        "dotnet",
+        "csharp",
+        "interop",
+        "roslyn",
+        "openapi",
+        "etw"
+      ]
+    },
+    {
+      "name": "shmuelie-winui",
+      "description": "WinUI 3 applications, Windows Community Toolkit, Native AOT, system-tray shells, and Windows desktop auth",
+      "version": "1.0.0",
+      "source": "./.github/plugin/shmuelie-winui",
+      "author": {
+        "name": "Shmueli Englard",
+        "url": "https://github.com/shmuelie/shmuelie-skills"
+      },
+      "homepage": "https://shmuelie.github.io/shmuelie-skills/plugins/shmuelie-winui.html",
+      "repository": "https://github.com/shmuelie/shmuelie-skills",
+      "license": "MIT",
+      "keywords": [
+        "winui",
+        "winui3",
+        "winappsdk",
+        "xaml",
+        "mvvm",
+        "community-toolkit",
+        "native-aot",
+        "tray",
+        "msal",
+        "wam"
+      ]
+    },
+    {
+      "name": "shmuelie-msix",
+      "description": "MSIX servicing tasks, visual icon assets, and loose-file or remote deployment scripts",
+      "version": "1.0.1",
+      "source": "./.github/plugin/shmuelie-msix",
+      "author": {
+        "name": "Shmueli Englard",
+        "url": "https://github.com/shmuelie/shmuelie-skills"
+      },
+      "homepage": "https://shmuelie.github.io/shmuelie-skills/plugins/shmuelie-msix.html",
+      "repository": "https://github.com/shmuelie/shmuelie-skills",
+      "license": "MIT",
+      "keywords": [
+        "msix",
+        "appx",
+        "servicing",
+        "icons",
+        "assets",
+        "deploy",
+        "sideload"
+      ]
+    },
+    {
+      "name": "shmuelie-microsoft-store",
+      "description": "Microsoft Store MSIX submission, Partner Center compliance, and delta Store listing automation",
+      "version": "1.0.0",
+      "source": "./.github/plugin/shmuelie-microsoft-store",
+      "author": {
+        "name": "Shmueli Englard",
+        "url": "https://github.com/shmuelie/shmuelie-skills"
+      },
+      "homepage": "https://shmuelie.github.io/shmuelie-skills/plugins/shmuelie-microsoft-store.html",
+      "repository": "https://github.com/shmuelie/shmuelie-skills",
+      "license": "MIT",
+      "keywords": [
+        "microsoft-store",
+        "partner-center",
+        "msix",
+        "msixupload",
+        "store-listing",
+        "certification"
+      ]
+    },
+    {
+      "name": "shmuelie-data",
+      "description": "Reproducible local and cloud Parquet/Delta data analysis with LINQPad and DuckDB.NET",
+      "version": "1.0.0",
+      "source": "./.github/plugin/shmuelie-data",
+      "author": {
+        "name": "Shmueli Englard",
+        "url": "https://github.com/shmuelie/shmuelie-skills"
+      },
+      "homepage": "https://shmuelie.github.io/shmuelie-skills/plugins/shmuelie-data.html",
+      "repository": "https://github.com/shmuelie/shmuelie-skills",
+      "license": "MIT",
+      "keywords": [
+        "data",
+        "duckdb",
+        "linqpad",
+        "parquet",
+        "delta",
+        "analytics"
+      ]
+    },
+    {
+      "name": "shmuelie-nuget",
+      "description": ".NET libraries, NuGet package authoring, CI, and versioned release publishing",
+      "version": "1.1.0",
+      "source": "./.github/plugin/shmuelie-nuget",
+      "author": {
+        "name": "Shmueli Englard",
+        "url": "https://github.com/shmuelie"
+      },
+      "homepage": "https://shmuelie.github.io/shmuelie-skills/plugins/shmuelie-nuget.html",
+      "repository": "https://github.com/shmuelie/shmuelie-skills",
+      "license": "MIT",
+      "keywords": [
+        "dotnet",
+        "nuget",
+        "libraries",
+        "ci",
+        "semver",
+        "releases"
+      ]
+    },
+    {
+      "name": "shmuelie-systems",
+      "description": "Embedded C++, homelab infrastructure, and Qualcomm Cloud AI 100 development",
+      "version": "1.0.0",
+      "source": "./.github/plugin/shmuelie-systems",
+      "author": {
+        "name": "Shmueli Englard",
+        "url": "https://github.com/shmuelie/shmuelie-skills"
+      },
+      "homepage": "https://shmuelie.github.io/shmuelie-skills/plugins/shmuelie-systems.html",
+      "repository": "https://github.com/shmuelie/shmuelie-skills",
+      "license": "MIT",
+      "keywords": [
+        "embedded",
+        "cpp",
+        "homelab",
+        "proxmox",
+        "qualcomm",
+        "aic100"
+      ]
+    },
+    {
+      "name": "shmuelie-typescript",
+      "description": "Reliable TypeScript CLI architecture and runtime patterns",
+      "version": "1.1.0",
+      "source": "./.github/plugin/shmuelie-typescript",
+      "author": {
+        "name": "Shmueli Englard",
+        "url": "https://github.com/shmuelie/shmuelie-skills"
+      },
+      "homepage": "https://shmuelie.github.io/shmuelie-skills/plugins/shmuelie-typescript.html",
+      "repository": "https://github.com/shmuelie/shmuelie-skills",
+      "license": "MIT",
+      "keywords": [
+        "typescript",
+        "nodejs",
+        "cli",
+        "concurrency",
+        "caching"
+      ]
+    }
+  ]
+}

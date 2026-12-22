@@ -1,13 +1,20 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "shmuelie-devenv",
   "description": "Shell/WSL reliability, local .NET MCP servers, and read-only threat-model file analysis.",
-  "readme": "./README.md",
   "version": "2.0.0",
   "author": {
     "name": "Shmueli Englard",
     "url": "https://github.com/shmuelie/shmuelie-skills"
   },
+  "homepage": "https://shmuelie.github.io/shmuelie-skills/plugins/shmuelie-devenv.html",
+  "repository": "https://github.com/shmuelie/shmuelie-skills",
   "license": "MIT",
-  "keywords": ["shell", "wsl", "mcp", "threat-model", "devenv"],
-  "skills": ["./skills/"]
+  "keywords": [
+    "shell",
+    "wsl",
+    "mcp",
+    "threat-model",
+    "devenv"
+  ]
 }

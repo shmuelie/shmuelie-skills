@@ -1,13 +1,20 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "shmuelie-copilot",
   "description": "Copilot CLI sessions, reporting, playbooks, scripted batch execution, and plugin authoring.",
-  "readme": "./README.md",
   "version": "1.5.0",
   "author": {
     "name": "Shmueli Englard",
     "url": "https://github.com/shmuelie/shmuelie-skills"
   },
+  "homepage": "https://shmuelie.github.io/shmuelie-skills/plugins/shmuelie-copilot.html",
+  "repository": "https://github.com/shmuelie/shmuelie-skills",
   "license": "MIT",
-  "keywords": ["copilot", "session", "reporting", "plugins", "marketplace"],
-  "skills": ["./skills/"]
+  "keywords": [
+    "copilot",
+    "session",
+    "reporting",
+    "plugins",
+    "marketplace"
+  ]
 }

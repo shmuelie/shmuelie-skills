@@ -1,13 +1,21 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "shmuelie-systems",
   "description": "Embedded C++, homelab infrastructure, and Qualcomm Cloud AI 100 development.",
-  "readme": "./README.md",
   "version": "1.0.0",
   "author": {
     "name": "Shmueli Englard",
     "url": "https://github.com/shmuelie/shmuelie-skills"
   },
+  "homepage": "https://shmuelie.github.io/shmuelie-skills/plugins/shmuelie-systems.html",
+  "repository": "https://github.com/shmuelie/shmuelie-skills",
   "license": "MIT",
-  "keywords": ["embedded", "cpp", "homelab", "proxmox", "qualcomm", "aic100"],
-  "skills": ["./skills/"]
+  "keywords": [
+    "embedded",
+    "cpp",
+    "homelab",
+    "proxmox",
+    "qualcomm",
+    "aic100"
+  ]
 }

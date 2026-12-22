@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **shmuelie-ci:** new `azure-pipelines-private-github` skill covering Azure
+  Pipelines backed by Managed DevOps Pools for private and personal GitHub
+  repositories (`$0` Visual Studio Azure credit billing, Entra ID and personal
+  MSA provisioning workarounds, PAT-less GitHub App Manifest + zero-dependency
+  RS256 token minting with offline tests, Windows MDP agent gotchas, and
+  `app_id: 9426` branch-protection cutover) (#117).
 - **shmuelie-authoring:** expanded `docfx-sites` with `modern` template social
   media link-preview metadata (Open Graph and Twitter/X Cards), canonical URLs,
   `conceptual.extension.js` + `layout/_master.tmpl` title/description

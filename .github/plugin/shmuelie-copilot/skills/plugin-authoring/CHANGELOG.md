@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented portable **Agent Plugins 1.0** manifests (`$schema`, closed schema
+  fields, automatic `skills/` discovery, `com.github.copilot/` namespace),
+  legacy multi-path aggregate manifests, generated `.claude-plugin/marketplace.json`
+  cross-harness catalogs, Agent Skills frontmatter length/naming bounds, and
+  multi-surface distribution (Copilot CLI, Copilot app, VS Code, Claude, Codex,
+  and `npx skills`) (#116).
+
 ### Changed
 - Clarified that `.github/skills/` symlinks are optional in multi-plugin
   marketplace repositories, documenting the Windows `core.symlinks` / Developer

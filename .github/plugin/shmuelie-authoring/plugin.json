@@ -1,13 +1,21 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "shmuelie-authoring",
   "description": "IETF RFC-style technical authoring, readability analysis, project proposals, artwork, and DocFX documentation sites.",
-  "readme": "./README.md",
   "version": "1.2.0",
   "author": {
     "name": "Shmueli Englard",
     "url": "https://github.com/shmuelie/shmuelie-skills"
   },
+  "homepage": "https://shmuelie.github.io/shmuelie-skills/plugins/shmuelie-authoring.html",
+  "repository": "https://github.com/shmuelie/shmuelie-skills",
   "license": "MIT",
-  "keywords": ["authoring", "rfc", "readability", "flesch-kincaid", "docfx", "github-pages"],
-  "skills": ["./skills/"]
+  "keywords": [
+    "authoring",
+    "rfc",
+    "readability",
+    "flesch-kincaid",
+    "docfx",
+    "github-pages"
+  ]
 }

@@ -25,36 +25,119 @@ foreach ($json in Get-ChildItem $repoRoot -Recurse -Filter '*.json' -File | Wher
 }
 
 $marketplace = Get-Content (Join-Path $pluginBaseDir 'marketplace.json') -Raw | ConvertFrom-Json
+$agentPluginsSchema = 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json'
+$allowedAgentPluginKeys = @(
+    '$schema', 'name', 'version', 'description', 'author',
+    'homepage', 'repository', 'license', 'keywords', 'extensions'
+)
+$syncHint = "Run 'pwsh -NoProfile -File ./scripts/Sync-Marketplace.ps1' to regenerate .claude-plugin/marketplace.json."
+
+function Normalize-RepoRelativePath {
+    param([Parameter(Mandatory)][string]$PathValue)
+
+    $normalized = $PathValue.Replace('\', '/').TrimEnd('/')
+    while ($normalized.StartsWith('./')) {
+        $normalized = $normalized.Substring(2)
+    }
+    if ($normalized -eq '') { '.' } else { $normalized }
+}
+
+function Test-AgentPluginName {
+    param([Parameter(Mandatory)][string]$Name)
+
+    if ($Name.Length -lt 1 -or $Name.Length -gt 64) { return $false }
+    if ($Name -cnotmatch '^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$') { return $false }
+    if ($Name.Contains('--') -or $Name.Contains('..')) { return $false }
+    return $true
+}
+
+function Get-OptionalProperty {
+    param(
+        [Parameter(Mandatory)][object]$Object,
+        [Parameter(Mandatory)][string]$PropertyName
+    )
+
+    if ($null -ne $Object -and $Object.PSObject.Properties[$PropertyName]) {
+        return $Object.PSObject.Properties[$PropertyName].Value
+    }
+    return $null
+}
+
+function Assert-ObjectFieldParity {
+    param(
+        [AllowNull()][object]$Expected,
+        [AllowNull()][object]$Actual,
+        [Parameter(Mandatory)][string]$FieldLabel,
+        [Parameter(Mandatory)][string[]]$Keys
+    )
+
+    foreach ($key in $Keys) {
+        $expVal = Get-OptionalProperty -Object $Expected -PropertyName $key
+        $actVal = Get-OptionalProperty -Object $Actual -PropertyName $key
+        if ($expVal -cne $actVal) {
+            throw "Parity mismatch in .claude-plugin/marketplace.json for $FieldLabel.$key (expected '$expVal', got '$actVal'). $syncHint"
+        }
+    }
+}
+
+$focusedManifestByName = @{}
+
 foreach ($entry in $marketplace.plugins) {
-    $pluginRoot = if ($entry.source -eq '.') { $repoRoot } else { Resolve-RepoSubPath -BasePath $repoRoot -RelativePath $entry.source }
+    $isAggregate = (Normalize-RepoRelativePath -PathValue $entry.source) -eq '.'
+    $pluginRoot = if ($isAggregate) { $repoRoot } else { Resolve-RepoSubPath -BasePath $repoRoot -RelativePath $entry.source }
     $pluginRootFull = [System.IO.Path]::GetFullPath($pluginRoot).TrimEnd([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar)
     $manifest = Get-Content (Join-Path $pluginRoot 'plugin.json') -Raw | ConvertFrom-Json
-    if ($manifest.name -ne $entry.name) {
+    if ($manifest.name -cne $entry.name) {
         throw "Marketplace name '$($entry.name)' does not match manifest '$($manifest.name)'."
     }
-    if ($manifest.version -ne $entry.version) {
+    if ($manifest.version -cne $entry.version) {
         throw "Version mismatch for $($entry.name): marketplace $($entry.version), manifest $($manifest.version)."
     }
-    foreach ($skillsPath in $manifest.skills) {
-        $resolvedSkillsPath = Resolve-RepoSubPath -BasePath $pluginRoot -RelativePath $skillsPath
-        $resolvedSkillsFull = [System.IO.Path]::GetFullPath($resolvedSkillsPath).TrimEnd([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar)
-        if ($entry.source -ne '.') {
-            $prefix = $pluginRootFull + [System.IO.Path]::DirectorySeparatorChar
-            if ($resolvedSkillsFull -ne $pluginRootFull -and -not $resolvedSkillsFull.StartsWith($prefix, [System.StringComparison]::OrdinalIgnoreCase)) {
-                throw "Focused plugin '$($entry.name)' skills path '$skillsPath' must stay inside '$($entry.source)'."
+
+    if ($isAggregate) {
+        $rootSchema = Get-OptionalProperty -Object $manifest -PropertyName '$schema'
+        if ($rootSchema -and $rootSchema -match 'agent-plugins\.org') {
+            throw "Root aggregate plugin.json must remain in legacy Copilot format without an Agent Plugins `$schema (found '$rootSchema')."
+        }
+        foreach ($skillsPath in $manifest.skills) {
+            $resolvedSkillsPath = Resolve-RepoSubPath -BasePath $pluginRoot -RelativePath $skillsPath
+            if (-not (Test-Path $resolvedSkillsPath)) {
+                throw "Missing skills path '$skillsPath' for $($entry.name)."
             }
         }
-        if (-not (Test-Path $resolvedSkillsPath)) {
-            throw "Missing skills path '$skillsPath' for $($entry.name)."
+    } else {
+        $focusedManifestByName[$entry.name] = $manifest
+        $schemaValue = Get-OptionalProperty -Object $manifest -PropertyName '$schema'
+        if ($schemaValue -cne $agentPluginsSchema) {
+            throw "Focused plugin '$($entry.name)' must declare `$schema '$agentPluginsSchema' (found '$schemaValue')."
         }
-    }
-    if ($entry.source -ne '.') {
+        foreach ($prop in $manifest.PSObject.Properties) {
+            if ($prop.Name -notin $allowedAgentPluginKeys) {
+                throw "Focused plugin '$($entry.name)' contains disallowed Agent Plugins 1.0 top-level field '$($prop.Name)'."
+            }
+        }
+        if (-not (Test-AgentPluginName -Name $manifest.name)) {
+            throw "Focused plugin name '$($manifest.name)' violates Agent Plugins 1.0 naming rules."
+        }
+
+        $skillsDir = Join-Path $pluginRoot 'skills'
+        if (-not (Test-Path $skillsDir -PathType Container)) {
+            throw "Focused plugin '$($entry.name)' is missing required 'skills/' directory."
+        }
+        $discoveredSkills = @(
+            Get-ChildItem $skillsDir -Directory |
+                Where-Object { Test-Path (Join-Path $_.FullName 'SKILL.md') -PathType Leaf }
+        )
+        if ($discoveredSkills.Count -lt 1) {
+            throw "Focused plugin '$($entry.name)' must contain at least one <skill>/SKILL.md under 'skills/'."
+        }
+
         $readmePath = Join-Path $pluginRoot 'README.md'
         $readme = Get-Content $readmePath -Raw
         if ($readme -notmatch '\*\*Version:\*\*\s+([0-9]+\.[0-9]+\.[0-9]+)') {
             throw "Missing README version for $($entry.name)."
         }
-        if ($Matches[1] -ne $manifest.version) {
+        if ($Matches[1] -cne $manifest.version) {
             throw "README version mismatch for $($entry.name): README $($Matches[1]), manifest $($manifest.version)."
         }
     }
@@ -62,17 +145,26 @@ foreach ($entry in $marketplace.plugins) {
 
 foreach ($skill in Get-ChildItem $repoRoot -Recurse -Filter 'SKILL.md' -File | Where-Object { $_.FullName -notmatch $ignoredDirPattern }) {
     $content = Get-Content $skill.FullName -Raw
-    if ($content -notmatch '\A---\r?\n(?s:.*?)\r?\n---\r?\n') {
+    if ($content -notmatch '\A---\r?\n(?s:(.*?))\r?\n---\r?\n') {
         throw "Missing YAML frontmatter: $($skill.FullName)"
     }
-    if ($content -notmatch '(?m)^name:\s*([a-z0-9-]+)\s*$') {
+    $frontmatter = $Matches[1]
+    if ($frontmatter -notmatch '(?m)^name:\s*(.+?)\s*$') {
         throw "Invalid or missing skill name: $($skill.FullName)"
     }
-    if ($Matches[1] -cne $skill.Directory.Name) {
-        throw "Skill frontmatter name '$($Matches[1])' does not match directory '$($skill.Directory.Name)': $($skill.FullName)"
+    $skillName = $Matches[1].Trim().Trim('"', "'")
+    if ($skillName.Length -lt 1 -or $skillName.Length -gt 64 -or $skillName -cnotmatch '^[a-z0-9]+(?:-[a-z0-9]+)*$') {
+        throw "Skill frontmatter name '$skillName' violates Agent Skills naming rules (1-64 chars, lowercase kebab-case): $($skill.FullName)"
     }
-    if ($content -notmatch '(?m)^description:\s*.+$') {
+    if ($skillName -cne $skill.Directory.Name) {
+        throw "Skill frontmatter name '$skillName' does not match directory '$($skill.Directory.Name)': $($skill.FullName)"
+    }
+    if ($frontmatter -notmatch '(?m)^description:\s*(.+?)\s*$') {
         throw "Missing skill description: $($skill.FullName)"
+    }
+    $skillDescription = $Matches[1].Trim().Trim('"', "'")
+    if ($skillDescription.Length -lt 1 -or $skillDescription.Length -gt 1024) {
+        throw "Skill frontmatter description must be 1-1024 characters (got $($skillDescription.Length)): $($skill.FullName)"
     }
     $skillChangelog = Join-Path $skill.DirectoryName 'CHANGELOG.md'
     if (-not (Test-Path $skillChangelog)) {
@@ -139,22 +231,112 @@ Get-ChildItem $pluginBaseDir -Directory |
 # Reverse check 2: the aggregate plugin's skills must equal the union of the
 # focused plugins' skills directories, so adding/removing a focused plugin can
 # never leave the aggregate out of sync.
-$aggregateEntry = @($marketplace.plugins | Where-Object { $_.source -eq '.' })
+$aggregateEntry = @($marketplace.plugins | Where-Object { (Normalize-RepoRelativePath -PathValue $_.source) -eq '.' })
 if ($aggregateEntry.Count -ne 1) {
     throw "Expected exactly one aggregate plugin (source '.') in the marketplace; found $($aggregateEntry.Count)."
 }
 $aggregateManifest = Get-Content (Join-Path $repoRoot 'plugin.json') -Raw | ConvertFrom-Json
-$aggregateSkillPaths = @($aggregateManifest.skills | ForEach-Object { $_.TrimEnd('/').Replace('\', '/') })
+$aggregateSkillPaths = @($aggregateManifest.skills | ForEach-Object { Normalize-RepoRelativePath -PathValue $_ })
+$focusedCanonicalEntries = @($marketplace.plugins | Where-Object { (Normalize-RepoRelativePath -PathValue $_.source) -ne '.' })
 $focusedSkillPaths = @(
-    $marketplace.plugins |
-        Where-Object { $_.source -ne '.' } |
-        ForEach-Object { "$($_.source)/skills".Replace('\', '/') }
+    $focusedCanonicalEntries |
+        ForEach-Object { "$(Normalize-RepoRelativePath -PathValue $_.source)/skills" }
 )
 $missingFromAggregate = @($focusedSkillPaths | Where-Object { $_ -notin $aggregateSkillPaths })
 $extraInAggregate = @($aggregateSkillPaths | Where-Object { $_ -notin $focusedSkillPaths })
 if ($missingFromAggregate -or $extraInAggregate) {
     throw ("Aggregate plugin skills must equal the union of focused plugin skills. " +
         "Missing: $($missingFromAggregate -join ', '); Unexpected: $($extraInAggregate -join ', ').")
+}
+
+# Cross-harness catalog checks (.claude-plugin/marketplace.json).
+$strayClaudePluginManifests = @(
+    Get-ChildItem $pluginBaseDir -Recurse -Filter 'plugin.json' -File |
+        Where-Object { $_.Directory.Name -ceq '.claude-plugin' }
+)
+if ($strayClaudePluginManifests.Count -gt 0) {
+    $paths = ($strayClaudePluginManifests | ForEach-Object { $_.FullName }) -join ', '
+    throw "Per-plugin .claude-plugin/plugin.json files are disallowed (Claude reads entries from .claude-plugin/marketplace.json): $paths"
+}
+
+$claudeMarketplacePath = Join-Path $repoRoot '.claude-plugin' 'marketplace.json'
+if (-not (Test-Path $claudeMarketplacePath -PathType Leaf)) {
+    throw "Missing cross-harness catalog '.claude-plugin/marketplace.json'. $syncHint"
+}
+$claudeMarketplace = Get-Content $claudeMarketplacePath -Raw | ConvertFrom-Json
+
+if ($claudeMarketplace.name -cne $marketplace.name) {
+    throw "Parity mismatch in .claude-plugin/marketplace.json for name (expected '$($marketplace.name)', got '$($claudeMarketplace.name)'). $syncHint"
+}
+Assert-ObjectFieldParity -Expected $marketplace.owner -Actual $claudeMarketplace.owner -FieldLabel 'owner' -Keys @('name', 'email')
+Assert-ObjectFieldParity -Expected $marketplace.metadata -Actual $claudeMarketplace.metadata -FieldLabel 'metadata' -Keys @('description', 'version')
+
+$claudePlugins = @($claudeMarketplace.plugins)
+$claudeByName = @{}
+foreach ($cEntry in $claudePlugins) {
+    if ([string]::IsNullOrWhiteSpace($cEntry.source)) {
+        throw "Empty source for '$($cEntry.name)' in .claude-plugin/marketplace.json. $syncHint"
+    }
+    if ($cEntry.source.Contains('\')) {
+        throw "Backslash in .claude-plugin/marketplace.json source '$($cEntry.source)' for '$($cEntry.name)'. $syncHint"
+    }
+    if ($cEntry.source -match '(^|/)\.\.(/|$)') {
+        throw "Parent traversal in .claude-plugin/marketplace.json source '$($cEntry.source)' for '$($cEntry.name)'. $syncHint"
+    }
+    if ((Normalize-RepoRelativePath -PathValue $cEntry.source) -eq '.' -or $cEntry.name -ceq $aggregateEntry[0].name) {
+        throw "Root aggregate plugin '$($cEntry.name)' must not appear in .claude-plugin/marketplace.json. $syncHint"
+    }
+    if (-not $cEntry.source.StartsWith('./')) {
+        throw "Source '$($cEntry.source)' for '$($cEntry.name)' in .claude-plugin/marketplace.json must start with './'. $syncHint"
+    }
+    $resolvedClaudeSource = Resolve-RepoSubPath -BasePath $repoRoot -RelativePath $cEntry.source
+    if (-not (Test-Path $resolvedClaudeSource -PathType Container)) {
+        throw "Source directory '$($cEntry.source)' for '$($cEntry.name)' in .claude-plugin/marketplace.json does not exist."
+    }
+    if ($claudeByName.ContainsKey($cEntry.name)) {
+        throw "Duplicate plugin '$($cEntry.name)' in .claude-plugin/marketplace.json. $syncHint"
+    }
+    $claudeByName[$cEntry.name] = $cEntry
+}
+
+if ($claudePlugins.Count -ne $focusedCanonicalEntries.Count) {
+    throw "Plugin count mismatch in .claude-plugin/marketplace.json (expected $($focusedCanonicalEntries.Count), got $($claudePlugins.Count)). $syncHint"
+}
+
+foreach ($fEntry in $focusedCanonicalEntries) {
+    if (-not $claudeByName.ContainsKey($fEntry.name)) {
+        throw "Focused plugin '$($fEntry.name)' is missing from .claude-plugin/marketplace.json. $syncHint"
+    }
+    $cEntry = $claudeByName[$fEntry.name]
+    $expectedSource = "./$(Normalize-RepoRelativePath -PathValue $fEntry.source)"
+    if ($cEntry.source -cne $expectedSource) {
+        throw "Source mismatch for '$($fEntry.name)' in .claude-plugin/marketplace.json (expected '$expectedSource', got '$($cEntry.source)'). $syncHint"
+    }
+    if ($cEntry.version -cne $fEntry.version) {
+        throw "Version mismatch for '$($fEntry.name)' in .claude-plugin/marketplace.json (expected '$($fEntry.version)', got '$($cEntry.version)'). $syncHint"
+    }
+    if ($cEntry.description -cne $fEntry.description) {
+        throw "Description mismatch for '$($fEntry.name)' in .claude-plugin/marketplace.json. $syncHint"
+    }
+
+    $fManifest = $focusedManifestByName[$fEntry.name]
+    Assert-ObjectFieldParity -Expected (Get-OptionalProperty -Object $fManifest -PropertyName 'author') `
+        -Actual (Get-OptionalProperty -Object $cEntry -PropertyName 'author') `
+        -FieldLabel "plugins[$($fEntry.name)].author" -Keys @('name', 'email', 'url')
+
+    foreach ($scalarField in @('homepage', 'repository', 'license')) {
+        $expScalar = Get-OptionalProperty -Object $fManifest -PropertyName $scalarField
+        $actScalar = Get-OptionalProperty -Object $cEntry -PropertyName $scalarField
+        if ($expScalar -cne $actScalar) {
+            throw "Field '$scalarField' mismatch for '$($fEntry.name)' in .claude-plugin/marketplace.json (expected '$expScalar', got '$actScalar'). $syncHint"
+        }
+    }
+
+    $expKeywords = @((Get-OptionalProperty -Object $fManifest -PropertyName 'keywords') | Where-Object { $null -ne $_ })
+    $actKeywords = @((Get-OptionalProperty -Object $cEntry -PropertyName 'keywords') | Where-Object { $null -ne $_ })
+    if (($expKeywords -join "`0") -cne ($actKeywords -join "`0")) {
+        throw "Keywords mismatch for '$($fEntry.name)' in .claude-plugin/marketplace.json. $syncHint"
+    }
 }
 
 $docsRoot = Join-Path $repoRoot 'docs'

@@ -1,19 +1,39 @@
 # shmuelie-skills
 
-Public GitHub Copilot CLI skills, grouped into focused plugins.
+Public portable agent skills, grouped into 14 focused plugins for **GitHub
+Copilot CLI**, the **GitHub Copilot app**, **Visual Studio Code**, **Claude**
+(Claude Code CLI and Cowork / desktop), **OpenAI Codex**, and other Agent
+Skills-compatible harnesses.
 
-Install everything:
+### Quick install
+
+**GitHub Copilot CLI** (full aggregate or focused plugin):
 
 ```text
 copilot plugin install shmuelie/shmuelie-skills
 ```
 
-Or install a focused plugin:
-
 ```text
 copilot plugin marketplace add shmuelie/shmuelie-skills
 copilot plugin install shmuelie-dotnet@shmuelie-skills
 ```
+
+**Claude Code CLI**:
+
+```text
+claude plugin marketplace add shmuelie/shmuelie-skills
+claude plugin install shmuelie-dotnet@shmuelie-skills
+```
+
+**Agent Skills CLI (`npx skills`)**:
+
+```text
+npx skills add shmuelie/shmuelie-skills
+```
+
+See the [installation guide](docs/installation.md) for **GitHub Copilot app**,
+**Visual Studio Code**, **Claude Cowork**, **OpenAI Codex**, and verification
+commands.
 
 ## Plugins
 

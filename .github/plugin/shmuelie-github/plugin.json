@@ -1,10 +1,20 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "shmuelie-github",
   "description": "GitHub issue triage, design preparation, pull requests, repository administration, and releases.",
-  "readme": "./README.md",
   "version": "1.0.0",
-  "author": { "name": "Shmueli Englard", "url": "https://github.com/shmuelie" },
+  "author": {
+    "name": "Shmueli Englard",
+    "url": "https://github.com/shmuelie"
+  },
+  "homepage": "https://shmuelie.github.io/shmuelie-skills/plugins/shmuelie-github.html",
+  "repository": "https://github.com/shmuelie/shmuelie-skills",
   "license": "MIT",
-  "keywords": ["github", "issues", "triage", "pull-requests", "releases"],
-  "skills": ["./skills/"]
+  "keywords": [
+    "github",
+    "issues",
+    "triage",
+    "pull-requests",
+    "releases"
+  ]
 }

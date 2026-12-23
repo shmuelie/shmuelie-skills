@@ -9,6 +9,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 ## [Unreleased]
 
 ### Added
+- Added companion [`STYLE.md`](STYLE.md) shared DocFX site style guide and
+  copy-ready starter files under `templates/` (`docfx.json.template`,
+  `robots.txt.template`, `pages.yml.template`, and `template/` overlay files
+  including `conceptual.extension.js`, `ManagedReference.extension.js`,
+  `layout/_master.tmpl`, `public/main.css`, `public/main.js.template`, and
+  `public/share.js`) standardizing pure `modern` CSS, the full icon asset set
+  (`logo.svg`, `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`,
+  `social-preview.svg`/`.png`), `_layout: landing` homepages, `docs/guides/`
+  section overviews, `public/main.js` `iconLinks`, `_appFooter`, `.page-actions`
+  Web Share bar, `sourceurl`/`docurl` `/#L1` cleanup, `og:image:type`,
+  `sitemap` + `robots.txt`, and post-build HTML/asset verification in
+  `pages.yml`.
 - Documented DocFX `modern` template social media link previews (Open Graph and
   Twitter/X Cards), canonical URLs, `1200×630` raster preview image staging,
   `layout/_master.tmpl` duplicate `<title>` and duplicate

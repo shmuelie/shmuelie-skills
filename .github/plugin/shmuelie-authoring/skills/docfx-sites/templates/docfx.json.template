@@ -1,0 +1,70 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json",
+  "build": {
+    "content": [
+      {
+        "files": [
+          "**/*.md",
+          "**/toc.yml"
+        ],
+        "exclude": [
+          "_site/**"
+        ]
+      },
+      {
+        "src": "..",
+        "files": [
+          "CHANGELOG.md"
+        ]
+      }
+    ],
+    "resource": [
+      {
+        "src": "../assets",
+        "files": [
+          "logo.svg",
+          "favicon.svg",
+          "favicon.ico",
+          "apple-touch-icon.png",
+          "social-preview.png"
+        ],
+        "dest": "images"
+      },
+      {
+        "files": [
+          "robots.txt"
+        ]
+      }
+    ],
+    "sitemap": {
+      "baseUrl": "https://<owner>.github.io/<repo>/",
+      "priority": 0.5,
+      "changefreq": "weekly"
+    },
+    "output": "_site",
+    "template": [
+      "default",
+      "modern",
+      "template"
+    ],
+    "globalMetadata": {
+      "_appName": "<Project Name>",
+      "_appTitle": "<Project Name>",
+      "_appLogoPath": "images/logo.svg",
+      "_appFaviconPath": "images/favicon.ico",
+      "_appFooter": "MIT License · <Author> · <a href=\"https://github.com/<owner>/<repo>\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>",
+      "_siteBaseUrl": "https://<owner>.github.io/<repo>/",
+      "_defaultDescription": "<Concise fallback description for pages without frontmatter description.>",
+      "_socialImagePath": "images/social-preview.png",
+      "_socialImageAlt": "<Project Name> — <concise social card description>",
+      "_enableSearch": true,
+      "_enableNewTab": true,
+      "_disableContribution": false,
+      "_gitContribute": {
+        "repo": "https://github.com/<owner>/<repo>",
+        "branch": "main"
+      },
+      "_gitUrlPattern": "github"
+    }
+  }
+}

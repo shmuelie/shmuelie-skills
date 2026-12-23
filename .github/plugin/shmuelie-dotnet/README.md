@@ -8,7 +8,7 @@ WinUI 3, MSIX packaging/assets, Microsoft Store submission, and LINQPad/DuckDB
 data analysis now live in dedicated sibling plugins: `shmuelie-winui`,
 `shmuelie-msix`, `shmuelie-microsoft-store`, and `shmuelie-data`.
 
-**Version:** 2.0.0
+**Version:** 2.0.1
 
 ## Install
 

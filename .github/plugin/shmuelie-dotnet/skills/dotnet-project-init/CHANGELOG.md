@@ -8,9 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-23
+
 ### Changed
 - Broadened the repository-instructions guidance to cover portable `AGENTS.md`
-  alongside `.github/copilot-instructions.md` (#116).
+  alongside `.github/copilot-instructions.md` (#116, #119).
 
 ## 2026-09-20
 

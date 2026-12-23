@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "shmuelie-copilot",
   "description": "Copilot CLI sessions, reporting, playbooks, scripted batch execution, and plugin authoring.",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "author": {
     "name": "Shmueli Englard",
     "url": "https://github.com/shmuelie/shmuelie-skills"

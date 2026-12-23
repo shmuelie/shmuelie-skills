@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [3.2.0] - 2026-12-23
+
+The aggregate release advances `shmuelie-skills` to `3.2.0` and catalog
+metadata to `3.1.0` for cross-harness Agent Plugins 1.0 support
+(`.claude-plugin/marketplace.json`). Focused plugin releases include
+`shmuelie-authoring` `1.3.0`, `shmuelie-ci` `1.1.0`, `shmuelie-copilot`
+`1.6.0`, `shmuelie-dotnet` `2.0.1`, `shmuelie-github` `1.0.1`, plus patch
+releases (`+0.0.1`) across the remaining nine focused plugins for their Agent
+Plugins 1.0 manifest upgrades (`shmuelie-devenv` `2.0.1`,
+`shmuelie-powershell` `1.1.1`, `shmuelie-winui` `1.0.1`, `shmuelie-msix`
+`1.0.2`, `shmuelie-microsoft-store` `1.0.1`, `shmuelie-data` `1.0.1`,
+`shmuelie-nuget` `1.1.1`, `shmuelie-systems` `1.0.1`, and `shmuelie-typescript`
+`1.1.1`). The catalog contains 51 skills across fourteen focused plugins.
+
 ### Added
 - **shmuelie-authoring:** added companion shared style guide (`STYLE.md`) and
   copy-ready starter templates under `docfx-sites` standardizing `docs/template/`
@@ -14,24 +28,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `apple-touch-icon.png`/`social-preview.svg` asset set, `_layout: landing`
   homepages, `docs/guides/` overviews, `public/main.js` `iconLinks`, footer
   format, `.page-actions` Web Share bar, `ManagedReference.extension.js`,
-  `sitemap` + `robots.txt`, and post-build HTML verification in `pages.yml`.
+  `sitemap` + `robots.txt`, and post-build HTML verification in `pages.yml`
+  (#120).
 - **Marketplace:** added cross-harness `.claude-plugin/marketplace.json`
   catalog and `scripts/Sync-Marketplace.ps1` generator covering all 14 focused
   plugins for Claude (Claude Code CLI and Cowork/desktop), OpenAI Codex, and
   Agent Skills installers (`npx skills`), plus expanded `scripts/Test-Marketplace.ps1`
-  parity, Agent Plugins 1.0 schema, and `SKILL.md` frontmatter validation (#116).
+  parity, Agent Plugins 1.0 schema, and `SKILL.md` frontmatter validation (#116, #119).
 - **shmuelie-ci:** new `azure-pipelines-private-github` skill covering Azure
   Pipelines backed by Managed DevOps Pools for private and personal GitHub
   repositories (`$0` Visual Studio Azure credit billing, Entra ID and personal
   MSA provisioning workarounds, PAT-less GitHub App Manifest + zero-dependency
   RS256 token minting with offline tests, Windows MDP agent gotchas, and
-  `app_id: 9426` branch-protection cutover) (#117).
+  `app_id: 9426` branch-protection cutover) (#117, #118).
 - **shmuelie-authoring:** expanded `docfx-sites` with `modern` template social
   media link-preview metadata (Open Graph and Twitter/X Cards), canonical URLs,
   `conceptual.extension.js` + `layout/_master.tmpl` title/description
   deduplication, `1200×630` raster preview image and dual `.ico` + `.svg`
   favicon staging, zero-tracker Web Share API controls, and least-privilege
-  PR-isolated GitHub Pages CI (`assets/**` triggers) (#111).
+  PR-isolated GitHub Pages CI (`assets/**` triggers) (#111, #115).
 
 ### Changed
 - **Marketplace & skills:** upgraded all 14 focused `plugin.json` manifests to
@@ -40,11 +55,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `plugin.json`, documented multi-harness authoring in `plugin-authoring`,
   generalized interactive prompting in `prepare-issue`, and added portable
   `AGENTS.md` alongside `.github/copilot-instructions.md` in
-  `dotnet-project-init` (#116).
+  `dotnet-project-init` (#116, #119).
 - **shmuelie-copilot:** clarified in `plugin-authoring` that `.github/skills/`
   symlinks are optional for multi-plugin marketplaces, documenting the Windows
   `core.symlinks` / Developer Mode tradeoff and the symlink-free
-  `copilot plugin marketplace add .` local workflow (#107).
+  `copilot plugin marketplace add .` local workflow (#107, #114).
 
 ## [3.1.0] - 2026-12-21
 
@@ -616,7 +631,8 @@ and the six focused plugins debut at 1.0.0.
 - `plugin.json` manifest for `copilot plugin install`
 - `.github/plugin/marketplace.json` for marketplace discovery
 
-[Unreleased]: https://github.com/shmuelie/shmuelie-skills/compare/v3.1.0...HEAD
+[Unreleased]: https://github.com/shmuelie/shmuelie-skills/compare/v3.2.0...HEAD
+[3.2.0]: https://github.com/shmuelie/shmuelie-skills/compare/v3.1.0...v3.2.0
 [3.1.0]: https://github.com/shmuelie/shmuelie-skills/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/shmuelie/shmuelie-skills/compare/v2.12.0...v3.0.0
 [2.12.0]: https://github.com/shmuelie/shmuelie-skills/compare/v2.11.0...v2.12.0

@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Public Copilot CLI skills grouped into focused plugins",
-    "version": "3.0.0"
+    "version": "3.1.0"
   },
   "plugins": [
     {
       "name": "shmuelie-copilot",
       "description": "Copilot CLI sessions, reporting, playbooks, scripted batch execution, and plugin authoring",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "source": "./.github/plugin/shmuelie-copilot",
       "author": {
         "name": "Shmueli Englard",
@@ -32,7 +32,7 @@
     {
       "name": "shmuelie-github",
       "description": "GitHub issue triage, design preparation, pull requests, labels, milestones, and releases",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "source": "./.github/plugin/shmuelie-github",
       "author": {
         "name": "Shmueli Englard",
@@ -52,7 +52,7 @@
     {
       "name": "shmuelie-devenv",
       "description": "Shell/WSL reliability, local .NET MCP servers, and read-only threat-model file analysis",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "source": "./.github/plugin/shmuelie-devenv",
       "author": {
         "name": "Shmueli Englard",
@@ -72,7 +72,7 @@
     {
       "name": "shmuelie-powershell",
       "description": "PowerShell scripting, interactive profiles, PowerShell Gallery publishing, and Microsoft DSC v3 resources",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "source": "./.github/plugin/shmuelie-powershell",
       "author": {
         "name": "Shmueli Englard",
@@ -93,7 +93,7 @@
     {
       "name": "shmuelie-ci",
       "description": "Azure Pipelines PowerShell YAML, Managed DevOps Pools for private GitHub repos, and Windows self-hosted GitHub Actions runners",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "source": "./.github/plugin/shmuelie-ci",
       "author": {
         "name": "Shmueli Englard",
@@ -116,7 +116,7 @@
     {
       "name": "shmuelie-authoring",
       "description": "IETF RFC-style technical authoring, readability analysis, project proposals, artwork, and DocFX documentation sites",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "source": "./.github/plugin/shmuelie-authoring",
       "author": {
         "name": "Shmueli Englard",
@@ -137,7 +137,7 @@
     {
       "name": "shmuelie-dotnet",
       "description": "Core .NET and C# engineering: project setup, shared APIs, interop, Roslyn, OpenAPI clients, and event contracts",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "source": "./.github/plugin/shmuelie-dotnet",
       "author": {
         "name": "Shmueli Englard",
@@ -158,7 +158,7 @@
     {
       "name": "shmuelie-winui",
       "description": "WinUI 3 applications, Windows Community Toolkit, Native AOT, system-tray shells, and Windows desktop auth",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "source": "./.github/plugin/shmuelie-winui",
       "author": {
         "name": "Shmueli Englard",
@@ -183,7 +183,7 @@
     {
       "name": "shmuelie-msix",
       "description": "MSIX servicing tasks, visual icon assets, and loose-file or remote deployment scripts",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "source": "./.github/plugin/shmuelie-msix",
       "author": {
         "name": "Shmueli Englard",
@@ -205,7 +205,7 @@
     {
       "name": "shmuelie-microsoft-store",
       "description": "Microsoft Store MSIX submission, Partner Center compliance, and delta Store listing automation",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "source": "./.github/plugin/shmuelie-microsoft-store",
       "author": {
         "name": "Shmueli Englard",
@@ -226,7 +226,7 @@
     {
       "name": "shmuelie-data",
       "description": "Reproducible local and cloud Parquet/Delta data analysis with LINQPad and DuckDB.NET",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "source": "./.github/plugin/shmuelie-data",
       "author": {
         "name": "Shmueli Englard",
@@ -247,7 +247,7 @@
     {
       "name": "shmuelie-nuget",
       "description": ".NET libraries, NuGet package authoring, CI, and versioned release publishing",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "source": "./.github/plugin/shmuelie-nuget",
       "author": {
         "name": "Shmueli Englard",
@@ -268,7 +268,7 @@
     {
       "name": "shmuelie-systems",
       "description": "Embedded C++, homelab infrastructure, and Qualcomm Cloud AI 100 development",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "source": "./.github/plugin/shmuelie-systems",
       "author": {
         "name": "Shmueli Englard",
@@ -289,7 +289,7 @@
     {
       "name": "shmuelie-typescript",
       "description": "Reliable TypeScript CLI architecture and runtime patterns",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "source": "./.github/plugin/shmuelie-typescript",
       "author": {
         "name": "Shmueli Englard",

@@ -341,10 +341,20 @@ foreach ($fEntry in $focusedCanonicalEntries) {
 
 $docsRoot = Join-Path $repoRoot 'docs'
 $docsSitePattern = '^_site(?:[/\\]|$)'
-foreach ($docFile in @('index.md', 'installation.md', 'contributing.md', 'docfx.json', 'toc.yml')) {
+foreach ($docFile in @('index.md', 'installation.md', 'contributing.md', 'docfx.json', 'toc.yml', 'robots.txt', 'template/public/main.js')) {
     if (-not (Test-Path (Join-Path $docsRoot $docFile))) {
         throw "Missing documentation site file: docs/$docFile"
     }
+}
+
+$assetsRoot = Join-Path $repoRoot 'assets'
+foreach ($assetFile in @('logo.svg', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'social-preview.svg', 'social-preview.png')) {
+    if (-not (Test-Path (Join-Path $assetsRoot $assetFile))) {
+        throw "Missing documentation brand asset: assets/$assetFile"
+    }
+}
+if (Test-Path (Join-Path $assetsRoot 'icon.svg')) {
+    throw 'Legacy brand asset should be removed: assets/icon.svg (replaced by assets/logo.svg and assets/favicon.svg)'
 }
 
 foreach ($legacyDocFile in @('_config.yml', 'plugins.md')) {

@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **shmuelie-authoring:** added companion shared style guide (`STYLE.md`) and
+  copy-ready starter templates under `docfx-sites` standardizing `docs/template/`
+  overlays, pure `modern` CSS, the `logo.svg`/`favicon.svg`/`favicon.ico`/
+  `apple-touch-icon.png`/`social-preview.svg` asset set, `_layout: landing`
+  homepages, `docs/guides/` overviews, `public/main.js` `iconLinks`, footer
+  format, `.page-actions` Web Share bar, `ManagedReference.extension.js`,
+  `sitemap` + `robots.txt`, and post-build HTML verification in `pages.yml`.
 - **Marketplace:** added cross-harness `.claude-plugin/marketplace.json`
   catalog and `scripts/Sync-Marketplace.ps1` generator covering all 14 focused
   plugins for Claude (Claude Code CLI and Cowork/desktop), OpenAI Codex, and

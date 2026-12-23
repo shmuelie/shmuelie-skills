@@ -1,0 +1,15 @@
+export default {
+  iconLinks: [
+    {
+      icon: 'github',
+      href: 'https://github.com/<owner>/<repo>',
+      title: 'GitHub Repository'
+    }
+    // Optional: add a package-registry icon link when publishing packages, e.g.:
+    // {
+    //   icon: 'box-seam',
+    //   href: 'https://www.nuget.org/profiles/<owner>',
+    //   title: 'NuGet Packages'
+    // }
+  ]
+};

@@ -4,7 +4,7 @@ Copilot CLI meta-tooling: understand and operate the agent itself — analyze
 sessions, generate reports and playbooks, repair session state, and publish your
 own plugins.
 
-**Version:** 1.5.0
+**Version:** 1.6.0
 
 ## Install
 

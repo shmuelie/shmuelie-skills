@@ -4,7 +4,7 @@ WinUI 3 and Windows desktop application engineering: modern `{x:Bind}`/MVVM
 architecture, Windows Community Toolkit controls, Native AOT guardrails,
 system-tray shells, and Windows desktop authentication.
 
-**Version:** 1.0.0
+**Version:** 1.0.1
 
 ## Install
 

@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-23
+
 ### Added
 - Added companion [`STYLE.md`](STYLE.md) shared DocFX site style guide and
   copy-ready starter files under `templates/` (`docfx.json.template`,
@@ -20,14 +22,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
   section overviews, `public/main.js` `iconLinks`, `_appFooter`, `.page-actions`
   Web Share bar, `sourceurl`/`docurl` `/#L1` cleanup, `og:image:type`,
   `sitemap` + `robots.txt`, and post-build HTML/asset verification in
-  `pages.yml`.
+  `pages.yml` (#120).
 - Documented DocFX `modern` template social media link previews (Open Graph and
   Twitter/X Cards), canonical URLs, `1200×630` raster preview image staging,
   `layout/_master.tmpl` duplicate `<title>` and duplicate
   `<meta name="description">` gotchas with `conceptual.extension.js`
   normalization, dual `.ico` + `.svg` favicons, zero-tracker progressive
   enhancement Web Share API (`public/share.js`), and least-privilege PR-isolated
-  Pages CI (`assets/**` path triggers) (#111).
+  Pages CI (`assets/**` path triggers) (#111, #115).
 
 ## 2026-12-21
 

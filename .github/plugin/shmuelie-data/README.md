@@ -3,7 +3,7 @@
 Data engineering and analytical query workflows for local and cloud Parquet and
 Delta datasets.
 
-**Version:** 1.0.0
+**Version:** 1.0.1
 
 ## Install
 

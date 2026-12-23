@@ -3,7 +3,7 @@
 Create, package, validate, and release .NET libraries. Includes four skills,
 copyable GitHub Actions workflows, and one deliberately non-publishing example.
 
-**Version:** 1.1.0
+**Version:** 1.1.1
 
 ## Install
 

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
+  <defs>
+    <linearGradient id="tileGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0078D4" />
+      <stop offset="100%" stop-color="#00B7C3" />
+    </linearGradient>
+    <linearGradient id="sparkGrad" x1="25" y1="4" x2="44" y2="23" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#50E6FF" />
+      <stop offset="100%" stop-color="#0078D4" />
+    </linearGradient>
+  </defs>
+  <!-- Simplified high-contrast plugin grid optimized for 16x16 legibility -->
+  <rect x="4" y="4" width="18" height="18" rx="4.5" fill="url(#tileGrad)" />
+  <rect x="4" y="26" width="18" height="18" rx="4.5" fill="url(#tileGrad)" fill-opacity="0.85" />
+  <rect x="26" y="26" width="18" height="18" rx="4.5" fill="url(#tileGrad)" />
+  <path d="M35 4.5 L37.7 10.8 L44 13.5 L37.7 16.2 L35 22.5 L32.3 16.2 L26 13.5 L32.3 10.8 Z" fill="url(#sparkGrad)" />
+</svg>

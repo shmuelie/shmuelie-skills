@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A1421" />
+      <stop offset="55%" stop-color="#0D1D2E" />
+      <stop offset="100%" stop-color="#091522" />
+    </linearGradient>
+    <radialGradient id="topGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(950 90) rotate(135) scale(520 380)">
+      <stop offset="0%" stop-color="#0078D4" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#00B7C3" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#0078D4" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="bottomGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(150 560) rotate(-25) scale(460 320)">
+      <stop offset="0%" stop-color="#00B7C3" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#00B7C3" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="tileGrad" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0078D4" />
+      <stop offset="100%" stop-color="#00B7C3" />
+    </linearGradient>
+    <linearGradient id="sparkGrad" x1="26" y1="8" x2="42" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#50E6FF" />
+      <stop offset="100%" stop-color="#0078D4" />
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas background and ambient Fluent glows -->
+  <rect width="1200" height="630" fill="url(#bgGrad)" />
+  <rect width="1200" height="630" fill="url(#topGlow)" />
+  <rect width="1200" height="630" fill="url(#bottomGlow)" />
+
+  <!-- Subtle outer frame -->
+  <rect x="24" y="24" width="1152" height="582" rx="22" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5" />
+
+  <!-- Brand emblem badge -->
+  <rect x="92" y="78" width="108" height="108" rx="22" fill="#13263A" fill-opacity="0.9" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5" />
+  <g transform="translate(107 93) scale(1.625)">
+    <rect x="6" y="6" width="16" height="16" rx="4" fill="url(#tileGrad)" />
+    <rect x="6" y="26" width="16" height="16" rx="4" fill="url(#tileGrad)" fill-opacity="0.82" />
+    <rect x="26" y="26" width="16" height="16" rx="4" fill="url(#tileGrad)" />
+    <path d="M34 6.5 L36.1 12.1 L41.5 14 L36.1 15.9 L34 21.5 L31.9 15.9 L26.5 14 L31.9 12.1 Z" fill="url(#sparkGrad)" />
+    <path d="M12 11.5 L9.5 14 L12 16.5 M16 11.5 L18.5 14 L16 16.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M31 31.5 L34 34 L31 36.5 M35.5 36.5 H38" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Eyebrow and title -->
+  <text x="228" y="102" fill="#50E6FF" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="21" font-weight="700" letter-spacing="2.2">AGENT PLUGINS 1.0 MARKETPLACE</text>
+  <text x="228" y="174" fill="#FFFFFF" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="64" font-weight="700" letter-spacing="-0.8">Shmuelie Copilot Skills</text>
+
+  <!-- Two-line tagline -->
+  <text x="92" y="256" fill="#D2E0EE" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="29" font-weight="400">Portable skills for Copilot CLI, VS Code, Claude, and Codex — covering</text>
+  <text x="92" y="298" fill="#D2E0EE" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="29" font-weight="400">.NET, WinUI 3, MSIX, PowerShell, CI/CD, GitHub, and technical authoring.</text>
+
+  <!-- Footer divider -->
+  <line x1="92" y1="458" x2="1108" y2="458" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5" />
+
+  <!-- Stat pills -->
+  <rect x="92" y="498" width="202" height="50" rx="25" fill="#0F3554" fill-opacity="0.85" stroke="#3995D6" stroke-opacity="0.45" stroke-width="1.5" />
+  <text x="193" y="530" text-anchor="middle" fill="#EAF4FF" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="600">14 Focused Plugins</text>
+
+  <rect x="308" y="498" width="196" height="50" rx="25" fill="#0F3554" fill-opacity="0.85" stroke="#3995D6" stroke-opacity="0.45" stroke-width="1.5" />
+  <text x="406" y="530" text-anchor="middle" fill="#EAF4FF" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="600">51 Reusable Skills</text>
+
+  <rect x="518" y="498" width="136" height="50" rx="25" fill="#0F3554" fill-opacity="0.85" stroke="#3995D6" stroke-opacity="0.45" stroke-width="1.5" />
+  <text x="586" y="530" text-anchor="middle" fill="#EAF4FF" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="600">MIT License</text>
+
+  <!-- Site URL -->
+  <text x="1108" y="530" text-anchor="end" fill="#82CAFF" font-family="'Cascadia Code', 'Consolas', monospace" font-size="19" font-weight="500">shmuelie.github.io/shmuelie-skills</text>
+</svg>

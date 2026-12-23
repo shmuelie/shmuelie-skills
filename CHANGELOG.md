@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- **Documentation site:** aligned the repository DocFX site with the shared
+  `docfx-sites` style guide — split `assets/icon.svg` into `assets/logo.svg`
+  and simplified `assets/favicon.svg`, added `assets/apple-touch-icon.png` and
+  the committed `assets/social-preview.svg` master (refreshed to multi-harness
+  Agent Plugins 1.0 copy and 51 reusable skills), switched `docs/index.md` to
+  `_layout: landing`, moved GitHub navigation to `docs/template/public/main.js`
+  `iconLinks`, standardized `_appFooter`, added `og:image:type`, triple icon
+  links, `rootDescriptions`/`sourceurl` normalization, `sitemap`, and
+  `docs/robots.txt`, and added post-build HTML/asset verification to
+  `.github/workflows/pages.yml` and `scripts/Test-Marketplace.ps1` (#122).
+
 ## [3.2.0] - 2026-12-23
 
 The aggregate release advances `shmuelie-skills` to `3.2.0` and catalog

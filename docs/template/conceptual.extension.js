@@ -13,10 +13,25 @@ exports.postTransform = function (model) {
   }
 
   model._ogTitle = rawTitle || appTitle;
-  model._effectiveDescription = (model.description || model._defaultDescription || '').trim();
+
+  // Fallback descriptions for surfaced root Markdown files without YAML frontmatter.
+  var rootDescriptions = {
+    'CHANGELOG.html': 'Release history and notable changes for the Shmuelie Copilot Skills marketplace.'
+  };
+
+  var rawPath = (model._path || '').replace(/\\/g, '/').replace(/^\/+/, '');
+  var fallbackDesc = rootDescriptions[rawPath] || model._defaultDescription || '';
+  model._effectiveDescription = (model.description || fallbackDesc).trim();
+
+  if (typeof model.sourceurl === 'string') {
+    model.sourceurl = model.sourceurl.replace(/\/#L1$/, '').replace(/\/#L(\d+)$/, '#L$1');
+  }
+  if (typeof model.docurl === 'string') {
+    model.docurl = model.docurl.replace(/\/#L1$/, '').replace(/\/#L(\d+)$/, '#L$1');
+  }
 
   var baseUrl = (model._siteBaseUrl || '').replace(/\/+$/, '');
-  var pagePath = (model._path || '').replace(/\\/g, '/').replace(/^\/+/, '');
+  var pagePath = rawPath;
   if (pagePath === 'index.html') {
     pagePath = '';
   } else if (pagePath.endsWith('/index.html')) {

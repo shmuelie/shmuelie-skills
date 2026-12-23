@@ -22,13 +22,25 @@
       {
         "src": "../assets",
         "files": [
-          "icon.svg",
+          "logo.svg",
+          "favicon.svg",
           "favicon.ico",
+          "apple-touch-icon.png",
           "social-preview.png"
         ],
         "dest": "images"
+      },
+      {
+        "files": [
+          "robots.txt"
+        ]
       }
     ],
+    "sitemap": {
+      "baseUrl": "https://shmuelie.github.io/shmuelie-skills/",
+      "priority": 0.5,
+      "changefreq": "weekly"
+    },
     "output": "_site",
     "template": [
       "default",
@@ -38,13 +50,13 @@
     "globalMetadata": {
       "_appName": "Shmuelie Copilot Skills",
       "_appTitle": "Shmuelie Copilot Skills",
-      "_appLogoPath": "images/icon.svg",
-      "_appFaviconPath": "images/icon.svg",
-      "_appFooter": "Shmuelie Copilot Skills — MIT License",
+      "_appLogoPath": "images/logo.svg",
+      "_appFaviconPath": "images/favicon.ico",
+      "_appFooter": "MIT License · Shmueli Englard · <a href=\"https://github.com/shmuelie/shmuelie-skills\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>",
       "_siteBaseUrl": "https://shmuelie.github.io/shmuelie-skills/",
       "_defaultDescription": "Reusable GitHub Copilot CLI skills grouped into 14 focused plugins for .NET, WinUI 3, MSIX, PowerShell, CI/CD, GitHub, and technical authoring.",
       "_socialImagePath": "images/social-preview.png",
-      "_socialImageAlt": "Shmuelie Copilot Skills — GitHub Copilot CLI Marketplace with 14 focused plugins and 51 reusable skills",
+      "_socialImageAlt": "Shmuelie Copilot Skills — Agent Plugins 1.0 Marketplace with 14 focused plugins and 51 reusable skills",
       "_enableSearch": true,
       "_enableNewTab": true,
       "_disableContribution": false,

@@ -21,5 +21,5 @@ copilot plugin install shmuelie-microsoft-store@shmuelie-skills
 
 | Skill | Use it for |
 |---|---|
-| [msix-store-submission](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-microsoft-store/skills/msix-store-submission/SKILL.md) | MSIX packaging, release verification, compliance checklist, and Microsoft Store submission |
-| [store-listing-automation](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-microsoft-store/skills/store-listing-automation/SKILL.md) | Schema-validated Partner Center metadata, screenshots/trailers, and delta-only submission bundles |
+| [msix-store-submission](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-microsoft-store/skills/msix-store-submission/SKILL.md) | MSIX packaging, Native AOT CLI/desktop manifest standards, release verification, compliance checklist, and Microsoft Store submission |
+| [store-listing-automation](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-microsoft-store/skills/store-listing-automation/SKILL.md) | Canonical multi-locale Partner Center metadata/schema, 7 API artwork specs & safe zones, clean-UI screenshots, compliant trailers, delta bundles, and direct Partner Center Submission API automation |

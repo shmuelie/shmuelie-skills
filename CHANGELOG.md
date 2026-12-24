@@ -8,6 +8,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- **shmuelie-microsoft-store & shmuelie-msix:** standardized Microsoft Store
+  submission and listing automation (`store-listing-automation`,
+  `msix-store-submission`, and aligned `icon-assets`) around a canonical
+  multi-locale `store/listing.json` + Draft 2020-12 schema, exact Partner
+  Center Submission API `imageType` enums and dimension-suffixed kebab artwork
+  filenames, upper-two-thirds safe-zone visual design rules (titled
+  poster/box/414×180 cards vs. strictly text-free 1920×1080 hero and 1000×800
+  background), clean-UI screenshots, full H.264/AAC-LC Fast Start trailer specs,
+  Keep a Changelog release-note generation, complete offline binary/manifest
+  validation, true delta `submission-api.json` bundles, direct Partner Center
+  Submission API automation (`Submit-MicrosoftStore.mjs` with release-intent
+  gating, Pricing v2 preservation, `targetPublishMode=Manual`, and chunked SAS
+  uploads), and Native AOT CLI/manifest best practices (`PhonePublisherId`,
+  `uap17:UpdateWhileInUse=defer`, `IncludePublishItemsOutputGroup`, MakePri
+  `scale-100` collision avoidance).
 - **Documentation site:** aligned the repository DocFX site with the shared
   `docfx-sites` style guide — split `assets/icon.svg` into `assets/logo.svg`
   and simplified `assets/favicon.svg`, added `assets/apple-touch-icon.png` and

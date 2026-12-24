@@ -8,6 +8,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented `uap17:UpdateWhileInUse=defer`, `uap10:TrustLevel="mediumIL"`,
+  `uap10:RuntimeBehavior="packagedClassicApp"`, `AppListEntry="none"` for CLI
+  apps, Native AOT console `Exe` MSIX packaging (`IncludePublishItemsOutputGroup`
+  + tool-only `Microsoft.WindowsAppSDK.Base` + `DefaultItemExcludes`),
+  `.msixupload` entry-count verification (`1` `.msixbundle` + `2` `.appxsym`),
+  paginated prior-release baseline + `IS_LATEST_STABLE` detection, Store
+  `winget install --id <StoreProductId> --source msstore` documentation, and
+  cross-reference to direct Partner Center Submission API automation in
+  `store-listing-automation`.
+
+### Changed
+- Updated `PhonePublisherId` guidance to require the real Partner Center
+  publisher GUID matching `CN=<PublisherGuid>` instead of an all-zeros
+  placeholder, and documented avoiding duplicate `.scale-100.png` MakePri
+  icon candidates.
+
 ## 2026-12-21
 
 ### Added

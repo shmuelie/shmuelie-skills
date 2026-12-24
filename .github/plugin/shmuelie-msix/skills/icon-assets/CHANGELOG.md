@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Changed
+- Aligned the 7 Partner Center Store listing artwork table with
+  `store-listing-automation`: exact Partner Center Submission API `imageType`
+  enums, canonical dimension-suffixed kebab filenames, upper-two-thirds
+  safe-zone + bottom-third fade layout rules (titled poster/box/414×180 cards
+  vs. text-free 1920×1080 hero and 1000×800 background), rendering backend
+  guidance, and unsuffixed base `scale-100` MakePri collision avoidance.
+
 ## 2026-12-21
 
 ### Added

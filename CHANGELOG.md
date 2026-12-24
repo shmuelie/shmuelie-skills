@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-12-23
+
+The aggregate release advances `shmuelie-skills` to `3.3.0`, including
+`shmuelie-microsoft-store` `1.1.0` and `shmuelie-msix` `1.0.3`. Other focused
+plugin versions and catalog metadata (`3.1.0`) are unchanged because the set of
+plugins did not change. The catalog contains 51 skills across fourteen focused
+plugins.
+
 ### Changed
 - **shmuelie-microsoft-store & shmuelie-msix:** standardized Microsoft Store
   submission and listing automation (`store-listing-automation`,
@@ -22,7 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   gating, Pricing v2 preservation, `targetPublishMode=Manual`, and chunked SAS
   uploads), and Native AOT CLI/manifest best practices (`PhonePublisherId`,
   `uap17:UpdateWhileInUse=defer`, `IncludePublishItemsOutputGroup`, MakePri
-  `scale-100` collision avoidance).
+  `scale-100` collision avoidance) (#125).
 - **Documentation site:** aligned the repository DocFX site with the shared
   `docfx-sites` style guide — split `assets/icon.svg` into `assets/logo.svg`
   and simplified `assets/favicon.svg`, added `assets/apple-touch-icon.png` and
@@ -32,7 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `iconLinks`, standardized `_appFooter`, added `og:image:type`, triple icon
   links, `rootDescriptions`/`sourceurl` normalization, `sitemap`, and
   `docs/robots.txt`, and added post-build HTML/asset verification to
-  `.github/workflows/pages.yml` and `scripts/Test-Marketplace.ps1` (#122).
+  `.github/workflows/pages.yml` and `scripts/Test-Marketplace.ps1` (#122, #124).
 
 ## [3.2.0] - 2026-12-23
 
@@ -658,7 +666,8 @@ and the six focused plugins debut at 1.0.0.
 - `plugin.json` manifest for `copilot plugin install`
 - `.github/plugin/marketplace.json` for marketplace discovery
 
-[Unreleased]: https://github.com/shmuelie/shmuelie-skills/compare/v3.2.0...HEAD
+[Unreleased]: https://github.com/shmuelie/shmuelie-skills/compare/v3.3.0...HEAD
+[3.3.0]: https://github.com/shmuelie/shmuelie-skills/compare/v3.2.0...v3.3.0
 [3.2.0]: https://github.com/shmuelie/shmuelie-skills/compare/v3.1.0...v3.2.0
 [3.1.0]: https://github.com/shmuelie/shmuelie-skills/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/shmuelie/shmuelie-skills/compare/v2.12.0...v3.0.0

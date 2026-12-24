@@ -1,7 +1,7 @@
 {
   "name": "shmuelie-skills",
   "description": "Public GitHub Copilot CLI skills across 14 focused plugins covering .NET, WinUI 3, MSIX, Microsoft Store, NuGet, PowerShell/DSC, CI/CD, GitHub, Copilot workflows, data analysis, TypeScript CLIs, embedded/homelab systems, and technical authoring",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "author": {
     "name": "Shmueli Englard",
     "url": "https://github.com/shmuelie"

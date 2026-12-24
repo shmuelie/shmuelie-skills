@@ -183,7 +183,7 @@
     {
       "name": "shmuelie-msix",
       "description": "MSIX servicing tasks, visual icon assets, and loose-file or remote deployment scripts",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "source": "./.github/plugin/shmuelie-msix",
       "author": {
         "name": "Shmueli Englard",
@@ -205,7 +205,7 @@
     {
       "name": "shmuelie-microsoft-store",
       "description": "Microsoft Store MSIX submission, Partner Center compliance, and delta Store listing automation",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "source": "./.github/plugin/shmuelie-microsoft-store",
       "author": {
         "name": "Shmueli Englard",

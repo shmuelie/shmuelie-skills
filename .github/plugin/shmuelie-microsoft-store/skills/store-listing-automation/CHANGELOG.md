@@ -8,12 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-23
+
 ### Changed
 - Standardized `store/` and `scripts/` directory layout and canonical
   multi-locale `store/listing.json` + Draft 2020-12 `store/listing.schema.json`
   contract (`product`, `properties`, `notesForCertification`, `listings.<locale>`
   with `keywords`, API `applicationCategory`, hardware arrays, and
-  convention-based release notes without hardcoded `releaseNotesPath`).
+  convention-based release notes without hardcoded `releaseNotesPath`) (#125).
 - Fixed the 7 Partner Center artwork table to use exact Partner Center
   Submission API `imageType` enums (`Icon`, `StoreLogo9x16`, `StoreLogoSquare`,
   `PromotionalArt16x9`, `SquareIcon358X358`, `BackgroundImage1000X800`,
@@ -23,30 +25,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
   background), and `New-StoreAssets.ps1 -Scope All|Store|Msix` rendering
   guidance (preferring zero-dependency `System.Drawing` with PS 7 -> PS 5.1
   delegation, allowing deterministic SVG rasterization for complex SVGs, and
-  avoiding duplicate `.scale-100.png` MakePri collisions).
+  avoiding duplicate `.scale-100.png` MakePri collisions) (#125).
 - Clarified clean-UI screenshot rules (authentic app/terminal chrome with no
   synthetic marketing headers or pill badges) and full Partner Center trailer
   encoding parameters (`avc1` High L4.1, closed GOP 15, 2 B-frames, CABAC,
   AAC-LC 48 kHz 384 kbps, `+faststart`, `-use_editlist 0`, distinct 1920×1080
-  thumbnails, `WEBVTT`, and `PromotionalArt16x9` prerequisite).
+  thumbnails, `WEBVTT`, and `PromotionalArt16x9` prerequisite) (#125).
 
 ### Added
 - Documented `scripts/New-StoreReleaseNotes.ps1` Keep a Changelog
   multi-paragraph parsing (`<!-- internal -->` exclusion, `-IncludeDetails`,
   empty-section suppression, `-AsError`, `-SelfTest`, shared verbatim with
-  GitHub Releases).
+  GitHub Releases) (#125).
 - Documented the complete offline `scripts/Test-StoreListing.ps1` validation
   contract (21-total-keyword-word limit, no HTML/URLs in descriptions, no
   leading bullets, binary PNG/ICO/MP4 Fast Start atom + optional `ffprobe`
   checks, path-traversal guard, full `Package.appxmanifest` and MSIX icon
-  parity, privacy-policy parity, and `-SelfTest`).
+  parity, privacy-policy parity, and `-SelfTest`) (#125).
 - Added direct Partner Center Submission API automation guidance
   (`scripts/Ci/Submit-MicrosoftStore.mjs` + `node:test` suite): Entra ID
   `client_credentials` auth with secret/SAS redaction, release-intent gating,
   version-regression & idempotent pending-submission checks, clone-and-merge
   preserving Pricing v2 and forcing `targetPublishMode=Manual`, single-PUT vs.
   4 MB chunked Azure Blob SAS uploads with `429/5xx` retry, and `/commit` +
-  `/status` polling.
+  `/status` polling (#125).
 
 ## 2026-12-21
 

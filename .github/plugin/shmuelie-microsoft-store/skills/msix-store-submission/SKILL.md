@@ -59,6 +59,29 @@ in `Package.appxmanifest`:
 - `PublisherDisplayName` mismatch — must be identical to your Partner Center account name.
 - Emitting both `Square44x44Logo.png` and `Square44x44Logo.scale-100.png` — keep the unsuffixed base filename as `scale-100` to avoid duplicate MakePri `scale-100` candidates.
 
+### App Name Availability & Reservation Holds
+When Partner Center rejects a new app name with `"The name is not available"` even
+though no public Microsoft Store listing is visible, check these verified rules:
+
+- **No generic phrase/keyword blocklist**: descriptive phrases such as `"for Windows"`
+  are allowed in app names. Disallowed characters produce a separate character-validation
+  error rather than `"The name is not available"`.
+- **Case-insensitive, whitespace-normalized `Application`-scope matching**: availability
+  checks normalize casing and whitespace across the entire `Application` scope, not just
+  live public US Store titles. A name with no public listing can still be occupied by:
+  - an unpublished draft reservation (held for **3 months**),
+  - a hidden, private-audience, direct-link, or delisted product,
+  - a secondary or localized reserved name on an existing product — inspect **Manage app
+    names** across your own apps in Partner Center, or
+  - an add-on, IAP, or bundle sharing the `Application` scope.
+- **~20-minute failed-create reservation hold**: if a previous app creation attempt
+  failed mid-flight, Partner Center can keep a temporary reservation hold for roughly
+  **20 minutes**. Wait ~20 minutes and re-check availability; Partner Center reconciles
+  and frees the name automatically without requiring support intervention.
+- **Store protocol URI**: to open the App Installer (WinGet) Product Display Page
+  directly in the Microsoft Store client, use
+  `ms-windows-store://pdp/?ProductId=9NBLGGH4NNS1`.
+
 ## Signing Configuration
 
 ### For Store Submission

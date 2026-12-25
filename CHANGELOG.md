@@ -14,6 +14,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   hardened per-user `sshd_config`, headless `AtLogOn` Task Scheduler autostart
   via `conhost.exe --headless`, environment hygiene, and `dtssh` `ProxyCommand`
   client configuration (#129).
+- **shmuelie-winui & shmuelie-dotnet:** documented Native AOT transitive SDK
+  assembly and type-forwarded cryptography rooting (e.g., `Microsoft.DevTunnels`
+  transport/SSH stacks and `ECDiffieHellmanCng`), Release AOT end-to-end
+  transport verification, and preventing silent infinite retry loops and
+  false-positive active UI states on deterministic AOT exceptions in
+  `winui3-native-aot` and `csharp-interop` (#128).
+- **shmuelie-microsoft-store:** documented Partner Center app name availability
+  rules (`Application`-scope normalized matching across draft, hidden,
+  secondary, and add-on reservations), the ~20-minute failed-create reservation
+  hold, and the App Installer Store protocol URI in `msix-store-submission`
+  (#130).
+- **shmuelie-powershell:** documented Microsoft DSC v3.3.0 discovery,
+  `dsc.settings.json` ACL/schema, CLI invocation (`--file -`,
+  `--required-version`), PowerShell 5.1/7 interop, Task Scheduler SID
+  canonicalization, `DscResourcesToExport` detection, and WinGet/AppInstaller
+  `0x80073D02` bootstrap gotchas in `dsc-v3-resources` (#127).
 
 ## [3.3.0] - 2026-12-23
 

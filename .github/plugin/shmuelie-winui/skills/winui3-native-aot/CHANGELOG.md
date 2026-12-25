@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented rooting full transitive assembly graphs and type-forwarded
+  cryptography types for reflection-heavy third-party SDKs (such as
+  `Microsoft.DevTunnels` / SSH transport stacks), Release Native AOT end-to-end
+  transport verification, and preventing silent infinite retry loops /
+  false-positive active UI states on deterministic AOT exceptions (#128).
+
 ## 2026-12-21
 
 ### Added

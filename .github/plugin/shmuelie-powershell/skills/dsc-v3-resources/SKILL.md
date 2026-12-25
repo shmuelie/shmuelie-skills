@@ -125,6 +125,16 @@ hides them from `using module`).
   `Private/`, **assemble the root `.psm1` at build time** and verify visibility
   with live `dsc resource list -a Microsoft.Adapter/PowerShell`.
 
+### Authoring Intelligence via `dsc-language-server`
+The `shmuelie-powershell` plugin registers
+[`@libredsc/dsc-language-server`](https://github.com/LibreDsc/dsc-vscode-completion/tree/main/server)
+(`dsc-language-server --stdio`) for supported LSP harnesses (GitHub Copilot CLI
+and Claude Code). Install it globally with
+`npm install -g @libredsc/dsc-language-server` (requires Node.js 22+ and `dsc`
+on `PATH`) to enable schema validation, hover docs, and expression evaluation on
+`*.dsc.yaml`, `*.dsc.yml`, `*.dsc.json`, `*.dsc.config.*`, and DSC-schema
+documents.
+
 ## 5. Discovery Performance Bottleneck (`DuringDeployment` + `Microsoft.DSC/Include`)
 
 ### The Performance Cliff

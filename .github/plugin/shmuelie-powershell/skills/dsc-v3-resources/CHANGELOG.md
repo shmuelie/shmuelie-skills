@@ -9,6 +9,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 ## [Unreleased]
 
 ### Added
+- Documented the bundled `@libredsc/dsc-language-server` LSP server
+  prerequisite and capabilities for authoring DSC v3 configuration documents
+  (#123).
 - Documented DSC v3.3.0 discovery, manifest, and `C:\ProgramData\dsc\dsc.settings.json`
   gotchas (`DSC_RESOURCE_PATH` hiding built-ins, individual `*.dsc.resource.json`
   files vs. bundles, top-level `resourcePath` + fresh `DirectorySecurity` ACL

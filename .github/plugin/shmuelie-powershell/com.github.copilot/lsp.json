@@ -1,0 +1,15 @@
+{
+  "lspServers": {
+    "dsc": {
+      "command": "dsc-language-server",
+      "args": [
+        "--stdio"
+      ],
+      "fileExtensions": {
+        ".yaml": "yaml",
+        ".yml": "yaml",
+        ".json": "json"
+      }
+    }
+  }
+}

@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **shmuelie-powershell & Marketplace:** added `@libredsc/dsc-language-server`
+  LSP configuration (`com.github.copilot/lsp.json` for Copilot CLI, `.lsp.json`
+  for Claude Code, and `lspServers` in the root aggregate `plugin.json`) while
+  preserving Agent Plugins 1.0 closed-schema compliance, added LSP manifest and
+  cross-harness parity checks to `scripts/Test-Marketplace.ps1`, and documented
+  prerequisites and harness behavior in `shmuelie-powershell/README.md`,
+  `docs/plugins/shmuelie-powershell.md`, and `dsc-v3-resources` (#123).
 - **shmuelie-devenv:** added `windows-usermode-sshd` skill documenting
   elevation-free, loopback-only user-mode Windows OpenSSH (`sshd.exe`) over
   Microsoft Dev Tunnels with `dtssh`, covering Entra-joined S4U avoidance,

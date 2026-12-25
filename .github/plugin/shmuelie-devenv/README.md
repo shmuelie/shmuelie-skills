@@ -1,7 +1,8 @@
 # shmuelie-devenv
 
-Developer-environment engineering: reliable shell and WSL workflows, local .NET
-MCP servers, and read-only threat-model file analysis.
+Developer-environment engineering: reliable shell and WSL workflows,
+elevation-free user-mode Windows OpenSSH over Dev Tunnels, local .NET MCP
+servers, and read-only threat-model file analysis.
 
 PowerShell/DSC, CI/runners, and MSIX deployment scripts now live in dedicated
 sibling plugins: `shmuelie-powershell`, `shmuelie-ci`, and `shmuelie-msix`.
@@ -44,18 +45,29 @@ Read-only `.tm7` serialization and namespace inspection, nested properties,
 diagram-scoped relationships, STRIDE/triage reporting, and explicit unknowns.
 Includes a reduced synthetic fixture and a profile-gated parsing example.
 
+### windows-usermode-sshd
+
+Elevation-free, loopback-only user-mode Windows OpenSSH server (`sshd.exe`) over
+Microsoft Dev Tunnels with `dtssh`: avoiding `SYSTEM` S4U logon failures on
+Entra-joined devices, hardened per-user `sshd_config` (lowercase `AllowUsers`,
+key-only auth, ED25519 host key ACLs), headless `AtLogOn` Task Scheduler
+autostart via `conhost.exe --headless`, leaked terminal environment scrubbing,
+and `dtssh` `ProxyCommand` client setup.
+
 ## Example requests
 
 ```text
 Fix this shell script so set -e does not terminate the caller.
 Build a local MCP server for a Windows desktop application.
 Triage the threats in this .tm7 threat model file.
+Set up elevation-free user-mode Windows sshd over a Microsoft Dev Tunnel.
 ```
 
 ## Platform notes
 
 - Shell guidance applies to Linux, macOS, WSL, and remote Unix-like targets.
 - COM/WinRT MCP servers require Windows and a suitable .NET SDK.
+- User-mode Windows OpenSSH hosting requires Windows 10/11 OpenSSH Server and Microsoft Dev Tunnels (`devtunnel` + `dtssh` on clients).
 
 ## Changelog
 

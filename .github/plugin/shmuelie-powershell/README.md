@@ -58,9 +58,11 @@ composable resource granularity, `JsonSchemaExporter` Draft 2020-12
 `*.dsc.resource.json` auto-discovery (`Microsoft.Windows.Appx/Discover`),
 offline `Corvus.Text.Json.Validator` schema conformance, PowerShell adapter
 pretest gotchas (`implementsPretest: false`, `Set()` pretest guard, camelCase
-properties), YAML leading-`[` expression trap, build-time `.psm1` assembly, and
+properties), YAML leading-`[` expression trap, build-time `.psm1` assembly,
 `resourceDiscovery: DuringDeployment` + `Microsoft.DSC/Include` discovery
-bottleneck profiling and mitigations.
+bottleneck profiling and mitigations, and DSC v3.3.0 settings/ACL, CLI
+invocation, PowerShell 5.1/7 interop, Task Scheduler SID canonicalization, and
+AppInstaller bootstrap gotchas.
 
 ## Bundled LSP server (`dsc-language-server`)
 

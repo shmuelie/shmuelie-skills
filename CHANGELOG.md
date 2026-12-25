@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **shmuelie-powershell:** documented Microsoft DSC v3.3.0 discovery,
+  `dsc.settings.json` ACL/schema, CLI invocation (`--file -`,
+  `--required-version`), PowerShell 5.1/7 interop, Task Scheduler SID
+  canonicalization, `DscResourcesToExport` detection, and WinGet/AppInstaller
+  `0x80073D02` bootstrap gotchas in `dsc-v3-resources` (#127).
+
 ## [3.3.0] - 2026-12-23
 
 The aggregate release advances `shmuelie-skills` to `3.3.0`, including

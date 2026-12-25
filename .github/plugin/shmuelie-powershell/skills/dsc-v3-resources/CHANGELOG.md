@@ -8,6 +8,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented DSC v3.3.0 discovery, manifest, and `C:\ProgramData\dsc\dsc.settings.json`
+  gotchas (`DSC_RESOURCE_PATH` hiding built-ins, individual `*.dsc.resource.json`
+  files vs. bundles, top-level `resourcePath` + fresh `DirectorySecurity` ACL
+  remediation for the `0x500C0006` write-mask check, and CLI-transport default
+  without `"jsonrpc"`), reliable `dsc.exe` CLI invocation (`--file -`,
+  `--required-version`, Windows PowerShell 5.1 `--parameters-file` workaround,
+  and stripping PowerShell 7 `PSModulePath` entries before spawning Windows
+  PowerShell 5.1), Task Scheduler principal SID canonicalization, class-based
+  DSC `DscResourcesToExport` manifest detection, and WinGet/AppInstaller
+  `0x80073D02` dependency filtering + safe `WindowsApps` alias probing (#127).
+
 ## 2026-12-21
 
 ### Added

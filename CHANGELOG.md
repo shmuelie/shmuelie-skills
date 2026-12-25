@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **shmuelie-devenv:** added `windows-usermode-sshd` skill documenting
+  elevation-free, loopback-only user-mode Windows OpenSSH (`sshd.exe`) over
+  Microsoft Dev Tunnels with `dtssh`, covering Entra-joined S4U avoidance,
+  hardened per-user `sshd_config`, headless `AtLogOn` Task Scheduler autostart
+  via `conhost.exe --headless`, environment hygiene, and `dtssh` `ProxyCommand`
+  client configuration (#129).
+
 ## [3.3.0] - 2026-12-23
 
 The aggregate release advances `shmuelie-skills` to `3.3.0`, including

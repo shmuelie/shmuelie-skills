@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented the bundled `@libredsc/dsc-language-server` LSP server
+  prerequisite and capabilities for authoring DSC v3 configuration documents
+  (#123).
+
 ## 2026-12-21
 
 ### Added

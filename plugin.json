@@ -35,5 +35,6 @@
     ".github/plugin/shmuelie-data/skills/",
     ".github/plugin/shmuelie-systems/skills/",
     ".github/plugin/shmuelie-typescript/skills/"
-  ]
+  ],
+  "lspServers": "./.github/plugin/shmuelie-powershell/com.github.copilot/lsp.json"
 }

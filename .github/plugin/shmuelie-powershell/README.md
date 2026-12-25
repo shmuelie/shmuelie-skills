@@ -62,6 +62,38 @@ properties), YAML leading-`[` expression trap, build-time `.psm1` assembly, and
 `resourceDiscovery: DuringDeployment` + `Microsoft.DSC/Include` discovery
 bottleneck profiling and mitigations.
 
+## Bundled LSP server (`dsc-language-server`)
+
+This plugin bundles Language Server Protocol (LSP) configuration for
+[`@libredsc/dsc-language-server`](https://github.com/LibreDsc/dsc-vscode-completion/tree/main/server)
+so supported harnesses automatically provide DSC v3 configuration diagnostics,
+schema checks, and hover/expression intelligence:
+
+- **GitHub Copilot CLI:** configured via `com.github.copilot/lsp.json` (and
+  wired in the root aggregate `plugin.json`). Verify with `copilot lsp list` or
+  `/lsp test dsc`.
+- **Claude Code:** configured via `.lsp.json` (auto-discovered at the plugin
+  root). Note that Claude Code assigns one LSP server per file extension when
+  multiple plugins claim `.yaml`, `.yml`, or `.json`.
+- **Extension mapping:** both harnesses match only the final file extension, so
+  the manifests map `.yaml`, `.yml`, and `.json`. `dsc-language-server`
+  self-filters to DSC configuration documents (`*.dsc.yaml`, `*.dsc.yml`,
+  `*.dsc.json`, `*.dsc.config.*`, or files declaring a DSC configuration
+  `$schema`) and remains silent on ordinary YAML/JSON files.
+
+### Prerequisites
+
+Install Node.js 22+, ensure `dsc` is on `PATH`, and install the language server
+globally:
+
+```text
+npm install -g @libredsc/dsc-language-server
+dsc-language-server --version
+```
+
+If `dsc-language-server` is not installed on `PATH`, all plugin skills still
+load normally; only the `dsc` LSP server remains unavailable until installed.
+
 ## Changelog
 
 Each skill has its own `CHANGELOG.md`; marketplace-wide history is in the

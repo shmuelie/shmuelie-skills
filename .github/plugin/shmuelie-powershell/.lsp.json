@@ -1,0 +1,13 @@
+{
+  "dsc": {
+    "command": "dsc-language-server",
+    "args": [
+      "--stdio"
+    ],
+    "extensionToLanguage": {
+      ".yaml": "yaml",
+      ".yml": "yaml",
+      ".json": "json"
+    }
+  }
+}

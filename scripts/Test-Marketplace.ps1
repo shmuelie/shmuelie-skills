@@ -80,6 +80,166 @@ function Assert-ObjectFieldParity {
     }
 }
 
+$allowedCopilotLspServerKeys = @(
+    'command', 'bash', 'powershell', 'args', 'env', 'cwd',
+    'fileExtensions', 'rootUri', 'initializationOptions'
+)
+$allowedClaudeLspServerKeys = @(
+    'command', 'args', 'extensionToLanguage', 'transport', 'env',
+    'initializationOptions', 'settings', 'workspaceFolder',
+    'startupTimeout', 'shutdownTimeout', 'restartOnCrash', 'maxRestarts'
+)
+
+function Assert-ExtensionMapValid {
+    param(
+        [Parameter(Mandatory)][object]$Map,
+        [Parameter(Mandatory)][string]$FieldName,
+        [Parameter(Mandatory)][string]$SourcePath
+    )
+
+    $props = @($Map.PSObject.Properties)
+    if ($props.Count -lt 1) {
+        throw "LSP manifest '$SourcePath' must declare at least one entry in '$FieldName'."
+    }
+    foreach ($p in $props) {
+        if ($p.Name -cnotmatch '^\.[A-Za-z0-9._-]+$') {
+            throw "Invalid file extension key '$($p.Name)' in '$FieldName' of '$SourcePath'."
+        }
+        if (-not ($p.Value -is [string]) -or [string]::IsNullOrWhiteSpace($p.Value)) {
+            throw "Invalid language ID for extension '$($p.Name)' in '$FieldName' of '$SourcePath'."
+        }
+    }
+}
+
+function Assert-CopilotLspManifestValid {
+    param([Parameter(Mandatory)][string]$ManifestPath)
+
+    $doc = Get-Content $ManifestPath -Raw | ConvertFrom-Json
+    foreach ($prop in $doc.PSObject.Properties) {
+        if ($prop.Name -notin @('$schema', 'lspServers')) {
+            throw "Copilot LSP manifest '$ManifestPath' contains unexpected top-level field '$($prop.Name)'."
+        }
+    }
+    $servers = Get-OptionalProperty -Object $doc -PropertyName 'lspServers'
+    if ($null -eq $servers) {
+        throw "Copilot LSP manifest '$ManifestPath' is missing required top-level 'lspServers' object."
+    }
+    $serverProps = @($servers.PSObject.Properties)
+    if ($serverProps.Count -lt 1) {
+        throw "Copilot LSP manifest '$ManifestPath' must define at least one server under 'lspServers'."
+    }
+    foreach ($sp in $serverProps) {
+        if ($sp.Name -cnotmatch '^[A-Za-z0-9_-]+$') {
+            throw "Invalid LSP server name '$($sp.Name)' in '$ManifestPath'."
+        }
+        $cfg = $sp.Value
+        foreach ($kp in $cfg.PSObject.Properties) {
+            if ($kp.Name -notin $allowedCopilotLspServerKeys) {
+                throw "Copilot LSP server '$($sp.Name)' in '$ManifestPath' contains disallowed field '$($kp.Name)'."
+            }
+        }
+        $cmd = Get-OptionalProperty -Object $cfg -PropertyName 'command'
+        $bash = Get-OptionalProperty -Object $cfg -PropertyName 'bash'
+        $ps = Get-OptionalProperty -Object $cfg -PropertyName 'powershell'
+        if ([string]::IsNullOrWhiteSpace($cmd) -and [string]::IsNullOrWhiteSpace($bash) -and [string]::IsNullOrWhiteSpace($ps)) {
+            throw "Copilot LSP server '$($sp.Name)' in '$ManifestPath' must specify 'command', 'bash', or 'powershell'."
+        }
+        $argsProp = $cfg.PSObject.Properties['args']
+        if ($null -ne $argsProp -and $null -ne $argsProp.Value) {
+            $argsVal = $argsProp.Value
+            if (-not ($argsVal -is [System.Array])) {
+                throw "Copilot LSP server '$($sp.Name)' in '$ManifestPath' must specify 'args' as an array."
+            }
+            foreach ($a in $argsVal) {
+                if (-not ($a -is [string])) {
+                    throw "Copilot LSP server '$($sp.Name)' in '$ManifestPath' has non-string entry in 'args'."
+                }
+            }
+        }
+        $extMap = Get-OptionalProperty -Object $cfg -PropertyName 'fileExtensions'
+        if ($null -eq $extMap) {
+            throw "Copilot LSP server '$($sp.Name)' in '$ManifestPath' is missing required 'fileExtensions'."
+        }
+        Assert-ExtensionMapValid -Map $extMap -FieldName "lspServers.$($sp.Name).fileExtensions" -SourcePath $ManifestPath
+    }
+    return $servers
+}
+
+function Assert-ClaudeLspManifestValid {
+    param([Parameter(Mandatory)][string]$ManifestPath)
+
+    $doc = Get-Content $ManifestPath -Raw | ConvertFrom-Json
+    $serverProps = @($doc.PSObject.Properties)
+    if ($serverProps.Count -lt 1) {
+        throw "Claude Code LSP manifest '$ManifestPath' must define at least one server."
+    }
+    foreach ($sp in $serverProps) {
+        if ($sp.Name -cnotmatch '^[A-Za-z0-9_-]+$') {
+            throw "Invalid LSP server name '$($sp.Name)' in '$ManifestPath'."
+        }
+        $cfg = $sp.Value
+        foreach ($kp in $cfg.PSObject.Properties) {
+            if ($kp.Name -notin $allowedClaudeLspServerKeys) {
+                throw "Claude Code LSP server '$($sp.Name)' in '$ManifestPath' contains disallowed field '$($kp.Name)'."
+            }
+        }
+        $cmd = Get-OptionalProperty -Object $cfg -PropertyName 'command'
+        if (-not ($cmd -is [string]) -or [string]::IsNullOrWhiteSpace($cmd)) {
+            throw "Claude Code LSP server '$($sp.Name)' in '$ManifestPath' must specify a non-empty 'command'."
+        }
+        $argsProp = $cfg.PSObject.Properties['args']
+        if ($null -ne $argsProp -and $null -ne $argsProp.Value) {
+            $argsVal = $argsProp.Value
+            if (-not ($argsVal -is [System.Array])) {
+                throw "Claude Code LSP server '$($sp.Name)' in '$ManifestPath' must specify 'args' as an array."
+            }
+            foreach ($a in $argsVal) {
+                if (-not ($a -is [string])) {
+                    throw "Claude Code LSP server '$($sp.Name)' in '$ManifestPath' has non-string entry in 'args'."
+                }
+            }
+        }
+        $extMap = Get-OptionalProperty -Object $cfg -PropertyName 'extensionToLanguage'
+        if ($null -eq $extMap) {
+            throw "Claude Code LSP server '$($sp.Name)' in '$ManifestPath' is missing required 'extensionToLanguage'."
+        }
+        Assert-ExtensionMapValid -Map $extMap -FieldName "$($sp.Name).extensionToLanguage" -SourcePath $ManifestPath
+    }
+    return $doc
+}
+
+function Assert-LspManifestParity {
+    param(
+        [Parameter(Mandatory)][object]$CopilotServers,
+        [Parameter(Mandatory)][object]$ClaudeServers,
+        [Parameter(Mandatory)][string]$PluginName
+    )
+
+    $copilotNames = @($CopilotServers.PSObject.Properties.Name | Sort-Object)
+    $claudeNames = @($ClaudeServers.PSObject.Properties.Name | Sort-Object)
+    if (($copilotNames -join "`0") -cne ($claudeNames -join "`0")) {
+        throw "LSP server names differ between com.github.copilot/lsp.json and .lsp.json for '$PluginName'."
+    }
+    foreach ($name in $copilotNames) {
+        $cp = $CopilotServers.$name
+        $cl = $ClaudeServers.$name
+        $cpCmd = Get-OptionalProperty -Object $cp -PropertyName 'command'
+        if ($cpCmd -and $cpCmd -cne $cl.command) {
+            throw "LSP command mismatch for server '$name' in '$PluginName' (Copilot: '$cpCmd', Claude: '$($cl.command)')."
+        }
+        $cpArgs = @((Get-OptionalProperty -Object $cp -PropertyName 'args') | Where-Object { $null -ne $_ })
+        $clArgs = @((Get-OptionalProperty -Object $cl -PropertyName 'args') | Where-Object { $null -ne $_ })
+        if (($cpArgs -join "`0") -cne ($clArgs -join "`0")) {
+            throw "LSP args mismatch for server '$name' in '$PluginName'."
+        }
+        $cpExts = @($cp.fileExtensions.PSObject.Properties | Sort-Object Name | ForEach-Object { "$($_.Name)=$($_.Value)" })
+        $clExts = @($cl.extensionToLanguage.PSObject.Properties | Sort-Object Name | ForEach-Object { "$($_.Name)=$($_.Value)" })
+        if (($cpExts -join "`0") -cne ($clExts -join "`0")) {
+            throw "LSP file extension mappings differ between com.github.copilot/lsp.json and .lsp.json for server '$name' in '$PluginName'."
+        }
+    }
+}
+
 $focusedManifestByName = @{}
 
 foreach ($entry in $marketplace.plugins) {
@@ -103,6 +263,18 @@ foreach ($entry in $marketplace.plugins) {
             $resolvedSkillsPath = Resolve-RepoSubPath -BasePath $pluginRoot -RelativePath $skillsPath
             if (-not (Test-Path $resolvedSkillsPath)) {
                 throw "Missing skills path '$skillsPath' for $($entry.name)."
+            }
+        }
+        $aggregateLsp = Get-OptionalProperty -Object $manifest -PropertyName 'lspServers'
+        if ($null -ne $aggregateLsp) {
+            if ($aggregateLsp -is [string]) {
+                $resolvedAggregateLsp = Resolve-RepoSubPath -BasePath $pluginRoot -RelativePath $aggregateLsp
+                if (-not (Test-Path $resolvedAggregateLsp -PathType Leaf)) {
+                    throw "Missing aggregate lspServers file '$aggregateLsp' for $($entry.name)."
+                }
+                [void](Assert-CopilotLspManifestValid -ManifestPath $resolvedAggregateLsp)
+            } elseif (-not ($aggregateLsp -is [pscustomobject])) {
+                throw "Aggregate plugin '$($entry.name)' lspServers must be a file path string or inline object."
             }
         }
     } else {
@@ -139,6 +311,20 @@ foreach ($entry in $marketplace.plugins) {
         }
         if ($Matches[1] -cne $manifest.version) {
             throw "README version mismatch for $($entry.name): README $($Matches[1]), manifest $($manifest.version)."
+        }
+
+        $copilotLspPath = Join-Path $pluginRoot 'com.github.copilot' 'lsp.json'
+        $claudeLspPath = Join-Path $pluginRoot '.lsp.json'
+        $copilotServers = $null
+        $claudeServers = $null
+        if (Test-Path $copilotLspPath -PathType Leaf) {
+            $copilotServers = Assert-CopilotLspManifestValid -ManifestPath $copilotLspPath
+        }
+        if (Test-Path $claudeLspPath -PathType Leaf) {
+            $claudeServers = Assert-ClaudeLspManifestValid -ManifestPath $claudeLspPath
+        }
+        if ($null -ne $copilotServers -and $null -ne $claudeServers) {
+            Assert-LspManifestParity -CopilotServers $copilotServers -ClaudeServers $claudeServers -PluginName $entry.name
         }
     }
 }

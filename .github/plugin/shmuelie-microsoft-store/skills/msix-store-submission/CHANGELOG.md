@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented Partner Center app name availability rules (no generic phrase
+  blocklist, case-insensitive whitespace-normalized `Application`-scope
+  matching across draft/hidden/secondary/add-on reservations), the ~20-minute
+  temporary hold after failed app creation attempts, and the App Installer
+  Store protocol URI (`ms-windows-store://pdp/?ProductId=9NBLGGH4NNS1`) (#130).
+
 ## 2026-12-23
 
 ### Added

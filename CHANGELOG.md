@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **shmuelie-microsoft-store:** documented Partner Center app name availability
+  rules (`Application`-scope normalized matching across draft, hidden,
+  secondary, and add-on reservations), the ~20-minute failed-create reservation
+  hold, and the App Installer Store protocol URI in `msix-store-submission`
+  (#130).
 - **shmuelie-powershell:** documented Microsoft DSC v3.3.0 discovery,
   `dsc.settings.json` ACL/schema, CLI invocation (`--file -`,
   `--required-version`), PowerShell 5.1/7 interop, Task Scheduler SID

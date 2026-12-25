@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Added Native AOT transitive SDK assembly and type-forwarded cryptography
+  rooting, non-retryable AOT exception classification, and Release Native AOT
+  transport verification guidance (cross-referencing `winui3-native-aot`)
+  (#128).
+
 ## 2026-12-16
 
 ### Added

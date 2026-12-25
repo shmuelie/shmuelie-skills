@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **shmuelie-winui & shmuelie-dotnet:** documented Native AOT transitive SDK
+  assembly and type-forwarded cryptography rooting (e.g., `Microsoft.DevTunnels`
+  transport/SSH stacks and `ECDiffieHellmanCng`), Release AOT end-to-end
+  transport verification, and preventing silent infinite retry loops and
+  false-positive active UI states on deterministic AOT exceptions in
+  `winui3-native-aot` and `csharp-interop` (#128).
 - **shmuelie-microsoft-store:** documented Partner Center app name availability
   rules (`Application`-scope normalized matching across draft, hidden,
   secondary, and add-on reservations), the ~20-minute failed-create reservation

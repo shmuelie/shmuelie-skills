@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **shmuelie-winui & shmuelie-dotnet:** documented Native AOT transitive SDK
+  assembly and type-forwarded cryptography rooting (e.g., `Microsoft.DevTunnels`
+  transport/SSH stacks and `ECDiffieHellmanCng`), Release AOT end-to-end
+  transport verification, and preventing silent infinite retry loops and
+  false-positive active UI states on deterministic AOT exceptions in
+  `winui3-native-aot` and `csharp-interop` (#128).
+
 ## [3.3.0] - 2026-12-23
 
 The aggregate release advances `shmuelie-skills` to `3.3.0`, including

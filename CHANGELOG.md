@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **shmuelie-devenv:** added `windows-usermode-sshd` skill documenting
+  elevation-free, loopback-only user-mode Windows OpenSSH (`sshd.exe`) over
+  Microsoft Dev Tunnels with `dtssh`, covering Entra-joined S4U avoidance,
+  hardened per-user `sshd_config`, headless `AtLogOn` Task Scheduler autostart
+  via `conhost.exe --headless`, environment hygiene, and `dtssh` `ProxyCommand`
+  client configuration (#129).
 - **shmuelie-winui & shmuelie-dotnet:** documented Native AOT transitive SDK
   assembly and type-forwarded cryptography rooting (e.g., `Microsoft.DevTunnels`
   transport/SSH stacks and `ECDiffieHellmanCng`), Release AOT end-to-end

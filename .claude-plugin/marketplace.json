@@ -51,7 +51,7 @@
     },
     {
       "name": "shmuelie-devenv",
-      "description": "Shell/WSL reliability, local .NET MCP servers, and read-only threat-model file analysis",
+      "description": "Shell/WSL reliability, user-mode Windows OpenSSH over Dev Tunnels, local .NET MCP servers, and read-only threat-model file analysis",
       "version": "2.0.1",
       "source": "./.github/plugin/shmuelie-devenv",
       "author": {
@@ -64,6 +64,8 @@
       "keywords": [
         "shell",
         "wsl",
+        "ssh",
+        "devtunnels",
         "mcp",
         "threat-model",
         "devenv"

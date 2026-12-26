@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [3.4.0] - 2026-12-25
+
+The aggregate release advances `shmuelie-skills` to `3.4.0`, including
+`shmuelie-devenv` `2.1.0` (new `windows-usermode-sshd` skill),
+`shmuelie-powershell` `1.2.0` (`@libredsc/dsc-language-server` LSP support and
+DSC v3.3.0 guidance), `shmuelie-microsoft-store` `1.2.0` (end-user Store copy
+rules and Partner Center app name availability guidance), `shmuelie-winui`
+`1.1.0` (Native AOT SDK rooting and retry-loop guidance), and `shmuelie-dotnet`
+`2.0.2`. Other focused plugin versions and catalog metadata (`3.1.0`) are
+unchanged because the set of plugins did not change. The catalog contains 52
+skills across fourteen focused plugins.
+
 ### Added
 - **shmuelie-microsoft-store:** added end-user Store copy rules to
   `store-listing-automation` and `msix-store-submission` prohibiting internal
@@ -15,7 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   release notes (`<!-- internal -->` filtering), while exempting
   `notesForCertification`, hardware requirements, and developer-tool product
   domains, backed by hard-error validation with a per-app domain allowlist in
-  `Test-StoreListing.ps1`.
+  `Test-StoreListing.ps1` (#136).
 - **shmuelie-powershell & Marketplace:** added `@libredsc/dsc-language-server`
   LSP configuration (`com.github.copilot/lsp.json` for Copilot CLI, `.lsp.json`
   for Claude Code, and `lspServers` in the root aggregate `plugin.json`) while
@@ -705,7 +717,8 @@ and the six focused plugins debut at 1.0.0.
 - `plugin.json` manifest for `copilot plugin install`
 - `.github/plugin/marketplace.json` for marketplace discovery
 
-[Unreleased]: https://github.com/shmuelie/shmuelie-skills/compare/v3.3.0...HEAD
+[Unreleased]: https://github.com/shmuelie/shmuelie-skills/compare/v3.4.0...HEAD
+[3.4.0]: https://github.com/shmuelie/shmuelie-skills/compare/v3.3.0...v3.4.0
 [3.3.0]: https://github.com/shmuelie/shmuelie-skills/compare/v3.2.0...v3.3.0
 [3.2.0]: https://github.com/shmuelie/shmuelie-skills/compare/v3.1.0...v3.2.0
 [3.1.0]: https://github.com/shmuelie/shmuelie-skills/compare/v3.0.0...v3.1.0

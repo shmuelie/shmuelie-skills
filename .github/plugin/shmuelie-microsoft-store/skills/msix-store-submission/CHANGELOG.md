@@ -8,12 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-25
+
 ### Added
 - Clarified that Store release notes (`store/release-notes/vX.Y.Z.txt`) and
   Store listing copy must stay end-user-focused and exclude build, packaging,
   and implementation internals (such as Native AOT / NAOT, manifest tweaks,
   `.appxsym` PDBs, and CI changes) via `<!-- internal -->` in `CHANGELOG.md`,
-  keeping technical details in `notesForCertification`.
+  keeping technical details in `notesForCertification` (#136).
 - Documented Partner Center app name availability rules (no generic phrase
   blocklist, case-insensitive whitespace-normalized `Application`-scope
   matching across draft/hidden/secondary/add-on reservations), the ~20-minute

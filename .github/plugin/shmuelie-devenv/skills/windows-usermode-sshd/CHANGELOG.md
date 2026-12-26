@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-25
+
 ### Added
 - Initial skill: elevation-free, loopback-only user-mode Windows OpenSSH server
   (`sshd.exe`) over Microsoft Dev Tunnels with `dtssh`, covering Entra-joined

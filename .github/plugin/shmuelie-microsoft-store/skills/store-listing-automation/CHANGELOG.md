@@ -8,6 +8,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented end-user Store copy rules prohibiting internal engineering,
+  compilation, framework, and packaging jargon (such as Native AOT / NAOT,
+  WinUI, Windows App SDK, MSIX, self-contained, and CI/refactor details) across
+  all shopper-facing listing fields, captions, trailers, and shared release
+  notes, with user-outcome translation examples, explicit exemptions for
+  `notesForCertification`, `minimumHardware`/`recommendedHardware`, and
+  developer-tool product domains, plus hard-error validation (with per-app
+  domain allowlist) and `-SelfTest` coverage in `Test-StoreListing.ps1`.
+
 ## 2026-12-23
 
 ### Changed

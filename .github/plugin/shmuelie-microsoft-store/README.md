@@ -39,7 +39,9 @@ installer parity, and WACK / clean-VM testing.
 ### store-listing-automation
 
 Microsoft Store Partner Center listing automation: canonical multi-locale
-`store/listing.json` + Draft 2020-12 JSON Schema, exact Partner Center API
+`store/listing.json` + Draft 2020-12 JSON Schema, end-user Store copy rules
+excluding implementation jargon (such as Native AOT / NAOT, frameworks, and
+packaging internals), exact Partner Center API
 `imageType` enums and 7 canonical Store artwork sizes with upper-two-thirds
 safe-zone design rules (titled poster/box/compact cards + text-free 16:9 hero
 and 1000×800 background), clean-UI 1920×1080 desktop screenshots, Partner

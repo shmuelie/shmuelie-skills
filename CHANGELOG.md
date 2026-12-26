@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **shmuelie-microsoft-store:** added end-user Store copy rules to
+  `store-listing-automation` and `msix-store-submission` prohibiting internal
+  implementation jargon (such as Native AOT / NAOT, frameworks, and packaging
+  internals) in shopper-facing listing fields, captions, trailers, and shared
+  release notes (`<!-- internal -->` filtering), while exempting
+  `notesForCertification`, hardware requirements, and developer-tool product
+  domains, backed by hard-error validation with a per-app domain allowlist in
+  `Test-StoreListing.ps1`.
 - **shmuelie-powershell & Marketplace:** added `@libredsc/dsc-language-server`
   LSP configuration (`com.github.copilot/lsp.json` for Copilot CLI, `.lsp.json`
   for Claude Code, and `lspServers` in the root aggregate `plugin.json`) while

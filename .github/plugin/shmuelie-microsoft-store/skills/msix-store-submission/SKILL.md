@@ -223,7 +223,10 @@ package at install time unless you strip it.
   `store/release-notes/vX.Y.Z.txt` (drafted with `scripts/New-StoreReleaseNotes.ps1`
   from `CHANGELOG.md`) and enforce **<= 1,500 characters** in CI before tagging
   a release. Reuse the exact file as both the GitHub Release body and Partner
-  Center "What's new" text.
+  Center "What's new" text. Keep the content strictly user-visible — tag build,
+  packaging, Native AOT / NAOT, manifest, `.appxsym` PDB, dependency, and CI
+  items with `<!-- internal -->` in `CHANGELOG.md` so they are omitted from
+  Store release notes.
 
 ## Solution Configuration
 
@@ -378,5 +381,5 @@ old installer's `[Code]`/registry sections for behaviors MSIX must replicate dec
 5. Set version to 4-part format (`x.y.z.0`)
 6. Build MSIX packages for each target platform
 7. Upload to Partner Center → Packages
-8. Complete Store listing (description, screenshots, age rating, etc.)
+8. Complete Store listing (user-focused description, features, captions, screenshots, release notes, age rating, etc. — omit implementation details like Native AOT / NAOT, UI frameworks, or packaging internals; keep technical notes in `notesForCertification`; see `store-listing-automation`)
 9. Submit for certification

@@ -7,7 +7,7 @@ servers, and read-only threat-model file analysis.
 PowerShell/DSC, CI/runners, and MSIX deployment scripts now live in dedicated
 sibling plugins: `shmuelie-powershell`, `shmuelie-ci`, and `shmuelie-msix`.
 
-**Version:** 2.0.1
+**Version:** 2.1.0
 
 ## Install
 

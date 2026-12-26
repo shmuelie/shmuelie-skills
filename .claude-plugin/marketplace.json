@@ -52,7 +52,7 @@
     {
       "name": "shmuelie-devenv",
       "description": "Shell/WSL reliability, user-mode Windows OpenSSH over Dev Tunnels, local .NET MCP servers, and read-only threat-model file analysis",
-      "version": "2.0.1",
+      "version": "2.1.0",
       "source": "./.github/plugin/shmuelie-devenv",
       "author": {
         "name": "Shmueli Englard",
@@ -74,7 +74,7 @@
     {
       "name": "shmuelie-powershell",
       "description": "PowerShell scripting, interactive profiles, PowerShell Gallery publishing, and Microsoft DSC v3 resources",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "source": "./.github/plugin/shmuelie-powershell",
       "author": {
         "name": "Shmueli Englard",
@@ -139,7 +139,7 @@
     {
       "name": "shmuelie-dotnet",
       "description": "Core .NET and C# engineering: project setup, shared APIs, interop, Roslyn, OpenAPI clients, and event contracts",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "source": "./.github/plugin/shmuelie-dotnet",
       "author": {
         "name": "Shmueli Englard",
@@ -160,7 +160,7 @@
     {
       "name": "shmuelie-winui",
       "description": "WinUI 3 applications, Windows Community Toolkit, Native AOT, system-tray shells, and Windows desktop auth",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "source": "./.github/plugin/shmuelie-winui",
       "author": {
         "name": "Shmueli Englard",
@@ -207,7 +207,7 @@
     {
       "name": "shmuelie-microsoft-store",
       "description": "Microsoft Store MSIX submission, Partner Center compliance, and delta Store listing automation",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "source": "./.github/plugin/shmuelie-microsoft-store",
       "author": {
         "name": "Shmueli Englard",

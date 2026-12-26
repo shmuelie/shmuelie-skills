@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-25
+
 ### Added
 - Added Native AOT transitive SDK assembly and type-forwarded cryptography
   rooting, non-retryable AOT exception classification, and Release Native AOT

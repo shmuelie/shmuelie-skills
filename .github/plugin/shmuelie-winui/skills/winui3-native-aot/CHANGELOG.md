@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-25
+
 ### Added
 - Documented rooting full transitive assembly graphs and type-forwarded
   cryptography types for reflection-heavy third-party SDKs (such as

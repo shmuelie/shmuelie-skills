@@ -4,6 +4,13 @@ Following [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented preserving required status-check names with a lightweight
+  aggregator job when converting single jobs into matrices, server-side stacked
+  PR updates via `gh pr edit --base main` + `gh pr update-branch`, and piping
+  bulleted Markdown through `--body-file -` to avoid `gh` flag parsing errors
+  (#146).
+
 ## 2026-09-20
 
 ### Added

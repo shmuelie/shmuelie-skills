@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented Node 22+/23+ `require(esm)` `ERR_REQUIRE_ASYNC_MODULE` with
+  `gulp-cli` top-level `await`, `CI=true pnpm install --frozen-lockfile` for
+  non-interactive shells, and preferring explicit `package.json` `"files"`
+  allowlists + `npm pack --dry-run` over `.npmignore` (#145).
+
 ## 2026-12-09
 
 ### Added

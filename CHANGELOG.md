@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **shmuelie-authoring:** extended `docfx-sites` (`SKILL.md`, `STYLE.md`,
+  `templates/typedoc.json.template`, `templates/generate-api-toc.mjs.template`,
+  `templates/template/public/main.js.template`, and
+  `templates/pages.yml.template`) for npm / TypeScript package sites: ephemeral
+  `typedoc` + `typedoc-plugin-markdown` API docs + zero-dependency `toc.yml`
+  generator, legacy TypeDoc HTML migration, npm `box-seam` navbar/footer links,
+  npm tarball hygiene (`pack --dry-run`), and dual Node + .NET Pages CI.
 - **shmuelie-authoring:** updated `docfx-sites` (`SKILL.md`, `STYLE.md`,
   `templates/template/public/main.css`, and `templates/pages.yml.template`)
   with a zero-JS app screenshots standard: single-source staging from

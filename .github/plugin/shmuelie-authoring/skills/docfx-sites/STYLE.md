@@ -33,6 +33,7 @@ Every documentation site follows one predictable repository layout:
 │   ├── toc.yml                    # Top-level navigation (site pages only; no GitHub link)
 │   ├── index.md                   # Landing homepage (_layout: landing)
 │   ├── robots.txt                 # Crawler policy + Sitemap directive
+│   ├── api/                       # Optional (gitignored): generated .NET or TypeDoc API docs
 │   ├── guides/                    # Narrative guides (or domain catalog such as plugins/, modules/)
 │   │   ├── index.md               # Section overview page ("Overview")
 │   │   ├── toc.yml                # Section sidebar TOC (starts with index.md)
@@ -46,6 +47,9 @@ Every documentation site follows one predictable repository layout:
 │           ├── main.css
 │           ├── main.js            # Navbar iconLinks (GitHub + optional package registry)
 │           └── share.js           # Progressive-enhancement Web Share control
+├── scripts/
+│   └── generate-api-toc.mjs       # Optional (npm/TS packages): generates docs/api/toc.yml
+├── typedoc.json                   # Optional (npm/TS packages): typedoc-plugin-markdown config
 ├── CHANGELOG.md                   # Surfaced via "src": ".." and href: ../CHANGELOG.md
 ├── PRIVACY.md                     # Optional; surfaced via "src": ".." when applicable
 └── SECURITY.md                    # Optional; surfaced via "src": ".." when applicable
@@ -86,8 +90,15 @@ All five web assets under `assets/` are staged into `images/` via `docfx.json`
   from `docs/index.md` and `../images/screenshots/<file>.png` from
   `docs/guides/<page>.md`) so `dotnet docfx --warningsAsErrors` verifies every
   image reference.
-- Keep `docs/_site/` and `_site/` in `.gitignore`, and exclude `_site/` from any
+- Keep `docs/_site/` and `_site/` in `.gitignore` (plus `docs/api/` when
+  generating TypeDoc Markdown API pages), and exclude `_site/` from any
   repository JSON/Markdown validation scripts.
+- **npm tarball hygiene *(npm packages)*:** Keep `package.json` `"files"`
+  explicitly allow-listed (for example, `["dist", "README.md", "LICENSE"]`) or
+  exclude `docs/`, `assets/`, `.config/`, `typedoc.json`, and
+  `scripts/generate-api-toc.mjs` in `.npmignore`, and verify with
+  `pnpm pack --dry-run` (or `npm pack --dry-run`) that no documentation files
+  enter the published package.
 
 ---
 
@@ -265,8 +276,8 @@ export default {
     // Optional package registry link (e.g., NuGet, PowerShell Gallery, npm):
     // {
     //   icon: 'box-seam',
-    //   href: 'https://www.nuget.org/profiles/<owner>',
-    //   title: 'NuGet Packages'
+    //   href: 'https://www.npmjs.com/package/<package-name>',
+    //   title: 'npm Package'
     // }
   ]
 };
@@ -281,7 +292,34 @@ Use a consistent middle-dot-separated footer in `docs/docfx.json`:
 ```
 
 Append a package-registry link when the repository publishes packages (for
-example, `· <a href="https://www.nuget.org/profiles/<owner>" target="_blank" rel="noopener noreferrer">NuGet</a>`).
+example, `· <a href="https://www.nuget.org/profiles/<owner>" target="_blank" rel="noopener noreferrer">NuGet</a>`
+or `· <a href="https://www.npmjs.com/package/<package-name>" target="_blank" rel="noopener noreferrer">npm</a>`).
+
+### npm / TypeScript Package Sites & TypeDoc API Reference
+
+For TypeScript / JavaScript npm libraries:
+
+- **Landing page (`docs/index.md`) & `package.json`:** Include concise install
+  commands (`npm install <pkg>` / `pnpm add <pkg>`) and a minimal ESM/TypeScript
+  quick-start example on `docs/index.md`. Set `"homepage"` in `package.json` to
+  `https://<owner>.github.io/<repo>/`, and match `_gitContribute.branch` to the
+  repository's actual default branch (`main` or `master`).
+- **Ephemeral TypeDoc Markdown (`docs/api/`):** Use `typedoc` with
+  `typedoc-plugin-markdown` (starter:
+  [`templates/typedoc.json.template`](templates/typedoc.json.template)) plus
+  [`templates/generate-api-toc.mjs.template`](templates/generate-api-toc.mjs.template)
+  to generate gitignored `docs/api/*.md` and `docs/api/toc.yml` right before
+  `dotnet docfx docs/docfx.json --warningsAsErrors`. Required TypeDoc settings
+  for clean Markdig / `--warningsAsErrors` builds:
+  - `"entryFileName": "index.md"`, `"fileExtension": ".md"`, `"readme": "none"`
+  - `"hideBreadcrumbs": true`, `"hidePageHeader": true`
+  - `"useCodeBlocks": true`, `"sanitizeComments": true`
+  - `"excludeExternals": true`, `"excludePrivate": true`, `"excludeInternal": true`
+- **Legacy TypeDoc HTML URLs:** Moving API reference under `/api/` is a clean
+  break by default; retire committed `docs/*.html`, `docs/assets/`, and
+  `docs/.nojekyll` when switching GitHub Pages to GitHub Actions. Add targeted
+  HTML redirect stubs only when specific legacy URLs have high-value external
+  backlinks.
 
 ### Page Actions & Progressive Web Share
 
@@ -384,6 +422,11 @@ Standard workflow path: **`.github/workflows/pages.yml`** (starter:
 - For sites generating `.NET` API reference `metadata`, also watch `src/**`,
   the solution file, and `global.json`, and run `dotnet restore` + `dotnet build
   -c Release --no-restore` before `dotnet docfx`.
+- For npm / TypeScript package sites generating TypeDoc Markdown API docs, also
+  watch `src/**`, `package.json`, the lockfile (`pnpm-lock.yaml` /
+  `package-lock.json`), `tsconfig.json`, and `typedoc.json`, and run Node
+  dependency installation + `docs:api` (`typedoc` + `generate-api-toc.mjs`)
+  before `dotnet docfx`.
 
 ### Standardized Post-Build Verification Step
 
@@ -401,10 +444,12 @@ asset, or metadata regressions before deploy:
 2. **App screenshots staged & referenced *(app sites only)*:** confirm
    `docs/_site/images/screenshots/` contains the expected `.png` files and
    `docs/_site/index.html` references `images/screenshots/`.
-3. **Homepage `<title>` is not duplicated:** `<title><AppTitle></title>` (not
+3. **TypeScript API output exists *(npm / TypeScript sites only)*:** confirm
+   `docs/_site/api/index.html` is emitted.
+4. **Homepage `<title>` is not duplicated:** `<title><AppTitle></title>` (not
    `<AppTitle> | <AppTitle>`).
-4. **Exactly one `<meta name="description">` tag** per emitted page.
-5. **Canonical URL, Open Graph, Twitter Card, and triple icon links** are
+5. **Exactly one `<meta name="description">` tag** per emitted page.
+6. **Canonical URL, Open Graph, Twitter Card, and triple icon links** are
    present and point to the expected HTTPS base URL and `images/` paths.
 
 ---
@@ -416,6 +461,7 @@ Use this checklist before merging any new site or style alignment PR:
 - [ ] `.config/dotnet-tools.json` pins `docfx` (`rollForward: false`); `_site/` and `docs/_site/` are gitignored.
 - [ ] `assets/` contains `logo.svg`, `favicon.svg`, `favicon.ico` (`16`/`32`/`48`), `apple-touch-icon.png` (`180×180`), `social-preview.svg`, and `social-preview.png` (`1200×630`), staged to `images/`.
 - [ ] *(App sites)* Canonical screenshots in `store/screenshots/` (or `assets/screenshots/`) are staged to `images/screenshots` with no duplicate binaries, rendered via zero-JS `.app-screenshot` / `.screenshot-grid` figures with intrinsic dimensions and concise alt text, watched in `pages.yml`, and verified post-build.
+- [ ] *(npm / TypeScript package sites)* `typedoc` + `typedoc-plugin-markdown` + `generate-api-toc.mjs` generate gitignored `docs/api/` right before DocFX, npm `box-seam` navbar/footer links are wired, `pages.yml` runs the dual Node + .NET pipeline and verifies `docs/_site/api/index.html`, and `pack --dry-run` confirms no DocFX files enter the npm tarball.
 - [ ] `docs/template/` overlay is registered as `["default", "modern", "template"]`.
 - [ ] `docs/template/public/main.css` keeps pure `modern` defaults (only `#logo` `32×32`, `.page-actions`, `.share-page-btn`, and opt-in `.app-screenshot` / `.screenshot-grid` / `.screenshot-light` / `.screenshot-dark` rules).
 - [ ] `docs/template/public/main.js` defines `iconLinks` (GitHub + optional package registry); `docs/toc.yml` has no `GitHub` text item.

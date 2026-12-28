@@ -33,8 +33,9 @@ sizing, zero-JS app screenshots staged from `store/screenshots/` or
 `assets/screenshots/` (with `.app-screenshot`/`.screenshot-grid` and
 `[data-bs-theme]` light/dark pair rules), Open Graph/Twitter Card social previews,
 canonical URLs, title deduplication, dual `.ico` + `.svg` favicons, progressive
-Web Share controls, `.NET` API `metadata` extraction
-(`EnablePublicApiTracking: false`), and least-privilege GitHub Pages CI/CD.
+Web Share controls, `.NET` API `metadata` extraction (`EnablePublicApiTracking: false`), npm /
+TypeScript API docs via `typedoc` + `typedoc-plugin-markdown` + legacy TypeDoc
+HTML migration, and least-privilege GitHub Pages CI/CD.
 
 ### ietf-rfc-authoring
 

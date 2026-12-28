@@ -11,5 +11,11 @@ export default {
     //   href: 'https://www.nuget.org/profiles/<owner>',
     //   title: 'NuGet Packages'
     // }
+    // For npm packages:
+    // {
+    //   icon: 'box-seam',
+    //   href: 'https://www.npmjs.com/package/<package-name>',
+    //   title: 'npm Package'
+    // }
   ]
 };

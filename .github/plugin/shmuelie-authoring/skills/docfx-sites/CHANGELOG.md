@@ -9,6 +9,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 ## [Unreleased]
 
 ### Added
+- Documented npm / TypeScript package documentation sites in `STYLE.md`,
+  `SKILL.md`, and starter templates (`typedoc.json.template`,
+  `generate-api-toc.mjs.template`, `main.js.template`, `pages.yml.template`):
+  ephemeral `typedoc` + `typedoc-plugin-markdown` API generation into
+  gitignored `docs/api/` with a zero-dependency `toc.yml` generator, Markdig /
+  `--warningsAsErrors` gotchas (`readme: "none"`, `sanitizeComments`,
+  `useCodeBlocks`), migration from legacy committed TypeDoc HTML, npm
+  `box-seam` navbar/footer links, tarball hygiene (`pack --dry-run`), and dual
+  Node + .NET GitHub Pages CI with post-build verification.
 - Documented the zero-JS app screenshot standard in `STYLE.md`, `SKILL.md`, and
   starter templates (`public/main.css`, `pages.yml.template`): staging
   canonical screenshots directly from `store/screenshots/` (or

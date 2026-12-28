@@ -39,6 +39,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   HAOS-to-LXC migration (`ha backups new --app`), and Immich/Audiobookshelf
   media library patterns (#143).
 
+- **shmuelie-msix & shmuelie-winui:** expanded `deploy-scripts` and
+  `winui3-msix` with upstream `Microsoft.Windows.SDK.BuildTools.MSIX.dll`
+  compiled tasks (`WinAppSdkGenerateAppxSymbolPackage`,
+  `WinAppSdkMakeAppxBundle`), Windows App SDK `DeploymentManagerAutoInitializer`
+  `[ModuleInitializer]` avoidance on unpackaged/CLI subcommands, and durable
+  Release Native AOT `.msix` extraction for local loose registration (#144).
+
 ## [3.4.0] - 2026-12-25
 
 The aggregate release advances `shmuelie-skills` to `3.4.0`, including

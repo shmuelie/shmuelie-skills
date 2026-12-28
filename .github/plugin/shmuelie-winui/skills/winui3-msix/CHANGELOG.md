@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented Windows App SDK `DeploymentManagerAutoInitializer`
+  `[ModuleInitializer]` crash and startup overhead on unpackaged/CLI subcommands
+  (e.g., `app.exe dsc ...`) and preferring upstream compiled tasks in
+  `Microsoft.Windows.SDK.BuildTools.MSIX.dll` over raw `MakeAppx.exe` `<Exec>`
+  wrappers (#144).
+
 ## 2026-12-21
 
 ### Added

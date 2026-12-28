@@ -22,5 +22,5 @@ copilot plugin install shmuelie-systems@shmuelie-skills
 | Skill | Use it for |
 |---|---|
 | [embedded-cpp](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-systems/skills/embedded-cpp/SKILL.md) | Buildroot, cross-compilation, size, and testing |
-| [homelab-infra](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-systems/skills/homelab-infra/SKILL.md) | Proxmox, GPU passthrough, Home Assistant, Jellyfin |
-| [qualcomm-aic](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-systems/skills/qualcomm-aic/SKILL.md) | Qualcomm Cloud AI 100 SDK and inference |
+| [homelab-infra](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-systems/skills/homelab-infra/SKILL.md) | Proxmox, ZFS ARC, GPU passthrough, Home Assistant & HAOS-to-LXC, Jellyfin, Immich, Audiobookshelf |
+| [qualcomm-aic](https://github.com/shmuelie/shmuelie-skills/blob/main/.github/plugin/shmuelie-systems/skills/qualcomm-aic/SKILL.md) | Qualcomm Cloud AI 100 SDK, hybrid Rust FFI, multi-slot scheduling, Whisper Opus, and SD inference |

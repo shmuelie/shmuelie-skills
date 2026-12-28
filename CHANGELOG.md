@@ -28,6 +28,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `~/.local` Python shadowing -> `uv tool` migration, `pipx --force` cleanup,
   and APT `/etc/apt/keyrings/*.gpg` refresh (#142).
 
+- **shmuelie-systems:** expanded `qualcomm-aic` with hybrid Rust `libQAic.so`
+  FFI single-process ownership, multi-slot scheduling and activation DDR
+  headroom/OOM recovery, Whisper multi-QPC deactivation & Ogg Opus
+  single-request/depth-2 pipelining, SDXL `_bindings_meta` timestep rank
+  derivation, and Ubuntu 22.04 fail-closed maintenance helpers (#141).
+- **shmuelie-systems:** expanded `homelab-infra` with Proxmox ZFS ARC sizing,
+  HP `hp-wmi-sensors` / `hp-bioscfg` thermal notes, `proxmoxve_custom` +
+  PBS-only `proxmox_sensors` pairing, Lovelace resource conflict avoidance,
+  HAOS-to-LXC migration (`ha backups new --app`), and Immich/Audiobookshelf
+  media library patterns (#143).
+
 ## [3.4.0] - 2026-12-25
 
 The aggregate release advances `shmuelie-skills` to `3.4.0`, including

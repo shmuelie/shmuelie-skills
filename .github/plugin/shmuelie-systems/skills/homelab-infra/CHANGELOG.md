@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Proxmox ZFS ARC sizing (`/etc/modprobe.d/zfs.conf` + `proxmox-boot-tool
+  refresh`), HP Linux fan/BIOS telemetry (`hp-wmi-sensors` / `hp-bioscfg`),
+  Home Assistant `proxmoxve_custom` + PBS-only `proxmox_sensors` pairing,
+  Lovelace HACS vs local resource conflict avoidance, HAOS add-on to Proxmox
+  LXC migration (`ha backups new --app`, `ip6=auto`, verified cutover), and
+  Immich/Audiobookshelf/Jellyfin media library patterns (#143).
+
 ## 2026-03-22
 
 ### Added

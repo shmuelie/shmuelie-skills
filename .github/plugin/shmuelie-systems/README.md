@@ -33,16 +33,19 @@ compatibility.
 ### homelab-infra
 
 Self-hosted infrastructure: Proxmox NVIDIA GPU passthrough to LXC containers
-(driver matching, `lxc.cgroup2`, `pct push/exec`), Home Assistant dashboard YAML
-and Proxmox entity naming, Jellyfin plugin provider architecture and server
-administration, and ComfyUI custom node development.
+(driver matching, `lxc.cgroup2`, `pct push/exec`), ZFS ARC tuning, HP Linux
+fan/BIOS telemetry, Home Assistant dashboards, Proxmox/PBS integration splits,
+HAOS-to-LXC migrations, Jellyfin/Immich/Audiobookshelf media patterns, and
+ComfyUI custom node development.
 
 ### qualcomm-aic
 
 Qualcomm Cloud AI 100 NPU: SDK installation and upgrades, the GLIBCXX RUNPATH
-conflict fix, the ONNX→QPC compilation pipeline, Stable Diffusion model type
-detection (safetensors keys vs file size), LoRA auto-activation control, job ETA,
-and an SD WebUI compatible API.
+conflict fix, the ONNX→QPC compilation pipeline, hybrid Rust `libQAic.so` FFI
+and multi-slot scheduling, activation DDR headroom/OOM recovery, Whisper Opus
+single-request/depth-2 pipelining, Stable Diffusion model type detection and
+timestep rank handling, LoRA auto-activation control, job ETA, and fail-closed
+maintenance helpers.
 
 ## Example requests
 

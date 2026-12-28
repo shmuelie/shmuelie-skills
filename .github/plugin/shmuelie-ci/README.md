@@ -4,7 +4,7 @@ CI/CD engineering for Azure Pipelines PowerShell YAML, Managed DevOps Pools for
 private GitHub repositories, Windows and Linux self-hosted GitHub Actions
 runners, and OIDC Trusted Publishing.
 
-**Version:** 1.1.0
+**Version:** 1.2.0
 
 ## Install
 

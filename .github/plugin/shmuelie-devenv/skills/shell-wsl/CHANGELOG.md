@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-27
+
 ### Added
 - `tmux 3.8a` `terminal-features` forwarding for Windows Terminal SSH
   (`progressbar` OSC `9;4`, `hyperlinks` OSC 8 + `Shift+Ctrl+Click`,

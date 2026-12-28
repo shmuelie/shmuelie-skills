@@ -3,7 +3,7 @@
 Microsoft Store packaging, Partner Center submission, compliance verification,
 and automated delta Store listing bundles.
 
-**Version:** 1.2.0
+**Version:** 1.2.1
 
 ## Install
 

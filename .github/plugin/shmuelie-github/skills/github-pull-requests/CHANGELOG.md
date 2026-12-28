@@ -4,6 +4,8 @@ Following [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-27
+
 ### Added
 - Documented preserving required status-check names with a lightweight
   aggregator job when converting single jobs into matrices, server-side stacked

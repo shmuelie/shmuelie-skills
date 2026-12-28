@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## 2026-12-27
+
 ### Added
 - Initial `mcp-http-oauth` skill covering Streamable HTTP MCP OAuth 2.1
   (`RFC 9728` Protected Resource Metadata, `RFC 8414` Authorization Server

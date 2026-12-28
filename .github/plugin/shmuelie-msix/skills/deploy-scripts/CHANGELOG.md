@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-27
+
 ### Added
 - Release Native AOT local loose-registration pattern (build verified `.msix`,
   extract to `%LOCALAPPDATA%\Programs\<AppName>` outside `bin/`/`obj/`, and

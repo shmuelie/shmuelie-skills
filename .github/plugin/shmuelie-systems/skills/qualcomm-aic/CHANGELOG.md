@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-27
+
 ### Added
 - Hybrid Rust edge (`QAicApi.h` / `libQAic.so` single-process ownership + local
   IPC worker delegation), multi-slot NSP scheduling and activation DDR headroom

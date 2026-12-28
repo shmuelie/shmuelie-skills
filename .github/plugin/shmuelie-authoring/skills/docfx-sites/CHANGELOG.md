@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-27
+
 ### Added
 - Documented embedding the official Microsoft Store `<ms-store-badge>` web
   component on DocFX landing/installation pages and preserving legacy Jekyll

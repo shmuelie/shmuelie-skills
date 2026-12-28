@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## 2026-12-27
+
 ### Added
 - Initial `oidc-trusted-publishing` skill covering tokenless GitHub Actions OIDC
   Trusted Publishing for npm (Node 24 / `npm >= 11.5.1`, omitting

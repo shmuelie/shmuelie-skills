@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## 2026-12-27
+
 ### Added
 - Initial `linux-self-hosted-runner` skill covering multi-slot unprivileged
   Proxmox LXC runner hosts (`nesting=1,keyctl=1`, `gh-runner@.service`,

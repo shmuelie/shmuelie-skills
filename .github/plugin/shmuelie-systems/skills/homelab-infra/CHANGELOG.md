@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-27
+
 ### Added
 - Proxmox ZFS ARC sizing (`/etc/modprobe.d/zfs.conf` + `proxmox-boot-tool
   refresh`), HP Linux fan/BIOS telemetry (`hp-wmi-sensors` / `hp-bioscfg`),

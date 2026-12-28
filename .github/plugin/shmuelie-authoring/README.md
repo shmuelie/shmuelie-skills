@@ -4,7 +4,7 @@ Technical authoring: rigorous RFC-style specifications, evidence-based
 readability analysis, offline project proposals, capability-aware artwork, and
 DocFX documentation sites for GitHub Pages.
 
-**Version:** 1.3.1
+**Version:** 1.4.0
 
 ## Install
 

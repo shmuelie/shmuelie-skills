@@ -8,6 +8,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented the zero-JS app screenshot standard in `STYLE.md`, `SKILL.md`, and
+  starter templates (`public/main.css`, `pages.yml.template`): staging
+  canonical screenshots directly from `store/screenshots/` (or
+  `assets/screenshots/`) to `images/screenshots` without duplicating binaries,
+  `<figure class="app-screenshot">` and `.screenshot-grid` pure-`modern` CSS
+  with `[data-bs-theme]` light/dark pair switching, intrinsic dimensions and
+  `store/listing.json`-aligned alt text, `store/screenshots/**` CI path
+  triggers, and post-build verification checks.
+
 ## 2026-12-27
 
 ### Added

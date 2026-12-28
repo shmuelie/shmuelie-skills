@@ -9,6 +9,8 @@ on:
       - 'CHANGELOG.md'
       - '.config/dotnet-tools.json'
       - '.github/workflows/pages.yml'
+      # For Microsoft Store app sites staging screenshots, also add:
+      # - 'store/screenshots/**'
       # For .NET API reference sites, also add:
       # - 'src/**'
       # - '*.slnx'
@@ -21,6 +23,8 @@ on:
       - 'CHANGELOG.md'
       - '.config/dotnet-tools.json'
       - '.github/workflows/pages.yml'
+      # For Microsoft Store app sites staging screenshots, also add:
+      # - 'store/screenshots/**'
       # For .NET API reference sites, also add:
       # - 'src/**'
       # - '*.slnx'
@@ -112,6 +116,14 @@ jobs:
                   throw "Missing expected metadata or asset reference in docs/_site/index.html: $needle"
               }
           }
+          # For app sites staging screenshots from store/screenshots/ (or assets/screenshots/), also verify:
+          # $screenshots = @(Get-ChildItem -LiteralPath 'docs/_site/images/screenshots' -Filter '*.png' -File -ErrorAction SilentlyContinue)
+          # if ($screenshots.Count -eq 0) {
+          #     throw 'Expected staged PNG screenshots in docs/_site/images/screenshots/.'
+          # }
+          # if (-not $indexHtml.Contains('images/screenshots/')) {
+          #     throw 'Expected docs/_site/index.html to reference images/screenshots/.'
+          # }
 
   build:
     if: github.event_name != 'pull_request'
@@ -194,6 +206,14 @@ jobs:
                   throw "Missing expected metadata or asset reference in docs/_site/index.html: $needle"
               }
           }
+          # For app sites staging screenshots from store/screenshots/ (or assets/screenshots/), also verify:
+          # $screenshots = @(Get-ChildItem -LiteralPath 'docs/_site/images/screenshots' -Filter '*.png' -File -ErrorAction SilentlyContinue)
+          # if ($screenshots.Count -eq 0) {
+          #     throw 'Expected staged PNG screenshots in docs/_site/images/screenshots/.'
+          # }
+          # if (-not $indexHtml.Contains('images/screenshots/')) {
+          #     throw 'Expected docs/_site/index.html to reference images/screenshots/.'
+          # }
       - name: Configure Pages
         uses: actions/configure-pages@<pinned-sha> # v5
         with:

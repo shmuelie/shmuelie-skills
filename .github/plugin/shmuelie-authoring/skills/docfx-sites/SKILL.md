@@ -1,6 +1,6 @@
 ---
 name: docfx-sites
-description: "DocFX documentation sites for GitHub Pages with a shared style guide (STYLE.md) and starter templates: pinned .config/dotnet-tools.json manifests, Jekyll-to-DocFX migration, pure modern template CSS + 32x32 logo.svg navbar icon, favicon.svg/favicon.ico/apple-touch-icon.png, 1200x630 Open Graph/Twitter Card social previews, canonical URLs, title deduplication, sitemap and robots.txt, main.js navbar iconLinks, .page-actions progressive Web Share controls, _layout: landing homepages, surfacing root CHANGELOG.md/PRIVACY.md, docs/guides/ section overviews, .NET API reference metadata, --warningsAsErrors validation, and least-privilege GitHub Pages CI/CD with post-build HTML verification. Use when creating, migrating, styling, auditing, or troubleshooting a DocFX documentation site."
+description: "DocFX documentation sites for GitHub Pages with a shared style guide (STYLE.md) and starter templates: pinned .config/dotnet-tools.json manifests, Jekyll-to-DocFX migration, pure modern template CSS + 32x32 logo.svg navbar icon, favicon.svg/favicon.ico/apple-touch-icon.png, 1200x630 Open Graph/Twitter Card social previews, canonical URLs, title deduplication, sitemap and robots.txt, main.js navbar iconLinks, .page-actions progressive Web Share controls, _layout: landing homepages, zero-JS app screenshots staged from store/screenshots/ or assets/screenshots/, surfacing root CHANGELOG.md/PRIVACY.md, docs/guides/ section overviews, .NET API reference metadata, --warningsAsErrors validation, and least-privilege GitHub Pages CI/CD with post-build HTML verification. Use when creating, migrating, styling, auditing, or troubleshooting a DocFX documentation site."
 ---
 
 When creating, migrating from Jekyll, styling, auditing, or deploying a
@@ -408,6 +408,49 @@ jobs:
   and pure doc checks (`-p:EnableWindowsTargeting=true -p:RuntimeIdentifier=`)
   to Linux runners (`ubuntu-latest` or self-hosted Linux) — see
   `windows-self-hosted-runner`.
+
+## 8. App Screenshots (Zero-JS, Single Source of Truth)
+
+For desktop and Microsoft Store app sites, include authentic UI screenshots on
+the landing page and relevant feature guides without duplicating binaries or
+adding JavaScript lightboxes (full specification in [`STYLE.md`](STYLE.md)):
+
+1. **Stage directly from the canonical folder in `docs/docfx.json`:**
+   - Microsoft Store apps using `store-listing-automation` already keep
+     canonical `1920×1080` PNGs in `store/screenshots/` (with end-user alt
+     captions in `store/listing.json`). Non-Store GUI apps keep them in
+     `assets/screenshots/`.
+   - Add a `resource` entry to stage them into `images/screenshots`:
+     ```json
+     {
+       "src": "../store/screenshots",
+       "files": ["*.png"],
+       "dest": "images/screenshots"
+     }
+     ```
+   - Watch `'store/screenshots/**'` in `.github/workflows/pages.yml` `paths:`
+     triggers and verify emitted `docs/_site/images/screenshots/*.png` plus
+     `images/screenshots/` references in `docs/_site/index.html` in the
+     post-build check (see
+     [`templates/pages.yml.template`](templates/pages.yml.template)).
+2. **Use zero-JS `<figure class="app-screenshot">` and `.screenshot-grid` markup:**
+   - On `docs/index.md`, place one eager-loaded hero screenshot directly below
+     the lead paragraph / `<ms-store-badge>`, with intrinsic `width`/`height`
+     attributes (`width="1920" height="1080"`) to avoid CLS and an optional
+     `<a href="images/screenshots/<file>.png">` wrapper so readers can view the
+     full-resolution PNG without JS.
+   - Group 2–4 additional landing-page screenshots in
+     `<div class="screenshot-grid">` with `loading="lazy"`, and embed
+     feature-specific screenshots inline in `docs/guides/*.md` using
+     `../images/screenshots/<file>.png` so `--warningsAsErrors` validates links.
+   - Align alt text and `<figcaption>` copy with `store/listing.json`
+     (`<= 200` chars, no implementation jargon).
+3. **Theme-aware light/dark pairs (`data-bs-theme`):**
+   - When an app has matching light and dark screenshots, include both inside
+     one `<figure class="app-screenshot">` with `class="screenshot-light"` and
+     `class="screenshot-dark"`. [`templates/template/public/main.css`](templates/template/public/main.css)
+     keys visibility on `[data-bs-theme="dark"]` / `[data-bs-theme="light"]` so
+     DocFX `modern`'s manual navbar theme switcher swaps them automatically.
 
 ## 9. Microsoft Store Badges & Legacy Privacy URL Preservation
 

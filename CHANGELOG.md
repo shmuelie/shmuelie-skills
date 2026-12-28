@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **shmuelie-authoring:** updated `docfx-sites` (`SKILL.md`, `STYLE.md`,
+  `templates/template/public/main.css`, and `templates/pages.yml.template`)
+  with a zero-JS app screenshots standard: single-source staging from
+  `store/screenshots/` (or `assets/screenshots/`) to `images/screenshots`,
+  pure-`modern` `.app-screenshot`/`.screenshot-grid` and `[data-bs-theme]`
+  light/dark pair CSS, intrinsic dimensions and `store/listing.json`-aligned
+  alt text, and `store/screenshots/**` Pages CI triggers and post-build
+  verification.
+
 ## [3.5.0] - 2026-12-27
 
 The aggregate release advances `shmuelie-skills` to `3.5.0`, including

@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **shmuelie-ci:** added `linux-self-hosted-runner` skill covering multi-slot
+  unprivileged Proxmox LXC Linux runners, `fromJSON(vars.USE_SELF_HOSTED_LINUX ...)`
+  dynamic workflow routing, and PAT-less GitHub App reactive budget failover
+  (#138).
+- **shmuelie-ci:** added `oidc-trusted-publishing` skill covering GitHub Actions
+  OIDC Trusted Publishing for npm (`setup-node` `registry-url` gotcha, post-Sep
+  2026 `npm stage publish` default), VS Code Marketplace (`@vscode/vsce` 4+
+  `--oidc`), Open VSX, and Visual Studio VSIX (`VsixPublisher.exe -oidc` and
+  `VsixPub0023`) (#139).
+
 ## [3.4.0] - 2026-12-25
 
 The aggregate release advances `shmuelie-skills` to `3.4.0`, including

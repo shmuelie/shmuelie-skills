@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [3.6.0] - 2026-12-28
+
+The aggregate release advances `shmuelie-skills` to `3.6.0`, including
+`shmuelie-authoring` `1.4.0` (zero-JS app screenshots and npm / TypeScript
+package TypeDoc Markdown standards in `docfx-sites`). Catalog metadata remains
+`3.1.0` because the set of fourteen focused plugins did not change. The catalog
+contains 55 skills across fourteen focused plugins.
+
 ### Added
 - **shmuelie-authoring:** extended `docfx-sites` (`SKILL.md`, `STYLE.md`,
   `templates/typedoc.json.template`, `templates/generate-api-toc.mjs.template`,
@@ -14,7 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `templates/pages.yml.template`) for npm / TypeScript package sites: ephemeral
   `typedoc` + `typedoc-plugin-markdown` API docs + zero-dependency `toc.yml`
   generator, legacy TypeDoc HTML migration, npm `box-seam` navbar/footer links,
-  npm tarball hygiene (`pack --dry-run`), and dual Node + .NET Pages CI.
+  npm tarball hygiene (`pack --dry-run`), and dual Node + .NET Pages CI (#157).
 - **shmuelie-authoring:** updated `docfx-sites` (`SKILL.md`, `STYLE.md`,
   `templates/template/public/main.css`, and `templates/pages.yml.template`)
   with a zero-JS app screenshots standard: single-source staging from
@@ -22,7 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   pure-`modern` `.app-screenshot`/`.screenshot-grid` and `[data-bs-theme]`
   light/dark pair CSS, intrinsic dimensions and `store/listing.json`-aligned
   alt text, and `store/screenshots/**` Pages CI triggers and post-build
-  verification.
+  verification (#156).
 
 ## [3.5.0] - 2026-12-27
 
@@ -797,7 +805,8 @@ and the six focused plugins debut at 1.0.0.
 - `plugin.json` manifest for `copilot plugin install`
 - `.github/plugin/marketplace.json` for marketplace discovery
 
-[Unreleased]: https://github.com/shmuelie/shmuelie-skills/compare/v3.5.0...HEAD
+[Unreleased]: https://github.com/shmuelie/shmuelie-skills/compare/v3.6.0...HEAD
+[3.6.0]: https://github.com/shmuelie/shmuelie-skills/compare/v3.5.0...v3.6.0
 [3.5.0]: https://github.com/shmuelie/shmuelie-skills/compare/v3.4.0...v3.5.0
 [3.4.0]: https://github.com/shmuelie/shmuelie-skills/compare/v3.3.0...v3.4.0
 [3.3.0]: https://github.com/shmuelie/shmuelie-skills/compare/v3.2.0...v3.3.0

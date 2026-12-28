@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 2026-12-28
+
 ### Added
 - Documented npm / TypeScript package documentation sites in `STYLE.md`,
   `SKILL.md`, and starter templates (`typedoc.json.template`,
@@ -17,7 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
   `--warningsAsErrors` gotchas (`readme: "none"`, `sanitizeComments`,
   `useCodeBlocks`), migration from legacy committed TypeDoc HTML, npm
   `box-seam` navbar/footer links, tarball hygiene (`pack --dry-run`), and dual
-  Node + .NET GitHub Pages CI with post-build verification.
+  Node + .NET GitHub Pages CI with post-build verification (#157).
 - Documented the zero-JS app screenshot standard in `STYLE.md`, `SKILL.md`, and
   starter templates (`public/main.css`, `pages.yml.template`): staging
   canonical screenshots directly from `store/screenshots/` (or
@@ -25,7 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
   `<figure class="app-screenshot">` and `.screenshot-grid` pure-`modern` CSS
   with `[data-bs-theme]` light/dark pair switching, intrinsic dimensions and
   `store/listing.json`-aligned alt text, `store/screenshots/**` CI path
-  triggers, and post-build verification checks.
+  triggers, and post-build verification checks (#156).
 
 ## 2026-12-27
 

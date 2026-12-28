@@ -41,7 +41,7 @@
     },
     {
       "name": "shmuelie-ci",
-      "description": "Azure Pipelines PowerShell YAML, Managed DevOps Pools for private GitHub repos, and Windows self-hosted GitHub Actions runners",
+      "description": "Azure Pipelines PowerShell YAML, Managed DevOps Pools for private GitHub repos, Windows and Linux self-hosted GitHub Actions runners, and OIDC Trusted Publishing",
       "version": "1.1.0",
       "source": ".github/plugin/shmuelie-ci"
     },

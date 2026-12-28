@@ -8,6 +8,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- `tmux 3.8a` `terminal-features` forwarding for Windows Terminal SSH
+  (`progressbar` OSC `9;4`, `hyperlinks` OSC 8 + `Shift+Ctrl+Click`,
+  detach/reattach requirement, `pane_pb_progress`, and `PROMPT_COMMAND`
+  auto-clear) (#142).
+- Bash/ShellCheck error-handling pitfalls (`if ! func` disabling `set -e`,
+  `SC2337` `grep -q` under `pipefail`, `SC1003` ST-terminated escapes),
+  `~/.local` Python package shadowing -> `uv tool` migration, `pipx --force`
+  metadata loop cleanup, and APT `/etc/apt/keyrings/*.gpg` refresh (#142).
+
 ## 2026-09-11
 
 ### Added

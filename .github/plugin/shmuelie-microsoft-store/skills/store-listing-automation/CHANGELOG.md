@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Explicitly highlighted Windows PowerShell 5.1 mojibake rendering (`â€”`) in
+  regenerated screenshot/asset scripts (`New-StoreScreenshots.ps1`) when
+  non-ASCII UTF-8 literals lack a UTF-8 BOM, and requiring visual PNG
+  inspection after regeneration (#147).
+
 ## 2026-12-25
 
 ### Added

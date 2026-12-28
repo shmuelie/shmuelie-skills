@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented embedding the official Microsoft Store `<ms-store-badge>` web
+  component on DocFX landing/installation pages and preserving legacy Jekyll
+  Privacy Policy URLs (e.g., `/privacy/` redirect stub) so live Store listings
+  never 404 (#147).
+
 ## 2026-12-23
 
 ### Added

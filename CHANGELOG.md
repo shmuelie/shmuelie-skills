@@ -46,6 +46,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `[ModuleInitializer]` avoidance on unpackaged/CLI subcommands, and durable
   Release Native AOT `.msix` extraction for local loose registration (#144).
 
+- **shmuelie-typescript:** documented Node 22+/23+ `require(esm)`
+  `ERR_REQUIRE_ASYNC_MODULE` with `gulp-cli` top-level `await`,
+  `CI=true pnpm install --frozen-lockfile`, and preferring `package.json`
+  `"files"` allowlists over `.npmignore` in `typescript-cli` (#145).
+- **shmuelie-github:** documented matrix status-check ruleset aggregator jobs,
+  server-side stacked PR updates (`gh pr edit --base` + `gh pr update-branch`),
+  and `--body-file -` for bulleted Markdown in `github-pull-requests` (#146).
+- **shmuelie-authoring & shmuelie-microsoft-store:** documented Microsoft Store
+  `<ms-store-badge>` web components and legacy Jekyll privacy URL redirect
+  preservation in `docfx-sites`, plus Windows PowerShell 5.1 screenshot
+  mojibake inspection in `store-listing-automation` (#147).
+
 ## [3.4.0] - 2026-12-25
 
 The aggregate release advances `shmuelie-skills` to `3.4.0`, including

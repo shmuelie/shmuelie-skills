@@ -18,6 +18,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `--oidc`), Open VSX, and Visual Studio VSIX (`VsixPublisher.exe -oidc` and
   `VsixPub0023`) (#139).
 
+- **shmuelie-devenv:** added `mcp-http-oauth` skill covering Streamable HTTP
+  MCP OAuth 2.1 discovery (`RFC 9728`, `RFC 8414`, bounded `RFC 7591` DCR),
+  read/write scope separation, anti-escalation refresh tokens, draft-by-default
+  and `dryRun` mutating tools, and upstream HTTP error surfacing (#140).
+- **shmuelie-devenv:** expanded `shell-wsl` with `tmux 3.8a` `terminal-features`
+  (`progressbar` OSC `9;4` / `hyperlinks` OSC 8 + detach/reattach +
+  `pane_pb_progress`), Bash/ShellCheck traps (`if ! func`, `SC2337`, `SC1003`),
+  `~/.local` Python shadowing -> `uv tool` migration, `pipx --force` cleanup,
+  and APT `/etc/apt/keyrings/*.gpg` refresh (#142).
+
 ## [3.4.0] - 2026-12-25
 
 The aggregate release advances `shmuelie-skills` to `3.4.0`, including

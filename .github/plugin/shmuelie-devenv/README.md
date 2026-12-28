@@ -31,13 +31,23 @@ Build local MCP servers in .NET that drive desktop applications via COM/WinRT:
 STA dispatching, tool gating, ProgID probing, single-file publish for stdio
 transport, and checking for an existing server before authoring a new one.
 
+### mcp-http-oauth
+
+Build remote Streamable HTTP MCP servers with OAuth 2.1 discovery (`RFC 9728`,
+`RFC 8414`, bounded `RFC 7591` DCR with `https:` / `RFC 8252` loopback checks),
+read/write scope separation and anti-escalation refresh tokens, draft-by-default
+and `dryRun` mutating tools, and surfacing upstream HTTP validation errors.
+
 ### shell-wsl
 
 Reliable shell scripting and WSL: `exit` vs `return`, quoting, `mkdir -p`,
-`set -euo pipefail`, WSL systemd detection, APT troubleshooting, one-connection
-`tar`-over-SSH deployment, version-aware updaters, output quieting, embedded
-device deployment, Cargo.lock reproducibility, and Rust/Cargo clippy patterns.
-Includes tmux server, session, and child-process environment boundaries.
+`set -euo pipefail`, Bash/ShellCheck pitfalls (`if ! func`, `SC2337`, `SC1003`),
+`tmux 3.8a` `terminal-features` (`progressbar` OSC `9;4` / `hyperlinks` OSC 8),
+Python `~/.local` shadowing -> `uv tool` migration, `pipx --force` cleanup,
+WSL systemd detection, APT keyring refresh, one-connection `tar`-over-SSH
+deployment, version-aware updaters, output quieting, embedded device deployment,
+Cargo.lock reproducibility, and Rust/Cargo clippy patterns. Includes tmux
+server, session, and child-process environment boundaries.
 
 ### threat-model-files
 

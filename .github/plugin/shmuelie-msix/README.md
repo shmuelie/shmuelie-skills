@@ -38,9 +38,11 @@ and Material design guidelines, and SVG-to-PNG/ICO generation approaches.
 ### deploy-scripts
 
 `Deploy.ps1` patterns: MSBuild auto-detection via `vswhere`, architecture
-detection, clean AppX staging and loose-file layout assembly,
-`Add-AppxPackage -Register`, `LocalCache` state preservation when swapping
-installs, `WinAppDeployCmd` remote deployment, and ADB for Android.
+detection, clean AppX staging and loose-file layout assembly, Release Native AOT
+`.msix` extraction + `Add-AppxPackage -Register`, upstream
+`Microsoft.Windows.SDK.BuildTools.MSIX` compiled tasks, `LocalCache` state
+preservation when swapping installs, `WinAppDeployCmd` remote deployment, and
+ADB for Android.
 
 ## Changelog
 

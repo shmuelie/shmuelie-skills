@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Release Native AOT local loose-registration pattern (build verified `.msix`,
+  extract to `%LOCALAPPDATA%\Programs\<AppName>` outside `bin/`/`obj/`, and
+  register with `Add-AppxPackage -Register`) and preference for upstream
+  `Microsoft.Windows.SDK.BuildTools.MSIX.dll` compiled tasks
+  (`WinAppSdkGenerateAppxSymbolPackage`, `WinAppSdkMakeAppxBundle`) over raw
+  `MakeAppx.exe` `<Exec>` wrappers (#144).
+
 ## 2026-12-16
 
 ### Added

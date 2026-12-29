@@ -7,20 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [3.7.0] - 2026-12-28
+
+The aggregate release advances `shmuelie-skills` to `3.7.0`, including
+`shmuelie-devenv` `2.3.0` (expanded `windows-usermode-sshd` guidance with
+`SYSTEM` `sshd` disablement, Store MSIX `pwsh.exe` caveat, and runnable
+end-to-end verification) and `shmuelie-powershell` `1.3.0` (`AllScope` global
+collision hazards, dot-sourced `param()` clobbering, and loaded-profile AST
+guard tests across `powershell-profile` and `powershell-scripting`). Catalog
+metadata remains `3.1.0` because the set of fourteen focused plugins did not
+change. The catalog contains 55 skills across fourteen focused plugins.
+
 ### Added
 - **shmuelie-powershell:** extended `powershell-profile` and
   `powershell-scripting` with `AllScope` global collision hazards
   (`Constant,AllScope` / `ReadOnly,AllScope` breaking local shadowing vs.
   `-Scope Global -Option Constant`/`ReadOnly`), dot-sourced top-level
   `param(...)` caller-variable clobbering, and a loaded-profile + PowerShell
-  AST guard test closing the `-NoProfile` test blind spot (#155).
+  AST guard test closing the `-NoProfile` test blind spot (#155, #160).
 
 ### Changed
 - **shmuelie-devenv:** expanded `windows-usermode-sshd` with `SYSTEM` `sshd`
   service disablement, Store MSIX `WindowsApps\pwsh.exe` alias caveat and
   non-MSIX fallback, Linux `/usr/local/bin/devtunnel` non-interactive `PATH`
   guidance, and runnable end-to-end verification checks (loopback listener,
-  key auth, password rejection, SFTP, and PowerShell 7 shell/remoting) (#154).
+  key auth, password rejection, SFTP, and PowerShell 7 shell/remoting) (#154, #159).
 
 ## [3.6.0] - 2026-12-28
 
@@ -820,7 +831,8 @@ and the six focused plugins debut at 1.0.0.
 - `plugin.json` manifest for `copilot plugin install`
 - `.github/plugin/marketplace.json` for marketplace discovery
 
-[Unreleased]: https://github.com/shmuelie/shmuelie-skills/compare/v3.6.0...HEAD
+[Unreleased]: https://github.com/shmuelie/shmuelie-skills/compare/v3.7.0...HEAD
+[3.7.0]: https://github.com/shmuelie/shmuelie-skills/compare/v3.6.0...v3.7.0
 [3.6.0]: https://github.com/shmuelie/shmuelie-skills/compare/v3.5.0...v3.6.0
 [3.5.0]: https://github.com/shmuelie/shmuelie-skills/compare/v3.4.0...v3.5.0
 [3.4.0]: https://github.com/shmuelie/shmuelie-skills/compare/v3.3.0...v3.4.0

@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented stopping/disabling the built-in `SYSTEM` `sshd` service, the
+  Microsoft Store MSIX `WindowsApps\pwsh.exe` App Execution Alias caveat and
+  non-MSIX `C:\Program Files\PowerShell\7\pwsh.exe` fallback, Linux
+  `/usr/local/bin/devtunnel` non-interactive `PATH` placement, and runnable
+  end-to-end verification checks (loopback listener, key auth + PowerShell 7
+  shell, password rejection, SFTP, and PowerShell remoting subsystem) (#154).
+
 ## 2026-12-25
 
 ### Added

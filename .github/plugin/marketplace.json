@@ -12,7 +12,7 @@
     {
       "name": "shmuelie-skills",
       "description": "Aggregate plugin containing all public Shmuelie skills",
-      "version": "3.6.0",
+      "version": "3.7.0",
       "source": "."
     },
     {
@@ -30,13 +30,13 @@
     {
       "name": "shmuelie-devenv",
       "description": "Shell/WSL reliability, user-mode Windows OpenSSH over Dev Tunnels, local .NET and Streamable HTTP OAuth 2.1 MCP servers, and read-only threat-model file analysis",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "source": ".github/plugin/shmuelie-devenv"
     },
     {
       "name": "shmuelie-powershell",
       "description": "PowerShell scripting, interactive profiles, PowerShell Gallery publishing, and Microsoft DSC v3 resources",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "source": ".github/plugin/shmuelie-powershell"
     },
     {

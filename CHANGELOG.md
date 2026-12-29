@@ -15,6 +15,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `param(...)` caller-variable clobbering, and a loaded-profile + PowerShell
   AST guard test closing the `-NoProfile` test blind spot (#155).
 
+### Changed
+- **shmuelie-devenv:** expanded `windows-usermode-sshd` with `SYSTEM` `sshd`
+  service disablement, Store MSIX `WindowsApps\pwsh.exe` alias caveat and
+  non-MSIX fallback, Linux `/usr/local/bin/devtunnel` non-interactive `PATH`
+  guidance, and runnable end-to-end verification checks (loopback listener,
+  key auth, password rejection, SFTP, and PowerShell 7 shell/remoting) (#154).
+
 ## [3.6.0] - 2026-12-28
 
 The aggregate release advances `shmuelie-skills` to `3.6.0`, including

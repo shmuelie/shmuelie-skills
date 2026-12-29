@@ -29,17 +29,19 @@ typed-`yes` gates, per-operation `$PSCmdlet.ShouldProcess`, anti-patterns to
 replace, parameter-prefix compatibility checks when evolving parameter
 surfaces, Windows PowerShell 5.1 Windows-1252 ASCII parsing, multiline `\s+`
 regex backtracking avoidance, deterministic Pester CI sharding, `NuGet.Config`
-`<disabledPackageSources>` inheritance, and preview-then-apply verification.
+`<disabledPackageSources>` inheritance, dot-sourced `param()` clobbering and
+`AllScope` global avoidance, and preview-then-apply verification.
 
 ### powershell-profile
 
 PowerShell profile engineering: profile architecture, PSReadLine configuration,
 prompt customization, argument completers, PSReadLine predictors (and gating
 expensive ones), versioned side-by-side module deployment, and terminal-mode
-recovery after a crashed TUI. Covers completion caching, shell/shim launch
-boundaries, managed-configuration link ownership, shared snapshot caching,
-terminal status reporting, and `Get-InstalledPSResource -Path` for custom
-module directories.
+recovery after a crashed TUI. Covers profile global scoping (`AllScope`
+collision hazards, dot-sourced `param()` clobbering, and loaded-profile AST
+guard tests), completion caching, shell/shim launch boundaries,
+managed-configuration link ownership, shared snapshot caching, terminal status
+reporting, and `Get-InstalledPSResource -Path` for custom module directories.
 
 ### powershell-gallery-publishing
 

@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **shmuelie-powershell:** extended `powershell-profile` and
+  `powershell-scripting` with `AllScope` global collision hazards
+  (`Constant,AllScope` / `ReadOnly,AllScope` breaking local shadowing vs.
+  `-Scope Global -Option Constant`/`ReadOnly`), dot-sourced top-level
+  `param(...)` caller-variable clobbering, and a loaded-profile + PowerShell
+  AST guard test closing the `-NoProfile` test blind spot (#155).
+
 ### Changed
 - **shmuelie-devenv:** expanded `windows-usermode-sshd` with `SYSTEM` `sshd`
   service disablement, Store MSIX `WindowsApps\pwsh.exe` alias caveat and

@@ -8,6 +8,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented `AllScope` global variable collisions (`Constant,AllScope` /
+  `ReadOnly,AllScope` breaking local shadowing and mutable `AllScope` silent
+  clobbering), the non-`AllScope` `-Scope Global -Option Constant`/`ReadOnly`
+  pattern, dot-sourced top-level `param(...)` caller-variable clobbering, and a
+  loaded-profile + PowerShell AST guard test to catch collisions missed under
+  `-NoProfile` (#155).
+
+### Changed
+- Reconciled the `ForEach-Object -Parallel` `AllScope` note to discourage
+  `Constant,AllScope` in favor of `-Scope Global -Option Constant` (#155).
+
 ## 2026-12-09
 
 ### Added

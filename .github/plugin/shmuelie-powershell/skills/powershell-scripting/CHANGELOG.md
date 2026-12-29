@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- Documented dot-sourced top-level `param(...)` caller-variable clobbering and
+  avoiding `AllScope` on shared globals, cross-referencing `powershell-profile`
+  for the loaded-profile + AST collision guard test (#155).
+
 ## 2026-12-21
 
 ### Added
